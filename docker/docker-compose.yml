@@ -1,0 +1,76 @@
+version: '3.8'
+
+
+services:
+
+# --- Datenbanken ---
+  kunden-db:
+    image: mysql:8.3
+    container_name: kunden-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword_kunden
+      MYSQL_DATABASE: kunden_db
+      MYSQL_USER: kunden_user
+      MYSQL_PASSWORD:
+    volumes:
+      - ../database/kunden-db/init:/docker-entrypoint-initdb.d:ro
+      - kunden-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - supreme-network
+
+
+  bestellungen-db:
+    image: mysql:8.3
+    container_name: bestellungen-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword_bestellungen
+      MYSQL_DATABASE: bestellungen_db
+      MYSQL_USER: bestellungen_user
+      MYSQL_PASSWORD:
+    volumes:
+      - ../database/bestellungen-db/init:/docker-entrypoint-initdb.d:ro
+      - bestellungen-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - supreme-network
+
+
+  fahrzeuge-db:
+    image: mysql:8.3
+    container_name: fahrzeuge-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword_fahrzeuge
+      MYSQL_DATABASE: fahrzeuge_db
+      MYSQL_USER: fahrzeuge_user
+      MYSQL_PASSWORD:
+    volumes:
+      - ../database/fahrzeuge-db/init:/docker-entrypoint-initdb.d:ro
+      - fahrzeuge-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - supreme-network
+
+volumes:
+  kunden-db-data:
+  bestellungen-db-data:
+  fahrzeuge-db-data:
+
+networks:
+  supreme-network:
+    driver: bridge
