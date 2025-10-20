@@ -1,24 +1,20 @@
--- Schema for the 'Busflotten- und Fahrplanverwaltung' service (Fahrzeug und Fahrten-Datenbank)
-
 -- Haltestelle (Stops)
 CREATE TABLE Haltestelle (
                              haltestellen_id INT AUTO_INCREMENT PRIMARY KEY,
                              name VARCHAR(100) NOT NULL,
                              stadt VARCHAR(100) NOT NULL,
-                             lat DECIMAL(10, 8), -- For map display
-                             lon DECIMAL(11, 8)  -- For map display
+                             lat DECIMAL(10, 8),
+                             lon DECIMAL(11, 8)
 );
 
--- Fahrzeug (Vehicles)
 CREATE TABLE Fahrzeug (
                           fahrzeug_id INT AUTO_INCREMENT PRIMARY KEY,
                           kennzeichen VARCHAR(20) UNIQUE NOT NULL,
                           modell VARCHAR(100),
                           kapazitaet_sitze INT NOT NULL,
-                          ausstattung TEXT -- e.g., JSON or comma-separated list for features like WLAN, Bar
+                          ausstattung TEXT
 );
 
--- Fahrt (Trips/Schedule entries)
 CREATE TABLE Fahrt (
                        fahrt_id INT AUTO_INCREMENT PRIMARY KEY,
                        fahrzeug_id INT NOT NULL,
@@ -33,7 +29,6 @@ CREATE TABLE Fahrt (
                        FOREIGN KEY (ziel_haltestellen_id) REFERENCES Haltestelle(haltestellen_id)
 );
 
--- Angebot (Promotions/Last-Minute)
 CREATE TABLE Angebot (
                          angebot_id INT AUTO_INCREMENT PRIMARY KEY,
                          name VARCHAR(100) NOT NULL,
