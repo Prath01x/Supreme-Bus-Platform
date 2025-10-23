@@ -16,10 +16,10 @@ public class Kunde {
     private String benutzername;
 
     @Column(name = "passwort_hash", nullable = false, length = 20)
-    private String passwortHash;
+    private byte[] passwortHash;
 
     @Column(name = "password_salt", nullable = false, length = 32)
-    private String passwordSalt;
+    private byte[] passwordSalt;
 
     @Column(name = "vorname", nullable = false, length = 100)
     private String vorname;
@@ -63,19 +63,19 @@ public class Kunde {
         this.benutzername = benutzername;
     }
 
-    public String getPasswortHash() {
+    public byte[] getPasswordHash() {
         return passwortHash;
     }
 
-    public void setPasswortHash(String passwortHash) {
+    public void setPasswordHash(byte[] passwortHash) {
         this.passwortHash = passwortHash;
     }
 
-    public String getPasswordSalt() {
+    public byte[] getPasswordSalt() {
         return passwordSalt;
     }
 
-    public void setPasswordSalt(String passwordSalt) {
+    public void setPasswordSalt(byte[] passwordSalt) {
         this.passwordSalt = passwordSalt;
     }
 
