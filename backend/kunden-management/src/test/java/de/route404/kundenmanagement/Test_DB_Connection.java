@@ -1,4 +1,4 @@
-package test;
+package de.route404.kundenmanagement;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;

@@ -1,4 +1,4 @@
-package test;
+package de.route404.busflotten;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
