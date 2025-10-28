@@ -1,0 +1,156 @@
+version: '3.8'
+
+name: supreme
+services:
+
+# --- Datenbanken ---
+  kunden-db:
+    image: mysql:8
+    container_name: kunden-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: kunden_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - ../database/kunden-db/init:/docker-entrypoint-initdb.d:ro
+      - kunden-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - supreme-network
+
+
+  bestellungen-db:
+    image: mysql:8
+    container_name: bestellungen-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: bestellungen_db
+    ports:
+      - "3308:3306"
+    volumes:
+      - ../database/bestellungen-db/init:/docker-entrypoint-initdb.d:ro
+      - bestellungen-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - supreme-network
+
+
+  fahrzeuge-db:
+    image: mysql:8
+    container_name: fahrzeuge-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: fahrzeuge_db
+    ports:
+      - "3309:3306"
+    volumes:
+      - ../database/fahrzeuge-db/init:/docker-entrypoint-initdb.d:ro
+      - fahrzeuge-db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - supreme-network
+
+# --- Backend-Services ---
+  kunden-management:
+    build:
+      context: ../backend
+      dockerfile: kunden-management/Dockerfile
+    container_name: kunden-management
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://kunden-db:3306/kunden_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ""
+    depends_on:
+      kunden-db:
+        condition: service_healthy
+    networks:
+      - supreme-network
+
+  ticket-shop:
+    build:
+      context: ../backend
+      dockerfile: ticket-shop/Dockerfile
+    container_name: ticket-shop
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://bestellungen-db:3306/bestellungen_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ""
+      KUNDEN_SERVICE_URL: http://kunden-management:8081
+      TICKET_VERSAND_URL: http://ticketversand:8084
+    depends_on:
+      bestellungen-db:
+        condition: service_healthy
+      kunden-management:
+        condition: service_started
+      ticketversand:
+        condition: service_started
+    networks:
+      - supreme-network
+
+  ticketversand:
+    build:
+      context: ../backend
+      dockerfile: ticketversand/Dockerfile
+    container_name: ticketversand
+    restart: unless-stopped
+    ports:
+      - "8084:8084"
+    environment:
+      LOG_PATH: /var/log/versand/versand.log
+    depends_on:
+      kunden-management:
+        condition: service_started
+    volumes:
+      - ./../backend/ticketversand/logs:/var/log/versand
+    networks:
+      - supreme-network
+
+  busflotten-verwaltung:
+    build:
+      context: ../backend
+      dockerfile: busflotten-verwaltung/Dockerfile
+    container_name: busflotten-verwaltung
+    restart: unless-stopped
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://fahrzeuge-db:3306/fahrzeuge_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ""
+    depends_on:
+      fahrzeuge-db:
+        condition: service_healthy
+    networks:
+      - supreme-network
+
+
+volumes:
+  kunden-db-data:
+  bestellungen-db-data:
+  fahrzeuge-db-data:
+
+networks:
+  supreme-network:
+    driver: bridge

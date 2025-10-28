@@ -1,0 +1,40 @@
+# Maven build output
+target/
+
+# IDE-Dateien
+.idea/
+*.iml
+.vscode/
+out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temporäre Dateien
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Secrets / Environment
+.env
+*.env
+*.key
+*.pem
+*.jks
+
+# Docker / Container (lokale Daten)
+**/data/
+**/tmp/
+**/volumes/
+
+# Testausgaben / Reports
+test-output/
+reports/
