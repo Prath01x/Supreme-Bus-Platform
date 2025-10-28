@@ -7,6 +7,7 @@ import jakarta.persistence.Persistence;
 import model.util.PasswordTools;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.List;
 
 import static model.util.PasswordTools.checkPassword;
@@ -74,6 +75,7 @@ public class KundeDBAccess {
         kunde.setOrt(ort);
         kunde.setPasswordHash(passwordHash);
         kunde.setPasswordSalt(salt);
+        kunde.setRegistrierungsdatum(Instant.now());
         kunde.setIsBetreiber(istBetreiber);
         entityManager.persist(kunde);
         entityManager.getTransaction().commit();
@@ -84,7 +86,10 @@ public class KundeDBAccess {
     public boolean deleteKunde(int kundeId) {
         Kunde kunde = entityManager.find(Kunde.class, kundeId);
         if(kunde!= null) {
+            entityManager.getTransaction().begin();
             entityManager.remove(kunde);
+            entityManager.flush();
+            entityManager.getTransaction().commit();
             return true;
         }
         return false;
