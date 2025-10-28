@@ -1,4 +1,4 @@
-package test;
+package de.route404.kundenmanagement;
 
 import model.Kunde;
 import model.KundeDBAccess;
