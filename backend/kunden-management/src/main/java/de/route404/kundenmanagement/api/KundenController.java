@@ -2,6 +2,7 @@ package de.route404.kundenmanagement.api;
 
 import de.route404.kundenmanagement.api.dto.KundeDtoIn;
 import de.route404.kundenmanagement.api.dto.KundeDtoOut;
+import de.route404.kundenmanagement.api.dto.LoginDtoIn;
 import de.route404.kundenmanagement.model.Kunde;
 import de.route404.kundenmanagement.model.KundeDBAccess;
 import org.springframework.http.ResponseEntity;
@@ -40,6 +41,22 @@ public class KundenController {
         return ResponseEntity.ok()                   // 200 OK
 //                .header(HttpHeaders.AUTHORIZATION, token)
                 .body(new KundeDtoOut(kunde));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<KundeDtoOut> login(@RequestBody LoginDtoIn loginUser) {
+        //System.out.println(loginUser.toString());
+        Kunde kunde = kundenDBAccess.findKundeByNameAndPassword(loginUser.benutzername(), loginUser.passwort());
+
+        if (kunde == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        //String token = securityManager.createBenutzerToken(user);
+        KundeDtoOut kundeDtoOut = new KundeDtoOut(kunde);
+        return ResponseEntity.ok()
+                //.header("Authorization", token )
+                .body(kundeDtoOut);
     }
 
 }
