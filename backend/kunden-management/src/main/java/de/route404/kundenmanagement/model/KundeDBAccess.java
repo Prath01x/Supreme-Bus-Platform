@@ -1,39 +1,23 @@
-package model;
+package de.route404.kundenmanagement.model;
 
+import de.route404.kundenmanagement.model.util.PasswordTools;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.NoResultException;
-import jakarta.persistence.Persistence;
-import model.util.PasswordTools;
-import org.springframework.stereotype.Service;
+import jakarta.persistence.PersistenceContext;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.List;
 
-import static model.util.PasswordTools.checkPassword;
+import static de.route404.kundenmanagement.model.util.PasswordTools.checkPassword;
 
-@Service("DBAccess")
+@Repository
+@Transactional
 public class KundeDBAccess {
 
-    private static class Holder {
-        private static final KundeDBAccess instance = new KundeDBAccess();
-
-        private Holder() {
-        }
-    }
-
-    public static KundeDBAccess getInstance() {
-        return Holder.instance;
-    }
-
-    private static final String PERSISTENCE_UNIT_NAME = "kunden_db";
-    private final EntityManager entityManager;
-
-    public KundeDBAccess() {
-        EntityManagerFactory factory =
-                Persistence.createEntityManagerFactory(PERSISTENCE_UNIT_NAME);
-        this.entityManager = factory.createEntityManager();
-    }
+    @PersistenceContext
+    private EntityManager entityManager;
 
     public Kunde getKundeById(int id) {
         return entityManager.find(Kunde.class, id);
@@ -54,18 +38,17 @@ public class KundeDBAccess {
                 return kunde;
             }
         } catch (NoResultException e) {
-            // Username nicht gefunden
+            // Benutzername nicht gefunden
         }
         return null; // falsches Passwort oder User nicht gefunden
     }
 
     public Kunde createKunde(String username, String password, String vorname, String nachname, String email, String strasse, String plz, String ort, boolean istBetreiber) {
-        entityManager.getTransaction().begin();
+        Kunde kunde = new Kunde();
 
         byte[] salt = PasswordTools.generateSalt();
         byte[] passwordHash = PasswordTools.generatePasswordHash(password, salt);
 
-        Kunde kunde = new Kunde();
         kunde.setBenutzername(username);
         kunde.setVorname(vorname);
         kunde.setNachname(nachname);
@@ -77,19 +60,16 @@ public class KundeDBAccess {
         kunde.setPasswordSalt(salt);
         kunde.setRegistrierungsdatum(Instant.now());
         kunde.setIsBetreiber(istBetreiber);
-        entityManager.persist(kunde);
-        entityManager.getTransaction().commit();
-        return kunde;
 
+        entityManager.persist(kunde);
+
+        return kunde;
     }
 
     public boolean deleteKunde(int kundeId) {
         Kunde kunde = entityManager.find(Kunde.class, kundeId);
-        if(kunde!= null) {
-            entityManager.getTransaction().begin();
+        if(kunde != null) {
             entityManager.remove(kunde);
-            entityManager.flush();
-            entityManager.getTransaction().commit();
             return true;
         }
         return false;

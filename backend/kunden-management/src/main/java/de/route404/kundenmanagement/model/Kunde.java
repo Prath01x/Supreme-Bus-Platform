@@ -1,4 +1,4 @@
-package model;
+package de.route404.kundenmanagement.model;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.ColumnDefault;
