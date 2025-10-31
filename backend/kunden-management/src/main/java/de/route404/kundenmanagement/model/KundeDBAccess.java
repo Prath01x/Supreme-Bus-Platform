@@ -43,7 +43,7 @@ public class KundeDBAccess {
         return null; // falsches Passwort oder User nicht gefunden
     }
 
-    public Kunde createKunde(String username, String password, String vorname, String nachname, String email, String strasse, String plz, String ort, boolean istBetreiber) {
+    public Kunde createKunde(String username, String password, String vorname, String nachname, String email, String strasse, String plz, String ort) {
         Kunde kunde = new Kunde();
 
         byte[] salt = PasswordTools.generateSalt();
@@ -59,7 +59,6 @@ public class KundeDBAccess {
         kunde.setPasswordHash(passwordHash);
         kunde.setPasswordSalt(salt);
         kunde.setRegistrierungsdatum(Instant.now());
-        kunde.setIsBetreiber(istBetreiber);
 
         entityManager.persist(kunde);
 
