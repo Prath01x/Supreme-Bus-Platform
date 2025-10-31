@@ -1,5 +1,5 @@
 -- Haltestelle (Stops)
-CREATE TABLE Haltestelle (
+CREATE TABLE haltestelle (
                              haltestellen_id INT AUTO_INCREMENT PRIMARY KEY,
                              name VARCHAR(100) NOT NULL,
                              stadt VARCHAR(100) NOT NULL,
@@ -7,7 +7,7 @@ CREATE TABLE Haltestelle (
                              lon DECIMAL(11, 8)
 );
 
-CREATE TABLE Fahrzeug (
+CREATE TABLE fahrzeug (
                           fahrzeug_id INT AUTO_INCREMENT PRIMARY KEY,
                           kennzeichen VARCHAR(20) UNIQUE NOT NULL,
                           modell VARCHAR(100),
@@ -15,7 +15,7 @@ CREATE TABLE Fahrzeug (
                           ausstattung TEXT
 );
 
-CREATE TABLE Fahrt (
+CREATE TABLE fahrt (
                        fahrt_id INT AUTO_INCREMENT PRIMARY KEY,
                        fahrzeug_id INT NOT NULL,
                        start_haltestellen_id INT NOT NULL,
@@ -29,7 +29,7 @@ CREATE TABLE Fahrt (
                        FOREIGN KEY (ziel_haltestellen_id) REFERENCES Haltestelle(haltestellen_id)
 );
 
-CREATE TABLE Angebot (
+CREATE TABLE angebot (
                          angebot_id INT AUTO_INCREMENT PRIMARY KEY,
                          name VARCHAR(100) NOT NULL,
                          beschreibung TEXT,
