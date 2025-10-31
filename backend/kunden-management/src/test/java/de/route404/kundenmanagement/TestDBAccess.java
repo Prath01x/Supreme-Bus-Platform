@@ -3,6 +3,9 @@ package de.route404.kundenmanagement;
 import de.route404.kundenmanagement.model.Kunde;
 import de.route404.kundenmanagement.model.KundeDBAccess;
 import org.junit.jupiter.api.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -11,20 +14,21 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+@SpringBootTest
 public class TestDBAccess {
-    private static KundeDBAccess dbAccess;
+
+    @Autowired
+    private KundeDBAccess dbAccess;
 
     @BeforeAll
     public static void setup() {
-        dbAccess = KundeDBAccess.getInstance();
         try( Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3307/kunden_db", "root", "")) {
             Statement stmt = con.createStatement();
-            stmt.executeUpdate("DELETE FROM Kunde");
-            stmt.executeUpdate("ALTER TABLE Kunde AUTO_INCREMENT = 1");
+            stmt.executeUpdate("DELETE FROM kunde");
+            stmt.executeUpdate("ALTER TABLE kunde AUTO_INCREMENT = 1");
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

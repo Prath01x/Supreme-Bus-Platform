@@ -1,4 +1,4 @@
-CREATE TABLE Kunde (
+CREATE TABLE kunde (
     kunden_id INT AUTO_INCREMENT PRIMARY KEY,
     benutzername VARCHAR(50) UNIQUE NOT NULL,
     passwort_hash BINARY(20) NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE Kunde (
 );
 
 
-INSERT INTO kunden_db.Kunde
+INSERT INTO kunden_db.kunde
 (kunden_id, benutzername, passwort_hash, password_salt, vorname, nachname, email, strasse, plz, ort, registrierungsdatum, is_betreiber)
 VALUES
 (1, 'test1',
