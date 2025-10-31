@@ -1,16 +1,16 @@
-package model;
+package de.route404.kundenmanagement.model;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.Persistence;
-import model.util.PasswordTools;
+import de.route404.kundenmanagement.model.util.PasswordTools;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.List;
 
-import static model.util.PasswordTools.checkPassword;
+import static de.route404.kundenmanagement.model.util.PasswordTools.checkPassword;
 
 @Service("DBAccess")
 public class KundeDBAccess {
@@ -60,12 +60,13 @@ public class KundeDBAccess {
     }
 
     public Kunde createKunde(String username, String password, String vorname, String nachname, String email, String strasse, String plz, String ort, boolean istBetreiber) {
+        Kunde kunde = new Kunde();
+
         entityManager.getTransaction().begin();
 
         byte[] salt = PasswordTools.generateSalt();
         byte[] passwordHash = PasswordTools.generatePasswordHash(password, salt);
 
-        Kunde kunde = new Kunde();
         kunde.setBenutzername(username);
         kunde.setVorname(vorname);
         kunde.setNachname(nachname);
@@ -77,6 +78,7 @@ public class KundeDBAccess {
         kunde.setPasswordSalt(salt);
         kunde.setRegistrierungsdatum(Instant.now());
         kunde.setIsBetreiber(istBetreiber);
+        System.out.println(kunde);
         entityManager.persist(kunde);
         entityManager.getTransaction().commit();
         return kunde;

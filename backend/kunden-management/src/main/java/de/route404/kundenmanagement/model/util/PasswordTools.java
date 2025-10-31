@@ -1,4 +1,4 @@
-package model.util;
+package de.route404.kundenmanagement.model.util;
 
 import javax.crypto.SecretKey;
 import javax.crypto.SecretKeyFactory;
