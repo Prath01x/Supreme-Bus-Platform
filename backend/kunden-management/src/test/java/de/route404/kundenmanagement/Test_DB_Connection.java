@@ -1,4 +1,4 @@
-package test;
+package de.route404.kundenmanagement;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -13,7 +13,7 @@ class Test_DB_Connection {
 
     @BeforeAll
     static void init() {
-        emf = Persistence.createEntityManagerFactory("busflotten_db");
+        emf = Persistence.createEntityManagerFactory("kunden_db");
     }
 
     @AfterAll
