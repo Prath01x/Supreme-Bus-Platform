@@ -1,8 +1,9 @@
 package de.route404.busflotten;
 
 
-import de.route404.busflotten.model.Haltestelle;
 import de.route404.busflotten.model.HaltstelleDBAccess;
+import de.route404.busflotten.model.entities.Haltestelle;
+
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

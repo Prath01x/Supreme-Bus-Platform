@@ -1,4 +1,4 @@
-package de.route404.busflotten.model;
+package de.route404.busflotten.model.entities;
 
 import jakarta.persistence.*;
 

@@ -5,6 +5,8 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import de.route404.busflotten.model.entities.Fahrzeug;
+
 import java.util.List;
 
 @Repository
