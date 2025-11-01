@@ -43,6 +43,23 @@ public class KundeDBAccess {
         return null; // falsches Passwort oder User nicht gefunden
     }
 
+    public Kunde findKundeByNameAndPasswordAndOperator(String username, String password) {
+        try {
+            Kunde kunde = entityManager.createQuery(
+                            "SELECT k FROM Kunde k WHERE k.benutzername = :username", Kunde.class)
+                    .setParameter("username", username)
+                    .getSingleResult();
+
+            if (checkPassword(password, kunde.getPasswordHash(), kunde.getPasswordSalt()) &&
+            kunde.getIsBetreiber() == true) {
+                return kunde;
+            }
+        } catch (NoResultException e) {
+            // Benutzername nicht gefunden
+        }
+        return null; // falsches Passwort oder User nicht gefunden oder nicht Operator
+    }
+
     public Kunde createKunde(String username, String password, String vorname, String nachname, String email, String strasse, String plz, String ort) {
         Kunde kunde = new Kunde();
 
