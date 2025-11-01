@@ -1,0 +1,76 @@
+package de.route404.busflotten.model;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+@Repository
+@Transactional
+public class HaltstelleDBAccess {
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    // DB-Getter
+    public Haltestelle getHaltestelleById(int id)
+    {
+        return entityManager.find(Haltestelle.class, id);
+    }
+
+    public List<Haltestelle> getAlleHaltestellen()
+    {
+        return entityManager.createQuery("SELECT h FROM Haltestelle h", Haltestelle.class).getResultList();
+    }
+
+    // Create
+    public Haltestelle createHaltestelle(String name, String stadt, BigDecimal lat, BigDecimal lon)
+    {
+        Haltestelle haltestelle = new Haltestelle();
+
+        haltestelle.setName(name);
+        haltestelle.setStadt(stadt);
+        haltestelle.setLat(lat);
+        haltestelle.setLon(lon);
+
+        entityManager.persist(haltestelle);
+
+        return haltestelle;
+    }
+
+    // Update
+    public Haltestelle updateHaltestelle(int id, String name, String stadt, BigDecimal lat, BigDecimal lon)
+    {
+        Haltestelle haltestelle = entityManager.find(Haltestelle.class, id);
+
+        if (haltestelle == null)
+        {
+            return null;
+        }
+
+        if (name != null) haltestelle.setName(name);
+        if (stadt != null) haltestelle.setStadt(stadt);
+        if (lat != null) haltestelle.setLat(lat);
+        if (lon != null) haltestelle.setLon(lon);
+
+        entityManager.merge(haltestelle);
+
+        return haltestelle;
+    }
+
+    // Delete
+    public boolean deleteHaltestelle(int id)
+    {
+        Haltestelle haltestelle = entityManager.find(Haltestelle.class, id);
+
+        if (haltestelle != null)
+        {
+            entityManager.remove(haltestelle);
+            return true;
+        }
+        return false;
+    }
+}
