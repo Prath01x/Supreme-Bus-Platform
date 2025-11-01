@@ -27,6 +27,7 @@ public class TestFahrzeugDBAccess {
     public static void setup() {
         try( Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3309/fahrzeuge_db", "root", "")) {
             Statement stmt = con.createStatement();
+            stmt.executeUpdate("DELETE FROM fahrt");
             stmt.executeUpdate("DELETE FROM fahrzeug");
             stmt.executeUpdate("ALTER TABLE fahrzeug AUTO_INCREMENT = 1");
         } catch (SQLException e) {
