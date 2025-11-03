@@ -1,0 +1,122 @@
+:root {
+    --bg: #ffffff;
+    --primary: #000000;
+    --accent: #555555;
+    --text: #111111;
+    --card: #f8f8f8;
+    --radius: 12px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.header {
+    background: var(--card);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+}
+
+.headline {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: #eee;
+    margin-bottom: 1rem;
+    border-radius: var(--radius);
+}
+
+.btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #444;
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    margin: 1rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-link::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--accent);
+    width: 0;
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 50%;
+}
+
+h2 {
+    margin: 1.5rem;
+    color: var(--primary);
+}
+
+.form-tabelle {
+    width: 90%;
+    max-width: 600px;
+    margin: 1rem auto;
+    border-spacing: 0 0.5rem;
+}
+
+.form-tabelle th,
+.form-tabelle td {
+    background: var(--card);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    color: var(--text);
+}
+
+.form-tabelle input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #aaa;
+    background: #fff;
+    color: #000;
+    border-radius: var(--radius);
+}
+
+#map {
+    height: 500px;
+    width: 90%;
+    margin: 2rem auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
