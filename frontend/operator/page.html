@@ -2,76 +2,78 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>Carpooling – Startseite</title>
-    <link rel="stylesheet" href="CSS/style_page.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-    <script src="JS/OfferScript.js"></script>
-    <script src="JS/RequestScript.js"></script>
-    <script src="JS/MapScript.js"></script>
-    <script src="JS/script_page.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Dashboard</title>
+    <link rel="stylesheet" href="css/style_page.css">
 </head>
-<body class="page">
-
-<header class="header">
-    <h1 class="headline">HS-KL Mitfahrbörse</h1>
+<body>
+<header>
+    <h1>Willkommen, Operator!</h1>
+    <nav>
+        <ul class="tabs">
+            <li class="active" data-tab="addVehicle">Fahrzeuge anlegen</li>
+            <li data-tab="vehicleList">Liste aller Fahrzeuge</li>
+            <li data-tab="createSchedule">Fahrplan anlegen</li>
+            <li data-tab="moreFunctions">Weitere Funktionen</li>
+        </ul>
+    </nav>
 </header>
 
-<section class="welcome">
-    <p>Herzlich willkommen <span id="username">[Name]</span></p>
-    <button class="btn" id="logoutBtn" onclick="logout()">Logout</button>
-</section>
+<main>
+    <!-- Tab 1: Fahrzeuge anlegen -->
+    <section id="addVehicle" class="tab-content active">
+        <h2>Fahrzeug anlegen</h2>
+        <form id="vehicle-form">
+            <div class="form-group">
+                <label for="licensePlate">Kennzeichen</label>
+                <input type="text" id="licensePlate" name="licensePlate" placeholder="z. B. B-AB 1234" required />
+            </div>
 
-<nav>
-    <ul class="nav-list">
-        <li><a class="nav-link" href="#angebot-erstellen" onclick="zeigeBereich('angebot-erstellen')">Angebot erstellen</a></li>
-        <li><a class="nav-link" href="#angebot-suchen" onclick="zeigeBereich('angebot-suchen')">Angebot suchen</a></li>
-        <li><a class="nav-link" href="#benutzer-uebersicht" onclick="zeigeBereich('benutzer-uebersicht')">Benutzerübersicht</a></li>
-    </ul>
-</nav>
+            <div class="form-group">
+                <label for="capacity">Kapazität</label>
+                <input type="number" id="capacity" name="capacity" placeholder="z. B. 5" required />
+            </div>
 
-<div id="angebot-erstellen" style="display: none;">
-    <h2>Aktuelle Angebote</h2>
-    <div id="angebot-liste">Noch keine Angebote vorhanden</div>
-    <h2>Angebot Erstellen</h2>
-    <table class="form-tabelle">
-        <tr>
-            <th><label for="notetime">Abfahrzeit</label></th>
-            <td><input type="datetime-local" id="notetime"/></td>
-        </tr>
-        <tr>
-            <th><label for="notedistanz">Einzugsbereich</label></th>
-            <td><input type="number" id="notedistanz" min="1"/></td>
-        </tr>
-        <tr>
-            <td colspan="2" class="center">
-                <button id="creatBtn" class="btn" onclick="createNote()">Erzeugen</button>
-            </td>
-        </tr>
-    </table>
-</div>
+            <div class="form-group">
+                <label for="equipment">Ausstattung</label>
+                <textarea id="equipment" name="equipment" rows="3" placeholder="z. B. Klimaanlage, Navi, Automatik"></textarea>
+            </div>
 
-<div id="angebot-suchen" style="display: none;">
-    <h2>Angebote Suchen</h2>
-    <div id="angebote-suchen-tabelle">Noch keine Suche angefragt</div>
-    <h2>Neue Suchanfragen erstellen</h2>
-    <table class="form-tabelle">
-        <tr>
-            <th><label>Abfahrzeit</label></th>
-            <td><input type="datetime-local" id="notedeparture"/></td>
-        </tr>
-        <tr>
-            <td colspan="2" class="center">
-                <button id="searchBtn" class="btn" onclick="createRequest()">Suchen</button>
-            </td>
-        </tr>
-    </table>
-</div>
+            <button type="submit">Fahrzeug speichern</button>
+        </form>
+    </section>
 
-<div id="benutzer-uebersicht" style="display: none;">
-    <h2>Benutzer Map</h2>
-    <div id="map"></div>
-</div>
+    <!-- Tab 2: Liste aller Fahrzeuge -->
+    <section id="vehicleList" class="tab-content">
+        <h2>Liste aller Fahrzeuge</h2>
+        <p>Hier werden alle angelegten Fahrzeuge angezeigt.</p>
+        <div class="placeholder">
+            🚗 B-AB 1234 – 5 Sitze – Automatik <br>
+            🚙 HH-XY 6789 – 2 Sitze – Navi <br>
+            🚌 M-TR 4567 – 30 Sitze – Klimaanlage
+        </div>
+    </section>
 
+    <!-- Tab 3: Fahrplan anlegen -->
+    <section id="createSchedule" class="tab-content">
+        <h2>Fahrplan anlegen</h2>
+        <p>Hier können neue Fahrpläne erstellt und bearbeitet werden.</p>
+        <div class="placeholder">
+            🕒 Noch kein Fahrplan vorhanden. <br>
+            <em>Später können hier Zeiten, Routen und Fahrer zugeordnet werden.</em>
+        </div>
+    </section>
+
+    <!-- Tab 4: Weitere Funktionen -->
+    <section id="moreFunctions" class="tab-content">
+        <h2>Weitere Funktionen</h2>
+        <p>Hier können zukünftig weitere Operator-Tools integriert werden.</p>
+        <div class="placeholder">
+            ⚙️ Platzhalter für zukünftige Features.
+        </div>
+    </section>
+</main>
+
+<script src="js/script_page.js"></script>
 </body>
 </html>
