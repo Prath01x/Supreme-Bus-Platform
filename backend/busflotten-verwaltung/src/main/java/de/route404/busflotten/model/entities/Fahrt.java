@@ -14,7 +14,7 @@ public class Fahrt {
     private Integer id;
     
     @ManyToOne(optional = false)
-    @JoinColumn(name = "fahzeug_id", nullable = false)
+    @JoinColumn(name = "fahrzeug_id", nullable = false)
     private Fahrzeug fahrzeug;
 
     @ManyToOne(optional = false)
