@@ -4,91 +4,37 @@ import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
-/**
- * Entity-Klasse für die Tabelle "Versandprotokoll".
- * Protokolliert den Ticketversand für eine Buchung.
- */
 @Entity
-@Table(name = "Versandprotokoll")
+@Table(name = "versandprotokoll")
 public class Versandprotokoll {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "log_id", nullable = false)
-    private Integer id;
+    private Integer logId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "buchung_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "buchung_id")
     private Buchung buchung;
 
-    @Column(name = "ticketnummer", nullable = false, unique = true, length = 50)
     private String ticketnummer;
-
-    @Column(name = "versand_datum_zeit", nullable = false)
     private LocalDateTime versandDatumZeit;
 
-    @Column(name = "versand_adresse", nullable = false, columnDefinition = "TEXT")
+    @Lob
     private String versandAdresse;
 
-    // Constructors
-    public Versandprotokoll() {
-    }
+    public Integer getLogId() { return logId; }
+    public void setLogId(Integer logId) { this.logId = logId; }
 
-    public Versandprotokoll(String ticketnummer, LocalDateTime versandDatumZeit, String versandAdresse) {
-        this.ticketnummer = ticketnummer;
-        this.versandDatumZeit = versandDatumZeit;
-        this.versandAdresse = versandAdresse;
-    }
+    public Buchung getBuchung() { return buchung; }
+    public void setBuchung(Buchung buchung) { this.buchung = buchung; }
 
-    // Getters and Setters
-    public Integer getId() {
-        return id;
-    }
+    public String getTicketnummer() { return ticketnummer; }
+    public void setTicketnummer(String ticketnummer) { this.ticketnummer = ticketnummer; }
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+    public LocalDateTime getVersandDatumZeit() { return versandDatumZeit; }
+    public void setVersandDatumZeit(LocalDateTime versandDatumZeit) { this.versandDatumZeit = versandDatumZeit; }
 
-    public Buchung getBuchung() {
-        return buchung;
-    }
-
-    public void setBuchung(Buchung buchung) {
-        this.buchung = buchung;
-    }
-
-    public String getTicketnummer() {
-        return ticketnummer;
-    }
-
-    public void setTicketnummer(String ticketnummer) {
-        this.ticketnummer = ticketnummer;
-    }
-
-    public LocalDateTime getVersandDatumZeit() {
-        return versandDatumZeit;
-    }
-
-    public void setVersandDatumZeit(LocalDateTime versandDatumZeit) {
-        this.versandDatumZeit = versandDatumZeit;
-    }
-
-    public String getVersandAdresse() {
-        return versandAdresse;
-    }
-
-    public void setVersandAdresse(String versandAdresse) {
-        this.versandAdresse = versandAdresse;
-    }
-
-    @Override
-    public String toString() {
-        final StringBuilder sb = new StringBuilder("Versandprotokoll{");
-        sb.append("id=").append(id);
-        sb.append(", ticketnummer='").append(ticketnummer).append('\'');
-        sb.append(", versandDatumZeit=").append(versandDatumZeit);
-        sb.append(", versandAdresse='").append(versandAdresse).append('\'');
-        sb.append('}');
-        return sb.toString();
-    }
+    public String getVersandAdresse() { return versandAdresse; }
+    public void setVersandAdresse(String versandAdresse) { this.versandAdresse = versandAdresse; }
 }
+
