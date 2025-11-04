@@ -29,7 +29,7 @@ public class KundenController {
         Kunde kunde = kundenDBAccess.createKunde(
                 in.benutzername(),  in.passwort(),   in.email(),
                 in.vorname(), in.nachname(),   in.strasse(),
-                in.plz(), in.ort(), in.isBetreiber());
+                in.plz(), in.ort());
 
         if (kunde == null) {
             return ResponseEntity.badRequest().build();

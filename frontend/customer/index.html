@@ -20,8 +20,8 @@
 
         <!-- Login Form -->
         <form id="form-login" autocomplete="on">
-            <label for="login-email">E-Mail</label>
-            <input id="login-email" type="email" required placeholder="name@beispiel.de" />
+            <label for="login-username">Benutzername</label>
+            <input id="login-username" type="text" required placeholder="Dein Benutzername" />
 
             <label for="login-password" style="margin-top:10px">Passwort</label>
             <input id="login-password" type="password" required placeholder="••••••••" />
@@ -36,22 +36,29 @@
 
         <!-- Register Form -->
         <form id="form-register" style="display:none" autocomplete="on">
-            <label for="reg-name">Name</label>
-            <input id="reg-name" type="text" placeholder="Max Mustermann" />
+            <label for="reg-username">Username</label>
+            <input id="reg-username" type="text" required placeholder="Benutzername" />
+
+            <label for="reg-vorname" style="margin-top:10px">Vorname</label>
+            <input id="reg-vorname" type="text" required placeholder="Max" />
+
+            <label for="reg-nachname" style="margin-top:10px">Nachname</label>
+            <input id="reg-nachname" type="text" required placeholder="Mustermann" />
 
             <label for="reg-email" style="margin-top:10px">E-Mail</label>
             <input id="reg-email" type="email" required placeholder="name@beispiel.de" />
 
-            <div class="row" style="margin-top:10px">
-                <div>
-                    <label for="reg-password">Passwort</label>
-                    <input id="reg-password" type="password" required placeholder="Mind. 6 Zeichen" />
-                </div>
-                <div>
-                    <label for="reg-password2">Passwort wiederholen</label>
-                    <input id="reg-password2" type="password" required placeholder="Wiederhole Passwort" />
-                </div>
-            </div>
+            <label for="reg-strasse" style="margin-top:10px">Straße</label>
+            <input id="reg-strasse" type="text" placeholder="Musterstraße 1" />
+
+            <label for="reg-plz" style="margin-top:10px">PLZ</label>
+            <input id="reg-plz" type="text" pattern="[0-9]{5}" maxlength="5" placeholder="12345" />
+
+            <label for="reg-ort" style="margin-top:10px">Ort</label>
+            <input id="reg-ort" type="text" placeholder="Berlin" />
+
+            <label for="reg-password" style="margin-top:10px">Passwort</label>
+            <input id="reg-password" type="password" required placeholder="Passwort" />
 
             <div class="actions">
                 <button type="button" class="secondary" id="goto-login">Zurück</button>
@@ -60,6 +67,7 @@
 
             <div id="reg-msg" aria-live="polite"></div>
         </form>
+
     </div>
 </div>
 

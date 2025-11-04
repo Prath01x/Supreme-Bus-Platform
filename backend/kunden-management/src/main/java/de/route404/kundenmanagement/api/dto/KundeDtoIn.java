@@ -8,6 +8,5 @@ public record KundeDtoIn(
         String email,
         String strasse,
         String plz,
-        String ort,
-        Boolean isBetreiber
+        String ort
 ) { }
