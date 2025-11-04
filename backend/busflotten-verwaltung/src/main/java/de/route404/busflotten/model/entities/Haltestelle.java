@@ -1,90 +1,78 @@
 package de.route404.busflotten.model.entities;
 
+import de.route404.busflotten.model.util.Position;
+import de.route404.busflotten.model.util.PositionConverter;
 import jakarta.persistence.*;
-
-import java.math.BigDecimal;
 
 @Entity
 @Table(name = "haltestelle")
 public class Haltestelle {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "haltestellen_id", nullable = false)
     private Integer id;
 
-    @Column(name = "name", nullable = false, length = 100)
+    @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(name = "stadt", nullable = false, length = 100)
+    @Column(nullable = false, length = 100)
     private String stadt;
 
-    @Column(name = "lat", nullable = false, precision = 10, scale = 8)
-    private BigDecimal lat;
+    @Convert(converter = PositionConverter.class)
+    @Column(name = "position", nullable = false, columnDefinition = "POINT")
+    private Position position;
 
-    @Column(name = "lon", nullable = false, precision = 11, scale = 8)
-    private BigDecimal lon;
+    // constructors
+    public Haltestelle() {}
 
-    // Getter
-    public Integer getId()
-    {
+    public Haltestelle(String name, String stadt, Position position) {
+        this.name = name;
+        this.stadt = stadt;
+        this.position = position;
+    }
+
+    // GETTER / SETTER
+
+    public Integer getId() {
         return id;
     }
 
-    public String getName()
-    {
-        return name;
-    }
-
-    public String getStadt()
-    {
-        return stadt;
-    }
-
-    public BigDecimal getLat()
-    {
-        return lat;
-    }
-
-    public BigDecimal getLon()
-    {
-        return lon;
-    }
-
-    // Setter
-    public void setId(Integer id)
-    {
+    public void setId(Integer id) {
         this.id = id;
     }
 
-    public void setName(String name)
-    {
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
         this.name = name;
     }
 
-    public void setStadt(String stadt)
-    {
+    public String getStadt() {
+        return stadt;
+    }
+
+    public void setStadt(String stadt) {
         this.stadt = stadt;
     }
 
-    public void setLat(BigDecimal lat)
-    {
-        this.lat = lat;
+    public Position getPosition() {
+        return position;
     }
 
-    public void setLon(BigDecimal lon)
-    {
-        this.lon = lon;
+    public void setPosition(Position position) {
+        this.position = position;
     }
 
-    // Ausgabe
     @Override
-    public String toString()
-    {
-        return "Haltestelle {ID: " + id +
-                ", Name: " + name +
-                ", Stadt: " + stadt +
-                ", Latitude: " + lat +
-                ", Longitude: " + lon +
-                "}";
+    public String toString() {
+        return "Haltestelle{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", stadt='" + stadt + '\'' +
+                ", position=" + position +
+                '}';
     }
 }
