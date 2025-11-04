@@ -16,6 +16,7 @@ import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -50,7 +51,7 @@ public class SitzplatzreservierungDBAccessTest {
         Buchung b = new Buchung();
         b.setKundenId("TEST2");
         b.setGesamtpreis(new BigDecimal("99.99"));
-        b.setBuchungsdatum(LocalDateTime.now());
+        b.setBuchungsdatum(Instant.now());
         b.setBuchungsstatus(Buchungsstatus.Confirmed);
         buchungDB.persist(b);
 

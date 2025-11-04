@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -50,14 +51,14 @@ public class VersandprotokollDBAccessTest {
         Buchung b = new Buchung();
         b.setKundenId("TEST3");
         b.setGesamtpreis(new BigDecimal("10.00"));
-        b.setBuchungsdatum(LocalDateTime.now());
+        b.setBuchungsdatum(Instant.now());
         b.setBuchungsstatus(Buchungsstatus.Confirmed);
         buchungDB.persist(b);
 
         Versandprotokoll v = new Versandprotokoll();
         v.setBuchung(b);
         v.setTicketnummer("T123456789");
-        v.setVersandDatumZeit(LocalDateTime.now());
+        v.setVersandDatumZeit(Instant.now());
         v.setVersandAdresse("Testadresse 1");
 
         Versandprotokoll r = versandDB.persist(v);

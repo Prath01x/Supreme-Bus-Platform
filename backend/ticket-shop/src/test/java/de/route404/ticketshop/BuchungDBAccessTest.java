@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -36,7 +37,7 @@ public class BuchungDBAccessTest {
         Buchung b = new Buchung();
         b.setKundenId("KUNDE123");
         b.setGesamtpreis(new BigDecimal("120.50"));
-        b.setBuchungsdatum(LocalDateTime.now());
+        b.setBuchungsdatum(Instant.now());
         b.setBuchungsstatus(Buchungsstatus.Confirmed);
 
         Buchung result = dbAccess.persist(b);

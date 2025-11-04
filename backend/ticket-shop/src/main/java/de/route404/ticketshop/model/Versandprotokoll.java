@@ -2,7 +2,7 @@ package de.route404.ticketshop.model;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Entity
 @Table(name = "versandprotokoll")
@@ -17,7 +17,7 @@ public class Versandprotokoll {
     private Buchung buchung;
 
     private String ticketnummer;
-    private LocalDateTime versandDatumZeit;
+    private Instant versandDatumZeit;
 
     @Lob
     private String versandAdresse;
@@ -31,8 +31,8 @@ public class Versandprotokoll {
     public String getTicketnummer() { return ticketnummer; }
     public void setTicketnummer(String ticketnummer) { this.ticketnummer = ticketnummer; }
 
-    public LocalDateTime getVersandDatumZeit() { return versandDatumZeit; }
-    public void setVersandDatumZeit(LocalDateTime versandDatumZeit) { this.versandDatumZeit = versandDatumZeit; }
+    public Instant getVersandDatumZeit() { return versandDatumZeit; }
+    public void setVersandDatumZeit(Instant versandDatumZeit) { this.versandDatumZeit = versandDatumZeit; }
 
     public String getVersandAdresse() { return versandAdresse; }
     public void setVersandAdresse(String versandAdresse) { this.versandAdresse = versandAdresse; }

@@ -3,7 +3,7 @@ package de.route404.ticketshop.model;
 import de.route404.ticketshop.model.enums.Buchungsstatus;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +17,7 @@ public class Buchung {
 
     private String kundenId;
 
-    private LocalDateTime buchungsdatum;
+    private Instant buchungsdatum;
 
     private BigDecimal gesamtpreis;
 
@@ -34,8 +34,8 @@ public class Buchung {
     public String getKundenId() { return kundenId; }
     public void setKundenId(String kundenId) { this.kundenId = kundenId; }
 
-    public LocalDateTime getBuchungsdatum() { return buchungsdatum; }
-    public void setBuchungsdatum(LocalDateTime buchungsdatum) { this.buchungsdatum = buchungsdatum; }
+    public Instant getBuchungsdatum() { return buchungsdatum; }
+    public void setBuchungsdatum(Instant buchungsdatum) { this.buchungsdatum = buchungsdatum; }
 
     public BigDecimal getGesamtpreis() { return gesamtpreis; }
     public void setGesamtpreis(BigDecimal gesamtpreis) { this.gesamtpreis = gesamtpreis; }
