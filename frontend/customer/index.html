@@ -1,0 +1,68 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Supreme Bus Travelling</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+    <div class="card" role="main" aria-labelledby="title">
+        <h1 id="title">Willkommen</h1>
+        <p class="lead">Supreme Bus Travelling</p>
+
+        <div class="tabs" role="tablist">
+            <div id="tab-login" class="tab active" role="tab" aria-selected="true">Login</div>
+            <div id="tab-register" class="tab" role="tab" aria-selected="false">Registrieren</div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" autocomplete="on">
+            <label for="login-email">E-Mail</label>
+            <input id="login-email" type="email" required placeholder="name@beispiel.de" />
+
+            <label for="login-password" style="margin-top:10px">Passwort</label>
+            <input id="login-password" type="password" required placeholder="••••••••" />
+
+            <div class="actions">
+                <div class="muted">Noch kein Konto? <a href="#" id="goto-register">Registrieren</a></div>
+                <button type="submit">Login</button>
+            </div>
+
+            <div id="login-msg" aria-live="polite"></div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" style="display:none" autocomplete="on">
+            <label for="reg-name">Name</label>
+            <input id="reg-name" type="text" placeholder="Max Mustermann" />
+
+            <label for="reg-email" style="margin-top:10px">E-Mail</label>
+            <input id="reg-email" type="email" required placeholder="name@beispiel.de" />
+
+            <div class="row" style="margin-top:10px">
+                <div>
+                    <label for="reg-password">Passwort</label>
+                    <input id="reg-password" type="password" required placeholder="Mind. 6 Zeichen" />
+                </div>
+                <div>
+                    <label for="reg-password2">Passwort wiederholen</label>
+                    <input id="reg-password2" type="password" required placeholder="Wiederhole Passwort" />
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="secondary" id="goto-login">Zurück</button>
+                <button type="submit">Registrieren</button>
+            </div>
+
+            <div id="reg-msg" aria-live="polite"></div>
+        </form>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
