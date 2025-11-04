@@ -35,8 +35,8 @@ public class TestDBAccess {
     @Order(1)
     @Test
     public void createKunde() {
-        Kunde kunde = dbAccess.createKunde("fipf1001","test1","Finn","Pfaff","fipf1001@stud.hs-kl.de","Am Südhang 26","66916","Dunzweiler",false);
-        Kunde kunde1 = dbAccess.createKunde("test2","test1","Finn","Pfaff","fipf10011@stud.hs-kl.de","Am Südhang 26","66916","Dunzweiler",false);
+        Kunde kunde = dbAccess.createKunde("fipf1001","test1","Finn","Pfaff","fipf1001@stud.hs-kl.de","Am Südhang 26","66916","Dunzweiler");
+        Kunde kunde1 = dbAccess.createKunde("test2","test1","Finn","Pfaff","fipf10011@stud.hs-kl.de","Am Südhang 26","66916","Dunzweiler");
         System.out.println(kunde);
         assertNotNull(kunde);
         assertNotNull(kunde1);

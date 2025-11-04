@@ -24,9 +24,9 @@ CREATE TABLE fahrt (
                        ankunfts_zeit DATETIME NOT NULL,
                        grundpreis DECIMAL(8, 2) NOT NULL,
                        ist_aktiv BOOLEAN DEFAULT FALSE,
-                       FOREIGN KEY (fahrzeug_id) REFERENCES Fahrzeug(fahrzeug_id),
-                       FOREIGN KEY (start_haltestellen_id) REFERENCES Haltestelle(haltestellen_id),
-                       FOREIGN KEY (ziel_haltestellen_id) REFERENCES Haltestelle(haltestellen_id)
+                       FOREIGN KEY (fahrzeug_id) REFERENCES fahrzeug(fahrzeug_id),
+                       FOREIGN KEY (start_haltestellen_id) REFERENCES haltestelle(haltestellen_id),
+                       FOREIGN KEY (ziel_haltestellen_id) REFERENCES haltestelle(haltestellen_id)
 );
 
 CREATE TABLE angebot (
