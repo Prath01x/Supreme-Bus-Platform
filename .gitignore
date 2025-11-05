@@ -4,6 +4,7 @@ target/
 # IDE-Dateien
 .idea/
 *.iml
+*.iws
 .vscode/
 out/
 

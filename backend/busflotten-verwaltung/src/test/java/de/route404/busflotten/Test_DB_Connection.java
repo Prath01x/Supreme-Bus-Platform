@@ -1,4 +1,4 @@
-package test;
+package de.route404.busflotten;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -13,7 +13,7 @@ class Test_DB_Connection {
 
     @BeforeAll
     static void init() {
-        emf = Persistence.createEntityManagerFactory("ticketshop_db");
+        emf = Persistence.createEntityManagerFactory("fahrzeuge_db");
     }
 
     @AfterAll
@@ -32,7 +32,7 @@ class Test_DB_Connection {
             em.createNativeQuery("SELECT 1").getSingleResult();
             em.getTransaction().commit();
         } catch (Exception e) {
-            fail("Verbindung zur kunden_db fehlgeschlagen: " + e.getMessage());
+            fail("Verbindung zur fahrzeuge_db fehlgeschlagen: " + e.getMessage());
         } finally {
             if (em != null && em.isOpen()) em.close();
         }

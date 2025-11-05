@@ -1,4 +1,4 @@
-CREATE TABLE Buchung (
+CREATE TABLE buchung (
                          buchung_id INT AUTO_INCREMENT PRIMARY KEY,
                          kunden_id VARCHAR(50) NOT NULL,
                          buchungsdatum DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -6,7 +6,7 @@ CREATE TABLE Buchung (
                          buchungsstatus ENUM('Confirmed', 'Cancelled', 'Pending') NOT NULL
 );
 
-CREATE TABLE Buchungsposten (
+CREATE TABLE buchungsposten (
                                 posten_id INT AUTO_INCREMENT PRIMARY KEY,
                                 buchung_id INT NOT NULL,
                                 fahrt_id INT NOT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE Buchungsposten (
                                 FOREIGN KEY (buchung_id) REFERENCES Buchung(buchung_id)
 );
 
-CREATE TABLE Sitzplatzreservierung (
+CREATE TABLE sitzplatzreservierung (
                                        reservierung_id INT AUTO_INCREMENT PRIMARY KEY,
                                        buchungsposten_id INT NOT NULL,
                                        sitzplatznummer VARCHAR(10) NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE Sitzplatzreservierung (
                                        UNIQUE KEY unique_seat_per_trip (buchungsposten_id, sitzplatznummer)
 );
 
-CREATE TABLE Versandprotokoll (
+CREATE TABLE versandprotokoll (
                                   log_id INT AUTO_INCREMENT PRIMARY KEY,
                                   buchung_id INT NOT NULL,
                                   ticketnummer VARCHAR(50) UNIQUE NOT NULL,
