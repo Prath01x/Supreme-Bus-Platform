@@ -4,7 +4,6 @@ import de.route404.ticketshop.model.Buchung;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.time.LocalDateTime;
 
 public record BuchungDtoOut(
         Integer bookingId,

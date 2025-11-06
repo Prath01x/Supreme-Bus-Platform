@@ -3,7 +3,6 @@ package de.route404.ticketshop.api.dto;
 import de.route404.ticketshop.model.Versandprotokoll;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 
 public record VersandprotokollDtoOut(
         Integer logId,

@@ -31,7 +31,7 @@ public class PositionConverter implements AttributeConverter<Position, byte[]>
 
         ByteBuffer buffer = ByteBuffer.wrap(bytes);
 
-        int srid = buffer.getInt();            // SRID (ignored here)
+        buffer.getInt();
         byte byteOrder = buffer.get();         // byte order
         buffer.order(byteOrder == 1 ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN);
 
