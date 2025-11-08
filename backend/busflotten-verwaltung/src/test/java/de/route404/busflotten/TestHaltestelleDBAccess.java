@@ -74,20 +74,29 @@ public class TestHaltestelleDBAccess {
         assertNotNull(haltestellen);
         assertEquals(2, haltestellen.size());
     }
-    
+
     @Order(4)
     @Test
     public void testUpdateHaltestelle()
     {
-        Haltestelle haltestelle = dbAccess.updateHaltestelle(1, "Pirmasens HS", "Pirmasens", BigDecimal.valueOf(23.3), BigDecimal.valueOf(34.5));
+        Haltestelle haltestelle = dbAccess.updateHaltestelle(
+                1,
+                "Pirmasens HS",
+                "Pirmasens",
+                BigDecimal.valueOf(23.3),
+                BigDecimal.valueOf(34.5)
+        );
 
-        System.out.println(haltestelle);
-        
         assertEquals("Pirmasens HS", haltestelle.getName());
         assertEquals("Pirmasens", haltestelle.getStadt());
-        assertEquals(BigDecimal.valueOf(23.3), haltestelle.getLat());
-        assertEquals(BigDecimal.valueOf(34.5), haltestelle.getLon());
+
+        // lat = 23.3
+        assertEquals(23.3, haltestelle.getPosition().getLatitude(), 0.00001);
+
+        // lon = 34.5
+        assertEquals(34.5, haltestelle.getPosition().getLongitude(), 0.00001);
     }
+
 
     @Order(5)
     @Test

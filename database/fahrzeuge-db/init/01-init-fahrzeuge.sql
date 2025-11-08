@@ -3,8 +3,7 @@ CREATE TABLE haltestelle (
                              haltestellen_id INT AUTO_INCREMENT PRIMARY KEY,
                              name VARCHAR(100) NOT NULL,
                              stadt VARCHAR(100) NOT NULL,
-                             lat DECIMAL(10, 8),
-                             lon DECIMAL(11, 8)
+                             position POINT NOT NULL
 );
 
 CREATE TABLE fahrzeug (

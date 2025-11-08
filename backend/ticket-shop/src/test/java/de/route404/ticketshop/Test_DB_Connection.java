@@ -13,7 +13,7 @@ class Test_DB_Connection {
 
     @BeforeAll
     static void init() {
-        emf = Persistence.createEntityManagerFactory("ticketshop_db");
+        emf = Persistence.createEntityManagerFactory("bestellungen_db");
     }
 
     @AfterAll
