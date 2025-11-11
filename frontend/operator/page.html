@@ -34,6 +34,11 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="model">Modell</label>
+                    <input type="text" id="model" name="model" placeholder="z. B. Mercedes Sprinter" required />
+                </div>
+
+                <div class="form-group">
                     <label for="capacity">Kapazität</label>
                     <input type="number" id="capacity" name="capacity" placeholder="z. B. 5" required />
                 </div>
@@ -50,13 +55,12 @@
         <!-- rechte Spalte -->
         <div class="col-right">
             <div class="placeholder">
-                🚗 B-AB 1234 – 5 Sitze – Automatik <br>
-                🚙 HH-XY 6789 – 2 Sitze – Navi <br>
-                🚌 M-TR 4567 – 30 Sitze – Klimaanlage
+
             </div>
         </div>
 
     </section>
+
 
 
     <!-- Tab 3: Fahrplan anlegen -->
@@ -78,6 +82,42 @@
         </div>
     </section>
 </main>
+
+<!-- Modal zum Bearbeiten eines Fahrzeugs -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3>Fahrzeug bearbeiten</h3>
+        <form id="edit-form">
+            <input type="hidden" id="edit-id">
+
+            <div class="form-group">
+                <label for="edit-licensePlate">Kennzeichen</label>
+                <input type="text" id="edit-licensePlate" required />
+            </div>
+
+            <div class="form-group">
+                <label for="edit-model">Modell</label>
+                <input type="text" id="edit-model" required />
+            </div>
+
+            <div class="form-group">
+                <label for="edit-capacity">Kapazität</label>
+                <input type="number" id="edit-capacity" required />
+            </div>
+
+            <div class="form-group">
+                <label for="edit-equipment">Ausstattung</label>
+                <textarea id="edit-equipment" rows="3"></textarea>
+            </div>
+
+            <div class="modal-buttons">
+                <button type="submit">💾 Speichern</button>
+                <button type="button" id="edit-cancel">Abbrechen</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 
 <script src="js/script_page.js"></script>
 </body>
