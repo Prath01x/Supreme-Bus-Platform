@@ -35,8 +35,9 @@ public class FahrzeugDBAccess {
 
     public boolean delete(int id) {
         Fahrzeug fahrzeug = entityManager.find(Fahrzeug.class, id);
-        if(fahrzeug != null) {
+        if (fahrzeug != null) {
             entityManager.remove(fahrzeug);
+            entityManager.flush();
             return true;
         }
         return false;

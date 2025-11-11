@@ -127,7 +127,7 @@ async function loadVehicles() {
     `;
         }).join("");
 
-// Event-Listener für Buttons
+        // Event-Listener für Buttons
         document.querySelectorAll(".delete-btn").forEach(btn =>
             btn.addEventListener("click", async e => {
                 const id = e.target.dataset.id;
@@ -138,17 +138,6 @@ async function loadVehicles() {
         document.querySelectorAll(".edit-btn").forEach(btn =>
             btn.addEventListener("click", e => openEditModal(e.target.dataset.id))
         );
-
-
-
-
-        // Buttons mit Event-Listenern
-        document.querySelectorAll(".delete-btn").forEach(btn => {
-            btn.addEventListener("click", async (e) => {
-                const id = e.target.dataset.id;
-                await deleteVehicle(id);
-            });
-        });
 
     } catch (err) {
         console.error("Fehler beim Laden der Fahrzeugliste:", err);
