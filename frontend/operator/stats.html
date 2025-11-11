@@ -21,135 +21,8 @@
       <div class="stat-value" id="totalBookings">1.247</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Umsatz (Monat)</div>
-      <div class="stat-value" id="revenue">€ 45.230</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Aktive Routen</div>
-      <div class="stat-value" id="activeRoutes">24</div>
-    </div>
-  </div>
-
-  <!-- Export & Filter Panel -->
-  <div class="export-panel">
-    <div class="panel-header" onclick="toggleExportPanel()">
-      <h3>Daten Export & Filter</h3>
-      <button class="toggle-panel-btn">
-        <span id="panelToggleIcon">▼</span>
-      </button>
-    </div>
-
-    <div class="panel-content" id="exportPanelContent">
-      <!-- Zeitraum Auswahl -->
-      <div class="filter-section">
-        <h4>Zeitraum</h4>
-        <div class="filter-row">
-          <button class="filter-btn" onclick="setTimeRange('lastWeek')">Letzte Woche</button>
-          <button class="filter-btn active" onclick="setTimeRange('lastMonth')">Letzter Monat</button>
-          <button class="filter-btn" onclick="setTimeRange('last3Months')">Letzte 3 Monate</button>
-          <button class="filter-btn" onclick="setTimeRange('lastYear')">Letztes Jahr</button>
-          <button class="filter-btn" onclick="setTimeRange('custom')">Benutzerdefiniert</button>
-        </div>
-
-        <!-- Benutzerdefinierter Zeitraum -->
-        <div class="custom-date-range" id="customDateRange" style="display: none;">
-          <div class="date-inputs">
-            <div class="date-input-group">
-              <label>Von:</label>
-              <input type="date" id="dateFrom" class="date-input">
-            </div>
-            <div class="date-input-group">
-              <label>Bis:</label>
-              <input type="date" id="dateTo" class="date-input">
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Datenauswahl -->
-      <div class="filter-section">
-        <h4>Daten zum Export</h4>
-        <div class="filter-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="exportBookings" checked>
-            <span>Buchungen</span>
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" id="exportCustomers">
-            <span>Kunden</span>
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" id="exportRevenue">
-            <span>Umsatzdaten</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- Zusätzliche Filter -->
-      <div class="filter-section">
-        <h4>Zusätzliche Filter</h4>
-        <div class="filter-row">
-          <!-- Stadt Filter mit Tags -->
-          <div class="filter-input-group">  <!-- ENTFERNE "full-width" Klasse hier! -->
-            <label>Städte:</label>
-            <div class="city-filter-container">
-              <div class="city-tags" id="cityTags"></div>
-              <input
-                      type="text"
-                      id="cityInput"
-                      class="filter-input city-input"
-                      placeholder="Stadt eingeben..."
-                      list="citySuggestions"
-              >
-              <datalist id="citySuggestions">
-                <option value="Berlin">
-                <option value="München">
-                <option value="Hamburg">
-                <option value="Köln">
-                <option value="Frankfurt">
-                <option value="Stuttgart">
-                <option value="Düsseldorf">
-                <option value="Dortmund">
-                <option value="Essen">
-                <option value="Leipzig">
-              </datalist>
-            </div>
-          </div>
-
-          <!-- Buchungsstatus Filter -->
-          <div class="filter-input-group">
-            <label>Status:</label>
-            <select id="statusFilter" class="filter-select">
-              <option value="">Alle Status</option>
-              <option value="confirmed">Bestätigt</option>
-              <option value="cancelled">Storniert</option>
-              <option value="pending">Ausstehend</option>
-            </select>
-          </div>
-
-          <!-- Mindestumsatz Filter -->
-          <div class="filter-input-group">
-            <label>Min. Umsatz (€):</label>
-            <input type="number" id="minRevenueFilter" class="filter-input" placeholder="0" min="0">
-          </div>
-        </div>
-      </div>
-
-      <!-- Export Buttons -->
-      <div class="export-actions">
-        <button class="export-action-btn primary" onclick="exportFilteredData()">
-          <span>Export als CSV</span>
-        </button>
-        <button class="reset-btn" onclick="resetFilters()">
-          <span>Filter zurücksetzen</span>
-        </button>
-      </div>
-
-      <!-- Filter Zusammenfassung -->
-      <div class="filter-summary" id="filterSummary">
-        <strong>Aktive Filter:</strong>
-        <span id="filterSummaryText">Letzter Monat, Buchungen</span>
-      </div>
+      <div class="stat-label">Fuhrpark Größe</div>
+      <div class="stat-value" id="fleetSize">18</div>
     </div>
   </div>
 
@@ -162,65 +35,22 @@
     <div class="bar-chart" id="monthlyChart"></div>
   </div>
 
-  <!-- Buchungen nach Wochentag - Kuchendiagramm -->
+  <!-- Top 5 Städte -->
   <div class="chart-section">
     <div class="chart-header">
-      <h2>Buchungen nach Wochentag</h2>
-      <button class="export-btn" onclick="exportChart('weekday')">CSV Export</button>
+      <h2>Top 5 Städte</h2>
+      <button class="export-btn" onclick="exportTopCities()">CSV Export</button>
     </div>
-    <div class="pie-chart">
-      <svg id="weekdayPieChart" width="300" height="300"></svg>
-      <div class="pie-legend" id="weekdayLegend"></div>
-    </div>
-  </div>
-
-  <!-- Buchungen nach Uhrzeit - Balkendiagramm -->
-  <div class="chart-section">
-    <div class="chart-header">
-      <h2>Buchungen nach Uhrzeit</h2>
-      <button class="export-btn" onclick="exportChart('hourly')">CSV Export</button>
-    </div>
-    <div class="bar-chart" id="hourlyChart"></div>
-  </div>
-
-  <!-- Top 5 nebeneinander -->
-  <div class="stats-row">
-    <!-- Top 5 Städte -->
-    <div class="chart-section half-width">
-      <div class="chart-header">
-        <h2>Top 5 Städte</h2>
-        <button class="export-btn" onclick="exportTopCities()">CSV Export</button>
-      </div>
-      <table id="topCitiesTable">
-        <thead>
-        <tr>
-          <th>Rang</th>
-          <th>Stadt</th>
-          <th>Buchungen</th>
-        </tr>
-        </thead>
-        <tbody id="topCitiesBody"></tbody>
-      </table>
-    </div>
-
-    <!-- Top 5 Kunden -->
-    <div class="chart-section half-width">
-      <div class="chart-header">
-        <h2>Top 5 Kunden</h2>
-        <button class="export-btn" onclick="exportTopCustomers()">CSV Export</button>
-      </div>
-      <table id="topCustomersTable">
-        <thead>
-        <tr>
-          <th>Rang</th>
-          <th>Kunde</th>
-          <th>Buchungen</th>
-          <th>Gesamtumsatz</th>
-        </tr>
-        </thead>
-        <tbody id="topCustomersBody"></tbody>
-      </table>
-    </div>
+    <table id="topCitiesTable">
+      <thead>
+      <tr>
+        <th>Rang</th>
+        <th>Stadt</th>
+        <th>Buchungen</th>
+      </tr>
+      </thead>
+      <tbody id="topCitiesBody"></tbody>
+    </table>
   </div>
 </div>
 
