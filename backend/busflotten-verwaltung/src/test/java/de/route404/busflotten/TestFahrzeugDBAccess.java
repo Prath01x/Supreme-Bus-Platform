@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestFahrzeugDBAccess {
 
     @Autowired
-    private FahrzeugDBAccess dbAccess;
+    private FahrzeugDBAccess fahrzeugDBAccess;
 
     @BeforeAll
     public static void setup() {
@@ -39,8 +39,19 @@ public class TestFahrzeugDBAccess {
     @Test
     public void testCreateFahrzeug()
     {
-        Fahrzeug fahrzeug1 = dbAccess.createFahrzeug("ZW-HS-2025", "Modell 1", 4, "Sitzheizung");
-        Fahrzeug fahrzeug2 = dbAccess.createFahrzeug("KL-HS-2025", "Modell 2", 2, "Lenkradheizung");
+        Fahrzeug fahrzeug1 = new Fahrzeug();
+        fahrzeug1.setKennzeichen("ZW-HS-2025");
+        fahrzeug1.setModell("Modell 1");
+        fahrzeug1.setSitze(4);
+        fahrzeug1.setAusstattung("Sitzheizung");
+        fahrzeug1 = fahrzeugDBAccess.create(fahrzeug1);
+
+        Fahrzeug fahrzeug2 = new Fahrzeug();
+        fahrzeug2.setKennzeichen("KL-HS-2025");
+        fahrzeug2.setModell("Modell 2");
+        fahrzeug2.setSitze(2);
+        fahrzeug2.setAusstattung("Lenkradheizung");
+        fahrzeug2 = fahrzeugDBAccess.create(fahrzeug2);
 
         System.out.println(fahrzeug1);
         System.out.println(fahrzeug2);
@@ -53,7 +64,7 @@ public class TestFahrzeugDBAccess {
     @Test
     public void testFindFahrzeugById()
     {
-        Fahrzeug fahrzeug = dbAccess.getFahrzeugById(1);
+        Fahrzeug fahrzeug = fahrzeugDBAccess.getById(1);
 
         System.out.println(fahrzeug);
 
@@ -65,7 +76,7 @@ public class TestFahrzeugDBAccess {
     @Test
     public void testFindAlleFahrzeuge()
     {
-        List<Fahrzeug> fahrzeuge = new ArrayList<>(dbAccess.getAlleFahrzeuge());
+        List<Fahrzeug> fahrzeuge = new ArrayList<>(fahrzeugDBAccess.getAll());
 
         System.out.println(fahrzeuge);
 
@@ -77,11 +88,16 @@ public class TestFahrzeugDBAccess {
     @Test
     public void testUpdateFahrzeug()
     {
-        Fahrzeug fahrzeug = dbAccess.updateFahrzeug(1, "PS-HS-2025", "Modell3", 6, "Gurtheizung");
+        Fahrzeug fahrzeug = fahrzeugDBAccess.getById(1);
+        fahrzeug.setKennzeichen("PS-HS-2026");
+        fahrzeug.setModell("Modell3");
+        fahrzeug.setSitze(6);
+        fahrzeug.setAusstattung("Gurtheizung");
+        fahrzeug = fahrzeugDBAccess.update(fahrzeug);
 
         System.out.println(fahrzeug);
 
-        assertEquals("PS-HS-2025", fahrzeug.getKennzeichen());
+        assertEquals("PS-HS-2026", fahrzeug.getKennzeichen());
         assertEquals("Modell3", fahrzeug.getModell());
         assertEquals(6, fahrzeug.getSitze());
         assertEquals("Gurtheizung", fahrzeug.getAusstattung());
@@ -91,14 +107,14 @@ public class TestFahrzeugDBAccess {
     @Test
     public void testDeleteFahrzeug()
     {
-        Fahrzeug fahrzeug = dbAccess.getFahrzeugById(1);
+        Fahrzeug fahrzeug = fahrzeugDBAccess.getById(1);
 
         System.out.println(fahrzeug);
 
         assertEquals(1, fahrzeug.getId());
         assertNotNull(fahrzeug);
 
-        boolean deleted = dbAccess.deleteFahrzeug(1);
+        boolean deleted = fahrzeugDBAccess.delete(1);
 
         assertTrue(deleted);
     }

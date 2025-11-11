@@ -1,24 +1,25 @@
-<!-- index.html -->
 <!doctype html>
 <html lang="de">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Supreme Bus Travelling</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style_index.css" />
 </head>
 <body>
 <div class="wrap">
-    <div class="card" role="main" aria-labelledby="title">
-        <h1 id="title">Willkommen</h1>
-        <p class="lead">Supreme Bus Travelling</p>
-
-        <div class="tabs" role="tablist">
-            <div id="tab-login" class="tab active" role="tab" aria-selected="true">Login</div>
-            <div id="tab-register" class="tab" role="tab" aria-selected="false">Registrieren</div>
+    <div class="card" id="welcome-screen">
+        <h1>Supreme Bus Travelling</h1>
+        <p>Wenn Sie noch keinen Account haben, können Sie sich hier registrieren.</p>
+        <div class="actions-center">
+            <button id="open-login">Login</button>
+            <button id="open-register" class="secondary">Registrieren</button>
         </div>
+    </div>
 
-        <!-- Login Form -->
+    <!-- Login Modal -->
+    <div class="card modal" id="login-modal">
+        <h2>Login</h2>
         <form id="form-login" autocomplete="on">
             <label for="login-username">Benutzername</label>
             <input id="login-username" type="text" required placeholder="Dein Benutzername" />
@@ -27,16 +28,18 @@
             <input id="login-password" type="password" required placeholder="••••••••" />
 
             <div class="actions">
-                <div class="muted">Noch kein Konto? <a href="#" id="goto-register">Registrieren</a></div>
+                <button type="button" id="back-login" class="secondary">Zurück</button>
                 <button type="submit">Login</button>
             </div>
-
             <div id="login-msg" aria-live="polite"></div>
         </form>
+    </div>
 
-        <!-- Register Form -->
-        <form id="form-register" style="display:none" autocomplete="on">
-            <label for="reg-username">Username</label>
+    <!-- Register Modal -->
+    <div class="card modal" id="register-modal">
+        <h2>Registrieren</h2>
+        <form id="form-register" autocomplete="on">
+            <label for="reg-username">Benutzername</label>
             <input id="reg-username" type="text" required placeholder="Benutzername" />
 
             <label for="reg-vorname" style="margin-top:10px">Vorname</label>
@@ -61,16 +64,14 @@
             <input id="reg-password" type="password" required placeholder="Passwort" />
 
             <div class="actions">
-                <button type="button" class="secondary" id="goto-login">Zurück</button>
+                <button type="button" id="back-register" class="secondary">Zurück</button>
                 <button type="submit">Registrieren</button>
             </div>
-
             <div id="reg-msg" aria-live="polite"></div>
         </form>
-
     </div>
 </div>
 
-<script src="js/main.js"></script>
+<script src="js/script_index.js"></script>
 </body>
 </html>

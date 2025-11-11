@@ -1,48 +1,60 @@
-// Tabs & Elemente
-const tabLogin = document.getElementById('tab-login');
-const tabRegister = document.getElementById('tab-register');
-const formLogin = document.getElementById('form-login');
-const formRegister = document.getElementById('form-register');
-const gotoRegister = document.getElementById('goto-register');
-const gotoLogin = document.getElementById('goto-login');
-const loginMsg = document.getElementById('login-msg');
-const regMsg = document.getElementById('reg-msg');
+// ------------------------------
+// Elemente
+// ------------------------------
+const welcome = document.getElementById("welcome-screen");
+const loginModal = document.getElementById("login-modal");
+const registerModal = document.getElementById("register-modal");
 
-// Tabs umschalten
-function showTab(tab) {
-    if (tab === 'login') {
-        tabLogin.classList.add('active');
-        tabRegister.classList.remove('active');
-        formLogin.style.display = '';
-        formRegister.style.display = 'none';
-    } else {
-        tabRegister.classList.add('active');
-        tabLogin.classList.remove('active');
-        formRegister.style.display = '';
-        formLogin.style.display = 'none';
-    }
-    loginMsg.innerHTML = '';
-    regMsg.innerHTML = '';
-}
+const openLogin = document.getElementById("open-login");
+const openRegister = document.getElementById("open-register");
+const backLogin = document.getElementById("back-login");
+const backRegister = document.getElementById("back-register");
 
-tabLogin.addEventListener('click', () => showTab('login'));
-tabRegister.addEventListener('click', () => showTab('register'));
-gotoRegister.addEventListener('click', e => {
-    e.preventDefault();
-    showTab('register');
+const formLogin = document.getElementById("form-login");
+const formRegister = document.getElementById("form-register");
+const loginMsg = document.getElementById("login-msg");
+const regMsg = document.getElementById("reg-msg");
+
+// ------------------------------
+// Navigation / Sichtbarkeit
+// ------------------------------
+openLogin.addEventListener("click", () => {
+    welcome.style.display = "none";
+    loginModal.style.display = "block";
 });
-gotoLogin.addEventListener('click', () => showTab('login'));
 
+openRegister.addEventListener("click", () => {
+    welcome.style.display = "none";
+    registerModal.style.display = "block";
+});
+
+backLogin.addEventListener("click", () => {
+    loginModal.style.display = "none";
+    welcome.style.display = "block";
+    loginMsg.innerHTML = "";
+});
+
+backRegister.addEventListener("click", () => {
+    registerModal.style.display = "none";
+    welcome.style.display = "block";
+    regMsg.innerHTML = "";
+});
+
+// ------------------------------
 // Feedback anzeigen
+// ------------------------------
 function showMsg(container, text, ok = true) {
-    container.innerHTML = `<div class="msg ${ok ? 'ok' : 'error'}">${text}</div>`;
+    container.innerHTML = `<div class="msg ${ok ? "ok" : "error"}">${text}</div>`;
 }
+
+// ------------------------------
+// API-Basisadresse
+// ------------------------------
+const API_BASE = "http://localhost:8081/api/kunden";
 
 // ------------------------------
 // Registrierung
 // ------------------------------
-const API_BASE = "http://localhost:8081/api/kunden";
-
 async function register() {
     const benutzername = document.getElementById('reg-username').value.trim();
     const passwort = document.getElementById('reg-password').value.trim();
@@ -85,15 +97,13 @@ async function register() {
         const result = await res.json();
         console.log("Registrierung erfolgreich:", result);
 
-        // Benutzer automatisch „einloggen“
+        // Benutzer automatisch einloggen
         localStorage.setItem("username", benutzername);
         localStorage.setItem("userId", result.id);
-        localStorage.setItem("Token", "Test"); // Platzhalter für SecurityManager-Token
+        localStorage.setItem("Token", "Test"); // Platzhalter
 
-        // Erfolgsmeldung
         showMsg(regMsg, `Registrierung erfolgreich! Willkommen, ${benutzername}!`, true);
 
-        // Weiterleitung nach kurzer Pause
         setTimeout(() => (window.location.href = "dashboard.html"), 1500);
 
     } catch (err) {
@@ -101,7 +111,6 @@ async function register() {
         showMsg(regMsg, "Verbindungsfehler zum Server.", false);
     }
 }
-
 
 // ------------------------------
 // Login
@@ -136,12 +145,10 @@ async function login() {
         // Speichere Benutzername & ID im Local Storage
         localStorage.setItem("username", benutzername);
         localStorage.setItem("userId", result.id);
-        localStorage.setItem("Token", "Test"); // später SecurityManager-Token
+        localStorage.setItem("Token", "Test");
 
-        // Erfolgsmeldung mit Benutzername
         showMsg(loginMsg, `Login erfolgreich! Willkommen zurück, ${benutzername}!`, true);
 
-        // Weiterleitung
         setTimeout(() => (window.location.href = "dashboard.html"), 1500);
 
     } catch (err) {
@@ -150,10 +157,8 @@ async function login() {
     }
 }
 
-
-
 // ------------------------------
-// Events mit Formularen verknüpfen
+// Formular-Events
 // ------------------------------
 formRegister.addEventListener("submit", async e => {
     e.preventDefault();

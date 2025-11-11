@@ -1,14 +1,14 @@
 package de.route404.busflotten;
 
 
-import de.route404.busflotten.model.HaltstelleDBAccess;
+import de.route404.busflotten.model.HaltestelleDBAccess;
 import de.route404.busflotten.model.entities.Haltestelle;
+import de.route404.busflotten.model.util.Position;
 
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestHaltestelleDBAccess {
 
     @Autowired
-    private HaltstelleDBAccess dbAccess;
+    private HaltestelleDBAccess haltstelleDBAccess;
 
     @BeforeAll
     public static void setup() {
@@ -41,8 +41,17 @@ public class TestHaltestelleDBAccess {
     @Test
     public void testCreateHaltstelle()
     {
-        Haltestelle haltestelle1 = dbAccess.createHaltestelle("Zweibrücken HS", "Zweibruecken", BigDecimal.valueOf(10.3), BigDecimal.valueOf(11.4));
-        Haltestelle haltestelle2 = dbAccess.createHaltestelle("Kaiserslautern HS", "Kaiserslautern", BigDecimal.valueOf(30.4), BigDecimal.valueOf(45.6));
+        Haltestelle haltestelle1 = new Haltestelle();
+        haltestelle1.setName("Zweibrücken HS");
+        haltestelle1.setStadt("Zweibruecken");
+        haltestelle1.setPosition(new Position(10.3, 11.4));
+        haltestelle1 = haltstelleDBAccess.create(haltestelle1);
+
+        Haltestelle haltestelle2 = new Haltestelle();
+        haltestelle2.setName("Kaiserslautern HS");
+        haltestelle2.setStadt("Kaiserslautern");
+        haltestelle2.setPosition(new Position(30.4, 45.6));
+        haltestelle2 = haltstelleDBAccess.create(haltestelle2);
 
         System.out.println(haltestelle1);
         System.out.println(haltestelle2);
@@ -55,7 +64,7 @@ public class TestHaltestelleDBAccess {
     @Test
     public void testFindHaltestelleById()
     {
-        Haltestelle haltestelle = dbAccess.getHaltestelleById(1);
+        Haltestelle haltestelle = haltstelleDBAccess.getById(1);
 
         System.out.println(haltestelle);
         
@@ -67,40 +76,44 @@ public class TestHaltestelleDBAccess {
     @Test
     public void testFindAlleHaltestellen()
     {
-        List<Haltestelle> haltestellen = new ArrayList<>(dbAccess.getAlleHaltestellen());
+        List<Haltestelle> haltestellen = new ArrayList<>(haltstelleDBAccess.getAll());
 
         System.out.println(haltestellen);
         
         assertNotNull(haltestellen);
         assertEquals(2, haltestellen.size());
     }
-    
+
     @Order(4)
     @Test
     public void testUpdateHaltestelle()
     {
-        Haltestelle haltestelle = dbAccess.updateHaltestelle(1, "Pirmasens HS", "Pirmasens", BigDecimal.valueOf(23.3), BigDecimal.valueOf(34.5));
+        Position position = new Position(30.4, 45.6);
+        Haltestelle haltestelle = haltstelleDBAccess.getById(1);
+        haltestelle.setName("Pirmasens HS");
+        haltestelle.setStadt("Pirmasens");
+        haltestelle.setPosition(position);
 
         System.out.println(haltestelle);
-        
+
         assertEquals("Pirmasens HS", haltestelle.getName());
         assertEquals("Pirmasens", haltestelle.getStadt());
-        assertEquals(BigDecimal.valueOf(23.3), haltestelle.getLat());
-        assertEquals(BigDecimal.valueOf(34.5), haltestelle.getLon());
+        assertEquals(position, haltestelle.getPosition());
     }
+
 
     @Order(5)
     @Test
     public void testDeleteHaltestelle()
     {
-        Haltestelle haltestelle = dbAccess.getHaltestelleById(1);
+        Haltestelle haltestelle = haltstelleDBAccess.getById(1);
 
         System.out.println(haltestelle);
 
         assertEquals(1, haltestelle.getId());
         assertNotNull(haltestelle);
 
-        boolean deleted = dbAccess.deleteHaltestelle(1);
+        boolean deleted = haltstelleDBAccess.delete(1);
 
         assertTrue(deleted);
     }
