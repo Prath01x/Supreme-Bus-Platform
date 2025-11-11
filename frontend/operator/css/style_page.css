@@ -124,3 +124,32 @@ button:hover {
     text-align: center;
     color: #660000;
 }
+#addVehicle {}
+
+main.addVehicleWide #addVehicle {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+    "title sideTitle"
+    "form  side";
+    gap: 3rem;
+    align-items: start;
+}
+
+#addVehicle h2 { grid-area: title; margin:0 0 1rem 0; }
+#addVehicle h2.rightTitle { grid-area: sideTitle; margin:0 0 1rem 0; }
+
+#addVehicle .col-left { grid-area: form; }
+#addVehicle .col-right { grid-area: side; }
+
+#addVehicle {}
+
+main.addVehicleWide #addVehicle {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+    "title sideTitle"
+    "form  side";
+    gap: 3rem;
+    align-items: start;
+}
