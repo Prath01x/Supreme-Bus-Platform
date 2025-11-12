@@ -40,7 +40,7 @@ public class AngebotController {
     }
     
     @GetMapping("/{id}")
-    public ResponseEntity<AngebotDtoOut> getById(@PathVariable int id) {
+    public ResponseEntity<AngebotDtoOut> getById(@PathVariable("id") int id) {
         Angebot angebot = angebotDBAccess.getById(id);
         return angebot == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(new AngebotDtoOut(angebot));
     }
@@ -51,7 +51,7 @@ public class AngebotController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable int id) {
+    public ResponseEntity<Void> delete(@PathVariable("id") int id) {
         return angebotDBAccess.delete(id) ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
     }
 }

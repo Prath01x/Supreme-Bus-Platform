@@ -58,7 +58,7 @@ public class FahrtController {
     }
     
     @GetMapping("/{id}")
-    public ResponseEntity<FahrtDtoOut> getById(@PathVariable int id) {
+    public ResponseEntity<FahrtDtoOut> getById(@PathVariable("id") int id) {
         Fahrt fahrt = fahrtDBAccess.getById(id);
         return fahrt == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(new FahrtDtoOut(fahrt));
     }
@@ -69,7 +69,7 @@ public class FahrtController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable int id) {
+    public ResponseEntity<Void> delete(@PathVariable("id") int id) {
         return fahrtDBAccess.delete(id) ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
     }
 }

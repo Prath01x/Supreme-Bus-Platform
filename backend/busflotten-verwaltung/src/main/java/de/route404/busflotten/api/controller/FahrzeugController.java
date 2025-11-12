@@ -32,7 +32,7 @@ public class FahrzeugController {
         return ResponseEntity.ok(new FahrzeugDtoOut(saved));
     }
     
-    @GetMapping("/get/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<FahrzeugDtoOut> getById(@PathVariable("id") int id) {
         Fahrzeug fahrzeug = fahrzeugDBAccess.getById(id);
         return fahrzeug == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(new FahrzeugDtoOut(fahrzeug));
@@ -43,11 +43,12 @@ public class FahrzeugController {
         return ResponseEntity.ok(fahrzeugDBAccess.getAll().stream().map(FahrzeugDtoOut::new).toList());
     }
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable("id") int id) {
         return fahrzeugDBAccess.delete(id) ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
     }
-    @PutMapping("/update/{id}")
+
+    @PutMapping("/{id}")
     public ResponseEntity<FahrzeugDtoOut> update(@PathVariable("id") int id,
                                                  @RequestBody FahrzeugDtoIn fahrzeugDtoIn) {
         Fahrzeug existing = fahrzeugDBAccess.getById(id);

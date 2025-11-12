@@ -44,7 +44,7 @@ public class HaltestelleController {
     }
     
     @GetMapping("/{id}")
-    public ResponseEntity<HaltestelleDtoOut> getById(@PathVariable int id) {
+    public ResponseEntity<HaltestelleDtoOut> getById(@PathVariable("id") int id) {
         Haltestelle haltestelle = haltestelleDBAccess.getById(id);
         return haltestelle == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(new HaltestelleDtoOut(haltestelle));
     }
@@ -55,7 +55,7 @@ public class HaltestelleController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable int id) {
+    public ResponseEntity<Void> delete(@PathVariable("id") int id) {
         return haltestelleDBAccess.delete(id) ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
     }
 }
