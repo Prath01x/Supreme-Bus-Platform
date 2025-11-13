@@ -64,4 +64,15 @@ public class FahrzeugController {
         return ResponseEntity.ok(new FahrzeugDtoOut(updated));
     }
 
+    @GetMapping("/search")
+    public ResponseEntity<List<FahrzeugDtoOut>> search(
+            @RequestParam(name = "modell", required = false) String modell,
+            @RequestParam(name = "kennzeichen", required = false) String kennzeichen,
+            @RequestParam(name = "min", required = false) Integer min,
+            @RequestParam(name = "max", required = false) Integer max
+    ) {
+        List<Fahrzeug> result = fahrzeugDBAccess.search(modell, kennzeichen, min, max);
+        return ResponseEntity.ok(result.stream().map(FahrzeugDtoOut::new).toList());
+    }
+
 }

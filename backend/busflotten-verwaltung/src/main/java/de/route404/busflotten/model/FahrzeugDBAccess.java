@@ -2,6 +2,8 @@ package de.route404.busflotten.model;
 
 import java.util.List;
 
+import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,4 +44,40 @@ public class FahrzeugDBAccess {
         }
         return false;
     }
+    public List<Fahrzeug> search(String modell, String kennzeichen, Integer min, Integer max) {
+
+        StringBuilder sb = new StringBuilder("SELECT f FROM Fahrzeug f WHERE 1=1");
+
+        if (modell != null && !modell.isBlank()) {
+            sb.append(" AND LOWER(f.modell) LIKE LOWER(:modell)");
+        }
+        if (kennzeichen != null && !kennzeichen.isBlank()) {
+            sb.append(" AND LOWER(f.kennzeichen) LIKE LOWER(:kennzeichen)");
+        }
+        if (min != null) {
+            sb.append(" AND f.sitze >= :min");
+        }
+        if (max != null) {
+            sb.append(" AND f.sitze <= :max");
+        }
+
+        TypedQuery<Fahrzeug> query = entityManager
+                .createQuery(sb.toString(), Fahrzeug.class);
+
+        if (modell != null && !modell.isBlank()) {
+            query.setParameter("modell", "%" + modell + "%");
+        }
+        if (kennzeichen != null && !kennzeichen.isBlank()) {
+            query.setParameter("kennzeichen", "%" + kennzeichen + "%");
+        }
+        if (min != null) {
+            query.setParameter("min", min);
+        }
+        if (max != null) {
+            query.setParameter("max", max);
+        }
+
+        return query.getResultList();
+    }
+
 }

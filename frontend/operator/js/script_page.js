@@ -88,7 +88,9 @@ vehicleForm.addEventListener("submit", async (e) => {
 // ------------------------------
 // Fahrzeugliste laden (mit Löschbutton)
 // ------------------------------
-async function loadVehicles() {
+async function loadVehicles(page = 1) {
+    currentPage = page;
+
     try {
         const res = await fetch(`${API_BASE}/all`, {
             headers: { "Accept": "application/json" }
@@ -100,20 +102,146 @@ async function loadVehicles() {
         }
 
         const vehicles = await res.json();
-        console.log("Geladene Fahrzeuge:", vehicles);
 
-        if (vehicles.length === 0) {
+        // PAGINATION BERECHNUNG
+        const total = vehicles.length;
+        const totalPages = Math.ceil(total / pageSize);
+
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+        const pageVehicles = vehicles.slice(start, end);
+
+        // VEHICLES RENDERING (wie bisher, nur pageVehicles nutzen!)
+        if (pageVehicles.length === 0) {
             listContainer.innerHTML = "<em>Keine Fahrzeuge vorhanden.</em>";
-            return;
+        } else {
+            listContainer.innerHTML = pageVehicles.map(v => {
+                const emoji = v.sitze > 10 ? "🚌" : v.sitze > 2 ? "🚙" : "🚗";
+                const modellText = v.modell || "unbekannt";
+                const ausstattText = v.ausstattung || "-";
+
+                return `
+                    <div class="vehicle-entry" data-id="${v.id}">
+                        <div class="license">${emoji} ${v.kennzeichen}</div>
+                        <div class="info-line"><span class="label">Modell:</span> <span class="value">${modellText}</span></div>
+                        <div class="info-line"><span class="label">Sitze:</span> <span class="value">${v.sitze}</span></div>
+                        <div class="info-line"><span class="label">Ausstattung:</span> <span class="value">${ausstattText}</span></div>
+                        <div class="button-row">
+                            <button class="edit-btn" data-id="${v.id}">✏️ Bearbeiten</button>
+                            <button class="delete-btn" data-id="${v.id}">🗑️ Löschen</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
         }
 
-        // Anzeige generieren – jetzt mit Löschbuttons
-        listContainer.innerHTML = vehicles.map(v => {
-            const emoji = v.sitze > 10 ? "🚌" : v.sitze > 2 ? "🚙" : "🚗";
-            const modellText = v.modell ? v.modell : "unbekannt";
-            const ausstattText = v.ausstattung ? v.ausstattung : "-";
+        renderPagination(totalPages);
 
-            return `
+    } catch (err) {
+        console.error("Fehler beim Laden der Fahrzeugliste:", err);
+        listContainer.innerHTML = "Server nicht erreichbar.";
+    }
+}
+// ------------------------------
+// Pagination Rendering
+// ------------------------------
+
+let currentPage = 1;
+const pageSize = 5;
+let isSearching = false;
+
+function renderPagination(totalPages) {
+    const pagination = document.getElementById("pagination");
+
+    if (totalPages <= 1) {
+        pagination.innerHTML = "";
+        return;
+    }
+
+    let html = "";
+
+    // ◀ Zurück
+    if (currentPage > 1) {
+        html += `<button onclick="changePage(${currentPage - 1})">◀</button>`;
+    }
+
+    // Erste Seite immer anzeigen
+    html += pageButton(1);
+
+    // Ellipsis vorne
+    if (currentPage > 3) {
+        html += `<span class="dots">...</span>`;
+    }
+
+    // Seiten um die aktuelle Seite herum
+    const start = Math.max(2, currentPage - 1);
+    const end = Math.min(totalPages - 1, currentPage + 1);
+
+    for (let i = start; i <= end; i++) {
+        html += pageButton(i);
+    }
+
+    // Ellipsis hinten
+    if (currentPage < totalPages - 2) {
+        html += `<span class="dots">...</span>`;
+    }
+
+    // Letzte Seite immer anzeigen
+    if (totalPages > 1) {
+        html += pageButton(totalPages);
+    }
+
+    // Weiter ▶
+    if (currentPage < totalPages) {
+        html += `<button onclick="changePage(${currentPage + 1})">▶</button>`;
+    }
+
+    pagination.innerHTML = html;
+}
+
+function pageButton(pageNumber) {
+    return `<button 
+                class="${pageNumber === currentPage ? "active" : ""}" 
+                onclick="changePage(${pageNumber})">
+                ${pageNumber}
+            </button>`;
+}
+
+function changePage(page) {
+    currentPage = page;
+
+    if (isSearching) {
+        searchVehicles(page);
+    } else {
+        loadVehicles(page);
+    }
+}
+
+function applyPagination() {
+    const total = filteredVehicles.length;
+    const totalPages = Math.ceil(total / pageSize);
+
+    renderVehicleList();
+    renderPagination(totalPages);
+}
+
+function renderVehicleList() {
+    const start = (currentPage - 1) * pageSize;
+    const end = start + pageSize;
+
+    const items = filteredVehicles.slice(start, end);
+
+    if (items.length === 0) {
+        listContainer.innerHTML = "<em>Keine Fahrzeuge gefunden.</em>";
+        return;
+    }
+
+    listContainer.innerHTML = items.map(v => {
+        const emoji = v.sitze > 10 ? "🚌" : v.sitze > 2 ? "🚙" : "🚗";
+        const modellText = v.modell || "unbekannt";
+        const ausstattText = v.ausstattung || "-";
+
+        return `
         <div class="vehicle-entry" data-id="${v.id}">
             <div class="license">${emoji} ${v.kennzeichen}</div>
             <div class="info-line"><span class="label">Modell:</span> <span class="value">${modellText}</span></div>
@@ -125,22 +253,69 @@ async function loadVehicles() {
             </div>
         </div>
     `;
-        }).join("");
+    }).join("");
 
-        // Event-Listener für Buttons
-        document.querySelectorAll(".delete-btn").forEach(btn =>
-            btn.addEventListener("click", async e => {
-                const id = e.target.dataset.id;
-                await deleteVehicle(id);
-            })
-        );
+    // Event-Listener nach dem Rendern hinzufügen
+    document.querySelectorAll(".delete-btn").forEach(btn =>
+        btn.addEventListener("click", async e => {
+            await deleteVehicle(e.target.dataset.id);
+        })
+    );
 
-        document.querySelectorAll(".edit-btn").forEach(btn =>
-            btn.addEventListener("click", e => openEditModal(e.target.dataset.id))
-        );
+    document.querySelectorAll(".edit-btn").forEach(btn =>
+        btn.addEventListener("click", e => openEditModal(e.target.dataset.id))
+    );
+}
+
+// ------------------------------
+// Search Funktionsalität
+// ------------------------------
+
+document.getElementById("searchBtn")
+    .addEventListener("click", () => {
+        isSearching = true;
+        searchVehicles(1);
+    });
+
+document.getElementById("resetBtn")
+    .addEventListener("click", async () => {
+        isSearching = false;
+
+        document.getElementById("searchModel").value = "";
+        document.getElementById("searchPlate").value = "";
+        document.getElementById("minSeats").value = "";
+        document.getElementById("maxSeats").value = "";
+
+        await loadVehicles(1);
+    });
+
+
+async function searchVehicles(page = 1) {
+    currentPage = page;
+
+    const modell = document.getElementById("searchModel").value.trim();
+    const plate = document.getElementById("searchPlate").value.trim();
+    const min = document.getElementById("minSeats").value.trim();
+    const max = document.getElementById("maxSeats").value.trim();
+
+    const params = new URLSearchParams();
+
+    if (modell) params.append("modell", modell);
+    if (plate) params.append("kennzeichen", plate);
+    if (min) params.append("min", min);
+    if (max) params.append("max", max);
+
+    try {
+        const res = await fetch(`${API_BASE}/search?${params.toString()}`);
+        const vehicles = await res.json();
+
+        allVehicles = vehicles;
+        filteredVehicles = vehicles;
+
+        applyPagination();
 
     } catch (err) {
-        console.error("Fehler beim Laden der Fahrzeugliste:", err);
+        console.error("Fehler bei der Suche:", err);
         listContainer.innerHTML = "Server nicht erreichbar.";
     }
 }

@@ -281,3 +281,102 @@ main.addVehicleWide #addVehicle {
 .modal.show {
     display: flex;
 }
+.pagination {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    align-items: center;
+    flex-wrap: nowrap; /* Wichtig! Kein Umbruch */
+}
+
+/* Pagination Buttons überschreiben globales width:100% */
+.pagination button {
+    width: auto !important;
+    display: inline-block;
+    background-color: #c40000;
+    color: white;
+    border: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    min-width: 32px;
+    white-space: nowrap;
+}
+
+.pagination button.active {
+    background-color: #800000;
+    font-weight: bold;
+}
+
+.pagination button:hover {
+    background-color: #a00000;
+}
+
+.pagination .dots {
+    padding: 0 0.3rem;
+    color: #800000;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* ------------------------------
+   Search Area
+------------------------------ */
+.search-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    padding: 1rem;
+    background: #ffeaea;
+    border-radius: 10px;
+    margin-bottom: 1.2rem;
+    align-items: center;
+}
+
+.search-area input {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+#searchModel {
+    flex: 1;
+}
+
+#minSeats, #maxSeats {
+    width: 120px;
+}
+
+.search-btn {
+    background-color: #c40000;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.search-btn:hover {
+    background-color: #800000;
+}
+.reset-btn {
+    background-color: #777;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.reset-btn:hover {
+    background-color: #555;
+}
+
+

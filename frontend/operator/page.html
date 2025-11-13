@@ -54,9 +54,21 @@
 
         <!-- rechte Spalte -->
         <div class="col-right">
-            <div class="placeholder">
+            <div id="searchArea" class="search-area">
+                <input type="text" id="searchModel" placeholder="Modell suchen..." />
+                <input type="text" id="searchPlate" placeholder="Kennzeichen..." />
 
+                <input type="number" id="minSeats" placeholder="Min Sitze" min="0" />
+                <input type="number" id="maxSeats" placeholder="Max Sitze" min="0" />
+
+                <button id="searchBtn" class="search-btn">Suchen</button>
+                <button id="resetBtn" class="reset-btn">Reset</button>
             </div>
+
+
+
+            <div class="placeholder"></div>
+            <div id="pagination" class="pagination"></div>
         </div>
 
     </section>
