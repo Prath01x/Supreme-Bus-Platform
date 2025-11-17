@@ -1,0 +1,144 @@
+# GitLab CI/CD Pipeline für Supreme Bus Travelling
+
+stages:
+  - build
+  - test
+  - verify
+
+variables:
+  MAVEN_CLI_OPTS: "-B -V"
+  MAVEN_OPTS: "-Dmaven.test.failure.ignore=false"
+  GIT_DEPTH: "0"
+
+cache:
+  paths:
+    - .m2/repository
+
+# ===== TEMPLATES (wiederverwendbar) =====
+
+.build_template: &build_template
+  stage: build
+  image: maven:3.9.11-eclipse-temurin-25-alpine
+
+.test_template: &test_template
+  stage: test
+  image: maven:3.9.11-eclipse-temurin-25-alpine
+  allow_failure: true
+  artifacts:
+    when: always
+    reports:
+      junit: backend/*/target/surefire-reports/*.xml
+    paths:
+      - backend/*/target/surefire-reports/
+
+.verify_template: &verify_template
+  stage: verify
+  image: maven:3.9.11-eclipse-temurin-25-alpine
+  allow_failure: true
+  only:
+    - main
+    - develop
+
+# ===== KUNDEN-MANAGEMENT =====
+
+build-kunden-management:
+  <<: *build_template
+  script:
+    - echo "Building Kunden-Management..."
+    - cd backend/kunden-management
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - backend/kunden-management/target/
+
+test-kunden-management:
+  <<: *test_template
+  script:
+    - echo "Testing Kunden-Management..."
+    - cd backend/kunden-management
+    - mvn $MAVEN_CLI_OPTS test
+
+verify-kunden-management:
+  <<: *verify_template
+  script:
+    - echo "Verifying Kunden-Management..."
+    - cd backend/kunden-management
+    - mvn $MAVEN_CLI_OPTS spotless:check
+
+# ===== TICKET-SHOP =====
+
+build-ticket-shop:
+  <<: *build_template
+  script:
+    - echo "Building Ticket-Shop..."
+    - cd backend/ticket-shop
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - backend/ticket-shop/target/
+
+test-ticket-shop:
+  <<: *test_template
+  script:
+    - echo "Testing Ticket-Shop..."
+    - cd backend/ticket-shop
+    - mvn $MAVEN_CLI_OPTS test
+
+verify-ticket-shop:
+  <<: *verify_template
+  script:
+    - echo "Verifying Ticket-Shop..."
+    - cd backend/ticket-shop
+    - mvn $MAVEN_CLI_OPTS spotless:check
+
+# ===== TICKETVERSAND =====
+
+build-ticketversand:
+  <<: *build_template
+  script:
+    - echo "Building Ticketversand..."
+    - cd backend/ticketversand
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - backend/ticketversand/target/
+
+test-ticketversand:
+  <<: *test_template
+  script:
+    - echo "Testing Ticketversand..."
+    - cd backend/ticketversand
+    - mvn $MAVEN_CLI_OPTS test
+
+verify-ticketversand:
+  <<: *verify_template
+  script:
+    - echo "Verifying Ticketversand..."
+    - cd backend/ticketversand
+    - mvn $MAVEN_CLI_OPTS spotless:check
+
+# ===== BUSFLOTTEN-VERWALTUNG =====
+
+build-busflotten:
+  <<: *build_template
+  script:
+    - echo "Building Busflotten-Verwaltung..."
+    - cd backend/busflotten-verwaltung
+    - mvn $MAVEN_CLI_OPTS clean compile
+  artifacts:
+    paths:
+      - backend/busflotten-verwaltung/target/
+
+test-busflotten:
+  <<: *test_template
+  script:
+    - echo "Testing Busflotten-Verwaltung..."
+    - cd backend/busflotten-verwaltung
+    - mvn $MAVEN_CLI_OPTS test
+
+verify-busflotten:
+  <<: *verify_template
+  script:
+    - echo "Verifying Busflotten-Verwaltung..."
+    - cd backend/busflotten-verwaltung
+    - mvn $MAVEN_CLI_OPTS spotless:check
