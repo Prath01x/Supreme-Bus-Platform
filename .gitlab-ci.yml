@@ -38,6 +38,7 @@ cache:
   only:
     - main
     - develop
+    - feature/ci-cd-pipeline-v2
 
 # ===== KUNDEN-MANAGEMENT =====
 
