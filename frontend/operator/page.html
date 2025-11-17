@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Dashboard</title>
+    <link rel="stylesheet" href="css/style_page.css">
+</head>
+<body>
+<header>
+    <h1>Willkommen, Operator!</h1>
+    <nav>
+        <ul class="tabs">
+            <li class="active" data-tab="addVehicle">Fahrzeuge anlegen</li>
+            <li data-tab="createSchedule">Fahrplan anlegen</li>
+            <li data-tab="moreFunctions">Weitere Funktionen</li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- Tab 1: Fahrzeuge anlegen -->
+    <section id="addVehicle" class="tab-content active">
+
+        <h2>Fahrzeug anlegen</h2>
+        <h2 class="rightTitle">Aktuelle Fahrzeuge</h2>
+
+        <!-- linke Spalte -->
+        <div class="col-left">
+            <form id="vehicle-form">
+                <div class="form-group">
+                    <label for="licensePlate">Kennzeichen</label>
+                    <input type="text" id="licensePlate" name="licensePlate" placeholder="z. B. B-AB 1234" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Modell</label>
+                    <input type="text" id="model" name="model" placeholder="z. B. Mercedes Sprinter" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="capacity">Kapazität</label>
+                    <input type="number" id="capacity" name="capacity" placeholder="z. B. 5" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="equipment">Ausstattung</label>
+                    <textarea id="equipment" name="equipment" rows="3" placeholder="z. B. Klimaanlage, Navi, Automatik"></textarea>
+                </div>
+
+                <button type="submit">Fahrzeug speichern</button>
+            </form>
+        </div>
+
+        <!-- rechte Spalte -->
+        <div class="col-right">
+            <div class="placeholder">
+
+            </div>
+        </div>
+
+    </section>
+
+
+
+    <!-- Tab 3: Fahrplan anlegen -->
+    <section id="createSchedule" class="tab-content">
+        <h2>Fahrplan anlegen</h2>
+        <p>Hier können neue Fahrpläne erstellt und bearbeitet werden.</p>
+        <div class="placeholder">
+            🕒 Noch kein Fahrplan vorhanden. <br>
+            <em>Später können hier Zeiten, Routen und Fahrer zugeordnet werden.</em>
+        </div>
+    </section>
+
+    <!-- Tab 4: Weitere Funktionen -->
+    <section id="moreFunctions" class="tab-content">
+        <h2>Weitere Funktionen</h2>
+        <p>Hier können zukünftig weitere Operator-Tools integriert werden.</p>
+        <div class="placeholder">
+            ⚙️ Platzhalter für zukünftige Features.
+        </div>
+    </section>
+</main>
+
+<!-- Modal zum Bearbeiten eines Fahrzeugs -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3>Fahrzeug bearbeiten</h3>
+        <form id="edit-form">
+            <input type="hidden" id="edit-id">
+
+            <div class="form-group">
+                <label for="edit-licensePlate">Kennzeichen</label>
+                <input type="text" id="edit-licensePlate" required />
+            </div>
+
+            <div class="form-group">
+                <label for="edit-model">Modell</label>
+                <input type="text" id="edit-model" required />
+            </div>
+
+            <div class="form-group">
+                <label for="edit-capacity">Kapazität</label>
+                <input type="number" id="edit-capacity" required />
+            </div>
+
+            <div class="form-group">
+                <label for="edit-equipment">Ausstattung</label>
+                <textarea id="edit-equipment" rows="3"></textarea>
+            </div>
+
+            <div class="modal-buttons">
+                <button type="submit">💾 Speichern</button>
+                <button type="button" id="edit-cancel">Abbrechen</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script src="js/script_page.js"></script>
+</body>
+</html>

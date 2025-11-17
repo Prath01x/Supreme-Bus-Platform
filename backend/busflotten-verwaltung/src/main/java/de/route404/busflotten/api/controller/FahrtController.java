@@ -1,0 +1,75 @@
+package de.route404.busflotten.api.controller;
+
+import java.util.List;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import de.route404.busflotten.api.dto.FahrtDtoIn;
+import de.route404.busflotten.api.dto.FahrtDtoOut;
+import de.route404.busflotten.model.FahrtDBAccess;
+import de.route404.busflotten.model.FahrzeugDBAccess;
+import de.route404.busflotten.model.HaltestelleDBAccess;
+import de.route404.busflotten.model.entities.Fahrt;
+import de.route404.busflotten.model.entities.Fahrzeug;
+import de.route404.busflotten.model.entities.Haltestelle;
+
+@RestController
+@RequestMapping("/api/fahrten")
+public class FahrtController {
+
+    private final FahrtDBAccess fahrtDBAccess;
+    private final FahrzeugDBAccess fahrzeugDBAccess;
+    private final HaltestelleDBAccess haltestelleDBAccess;
+
+    public FahrtController(FahrtDBAccess fahrtDBAccess, FahrzeugDBAccess fahrzeugDBAccess, HaltestelleDBAccess haltestelleDBAccess) {
+        this.fahrtDBAccess = fahrtDBAccess;
+        this.fahrzeugDBAccess = fahrzeugDBAccess;
+        this.haltestelleDBAccess = haltestelleDBAccess;
+    }
+
+    @PostMapping("/create")
+    public ResponseEntity<FahrtDtoOut> create(@RequestBody FahrtDtoIn fahrtDtoIn) {
+        Fahrzeug fahrzeug = fahrzeugDBAccess.getById(fahrtDtoIn.fahrzeugId());
+        Haltestelle startHaltestelle = haltestelleDBAccess.getById(fahrtDtoIn.startHaltestelleId());
+        Haltestelle zielHaltestelle = haltestelleDBAccess.getById(fahrtDtoIn.zielHaltestelleId());
+
+        if (fahrzeug == null || startHaltestelle == null || zielHaltestelle == null) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        Fahrt fahrt = new Fahrt();
+        fahrt.setFahrzeug(fahrzeug);
+        fahrt.setStartHaltestelle(startHaltestelle);
+        fahrt.setZielHaltestelle(zielHaltestelle);
+        fahrt.setAbfahrtsZeit(fahrtDtoIn.abfahrtsZeit());
+        fahrt.setAnkunftsZeit(fahrtDtoIn.ankunftsZeit());
+        fahrt.setGrundpreis(fahrtDtoIn.grundpreis());
+        fahrt.setIstAktiv(fahrtDtoIn.istAktiv());
+
+        Fahrt saved = fahrtDBAccess.create(fahrt);
+        return ResponseEntity.ok(new FahrtDtoOut(saved));
+    }
+    
+    @GetMapping("/{id}")
+    public ResponseEntity<FahrtDtoOut> getById(@PathVariable int id) {
+        Fahrt fahrt = fahrtDBAccess.getById(id);
+        return fahrt == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(new FahrtDtoOut(fahrt));
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<List<FahrtDtoOut>> getAll() {
+        return ResponseEntity.ok(fahrtDBAccess.getAll().stream().map(FahrtDtoOut::new).toList());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable int id) {
+        return fahrtDBAccess.delete(id) ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
+    }
+}

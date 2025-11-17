@@ -29,7 +29,7 @@ import de.route404.busflotten.model.entities.Angebot;
 public class TestAngebotDBAccess {
 
     @Autowired
-    private AngebotDBAccess dbAccess;
+    private AngebotDBAccess angebotDBAccess;
 
     @BeforeAll
     public static void setup() {
@@ -46,8 +46,21 @@ public class TestAngebotDBAccess {
     @Test
     public void testCreateAngebot()
     {
-        Angebot angebot1 = dbAccess.createAngebot("Angebot1", "Beschreibung1", new BigDecimal("9.99"), LocalDate.of(2025, 11, 1), true);
-        Angebot angebot2 = dbAccess.createAngebot("Angebot2", "Beschreibung2", new BigDecimal("18.42"), LocalDate.of(2026, 12, 2), false);
+        Angebot angebot1 = new Angebot();
+        angebot1.setName("Angebot1");
+        angebot1.setBeschreibung("Beschreibung1");
+        angebot1.setRabattProzent(new BigDecimal("9.99"));
+        angebot1.setGueltigBis(LocalDate.of(2025, 11, 1));
+        angebot1.setIstLastMinute(true);
+        angebot1 = angebotDBAccess.create(angebot1);
+
+        Angebot angebot2 = new Angebot();
+        angebot2.setName("Angebot2");
+        angebot2.setBeschreibung("Beschreibung2");
+        angebot2.setRabattProzent(new BigDecimal("18.42"));
+        angebot2.setGueltigBis(LocalDate.of(2026, 12, 2));
+        angebot2.setIstLastMinute(false);
+        angebot2 = angebotDBAccess.create(angebot2);
 
         System.out.println(angebot1);
         System.out.println(angebot2);
@@ -60,7 +73,7 @@ public class TestAngebotDBAccess {
     @Test
     public void testFindAngebotById()
     {
-        Angebot angebot = dbAccess.getAngebotById(1);
+        Angebot angebot = angebotDBAccess.getById(1);
 
         System.out.println(angebot);
 
@@ -72,7 +85,7 @@ public class TestAngebotDBAccess {
     @Test
     public void testFindAlleAngebote()
     {
-        List<Angebot> angebote = new ArrayList<>(dbAccess.getAlleAngebote());
+        List<Angebot> angebote = new ArrayList<>(angebotDBAccess.getAll());
 
         System.out.println(angebote);
 
@@ -84,7 +97,13 @@ public class TestAngebotDBAccess {
     @Test
     public void testUpdateAngebot()
     {
-        Angebot angebot = dbAccess.updateAngebot(1, "Angebot2", "Beschreibung2", new BigDecimal("18.42"), LocalDate.of(2026, 12, 2), false);
+        Angebot angebot = new Angebot();
+        angebot.setName("Angebot2");
+        angebot.setBeschreibung("Beschreibung2");
+        angebot.setRabattProzent(new BigDecimal("18.42"));
+        angebot.setGueltigBis(LocalDate.of(2026, 12, 2));
+        angebot.setIstLastMinute(false);
+        angebot = angebotDBAccess.update(angebot);
 
         System.out.println(angebot);
 
@@ -99,14 +118,14 @@ public class TestAngebotDBAccess {
     @Test
     public void testDeleteAngebot()
     {
-        Angebot angebot = dbAccess.getAngebotById(1);
+        Angebot angebot = angebotDBAccess.getById(1);
 
         System.out.println(angebot);
 
         assertEquals(1, angebot.getId());
         assertNotNull(angebot);
 
-        boolean deleted = dbAccess.deleteAngebot(1);
+        boolean deleted = angebotDBAccess.delete(1);
 
         assertTrue(deleted);
     }
