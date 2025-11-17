@@ -1,10 +1,40 @@
-// stats.js - Statistik Dashboard Logic
+// ============================================
+// STATISTIK DASHBOARD - Supreme Bus Travelling
+// ============================================
+// Diese Datei verwaltet das Statistik-Dashboard mit:
+// - Zeitraumfiltern (Gesamt, Monat, Woche, 24h, Custom)
+// - KPI-Anzeige (Buchungen, Fuhrpark, Auslastung)
+// - Dynamischen Diagrammen
+// - CSV/PDF Export
+//
+// Status: Mock-Daten aktiv - Backend-Anbindung vorbereitet
+// TODO: Backend-Controller erstellen und API-Calls aktivieren
+// ============================================
 
+// ============================================
+// API KONFIGURATION
+// ============================================
+// TODO: Backend-Endpoint anpassen wenn StatistikController fertig ist
+// Erwarteter Service: kunden-management oder eigener statistik-service
+const API_BASE = "http://localhost:8081/api/statistik";
+
+// API aktivieren/deaktivieren für Entwicklung
+const USE_MOCK_DATA = true; // TODO: Auf false setzen wenn Backend fertig
+
+// ============================================
+// GLOBALE VARIABLEN
+// ============================================
 let currentFilter = 'month';
 let customStartDate = null;
 let customEndDate = null;
 
-// Mock-Daten für Top Städte
+// ============================================
+// MOCK-DATEN (Temporär - wird durch API ersetzt)
+// ============================================
+// TODO: Diese Daten werden später durch Backend-Calls ersetzt
+
+// Mock: Top Städte
+// Backend DTO: { rank: number, city: string, bookings: number }
 const topCitiesAll = [
     { rank: 1, city: "Berlin", bookings: 342 },
     { rank: 2, city: "München", bookings: 298 },
@@ -13,7 +43,8 @@ const topCitiesAll = [
     { rank: 5, city: "Frankfurt", bookings: 151 }
 ];
 
-// Mock-Daten für Buchungen (verschiedene Zeiträume)
+// Mock: Buchungen nach Zeitraum
+// Backend DTO: { label: string, bookings: number }
 const bookingDataByFilter = {
     all: {
         title: 'Buchungen nach Monat',
@@ -55,7 +86,8 @@ const bookingDataByFilter = {
     }
 };
 
-// KPI Daten nach Filter
+// Mock: KPI Daten nach Filter
+// Backend DTO: { totalBookings: number, fleetSize: number, utilization: number }
 const kpiDataByFilter = {
     all: { totalBookings: 2740, fleetSize: 18, utilization: 67 },
     month: { totalBookings: 210, fleetSize: 18, utilization: 65 },
@@ -63,7 +95,127 @@ const kpiDataByFilter = {
     day: { totalBookings: 47, fleetSize: 18, utilization: 58 }
 };
 
-// Event Listener
+// ============================================
+// BACKEND API FUNKTIONEN (Vorbereitet)
+// ============================================
+
+/**
+ * Holt KPI-Daten vom Backend für einen bestimmten Zeitraum
+ * @param {string} filter - Zeitfilter: 'all', 'month', 'week', 'day', 'custom'
+ * @param {string} startDate - Start-Datum (nur bei custom)
+ * @param {string} endDate - End-Datum (nur bei custom)
+ * @returns {Promise<Object>} KPI-Daten
+ *
+ * TODO: Backend-Endpoint erstellen
+ * GET /api/statistik/kpis?filter={filter}&start={startDate}&end={endDate}
+ * Response: { totalBookings: number, fleetSize: number, utilization: number }
+ */
+async function fetchKPIData(filter, startDate = null, endDate = null) {
+    if (USE_MOCK_DATA) {
+        return kpiDataByFilter[filter] || kpiDataByFilter.month;
+    }
+
+    try {
+        let url = `${API_BASE}/kpis?filter=${filter}`;
+        if (startDate && endDate) {
+            url += `&start=${startDate}&end=${endDate}`;
+        }
+
+        const res = await fetch(url, {
+            headers: { "Accept": "application/json" }
+        });
+
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        }
+
+        return await res.json();
+    } catch (err) {
+        console.error("Fehler beim Laden der KPI-Daten:", err);
+        alert("KPI-Daten konnten nicht geladen werden!");
+        return kpiDataByFilter.month; // Fallback auf Mock
+    }
+}
+
+/**
+ * Holt Buchungsdaten für Diagramm vom Backend
+ * @param {string} filter - Zeitfilter
+ * @param {string} startDate - Start-Datum (nur bei custom)
+ * @param {string} endDate - End-Datum (nur bei custom)
+ * @returns {Promise<Object>} Chart-Daten mit title und data array
+ *
+ * TODO: Backend-Endpoint erstellen
+ * GET /api/statistik/buchungen?filter={filter}&start={startDate}&end={endDate}
+ * Response: { title: string, data: [{ label: string, bookings: number }] }
+ */
+async function fetchBookingData(filter, startDate = null, endDate = null) {
+    if (USE_MOCK_DATA) {
+        return bookingDataByFilter[filter] || bookingDataByFilter.month;
+    }
+
+    try {
+        let url = `${API_BASE}/buchungen?filter=${filter}`;
+        if (startDate && endDate) {
+            url += `&start=${startDate}&end=${endDate}`;
+        }
+
+        const res = await fetch(url, {
+            headers: { "Accept": "application/json" }
+        });
+
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        }
+
+        return await res.json();
+    } catch (err) {
+        console.error("Fehler beim Laden der Buchungsdaten:", err);
+        alert("Buchungsdaten konnten nicht geladen werden!");
+        return bookingDataByFilter.month; // Fallback
+    }
+}
+
+/**
+ * Holt Top 5 Städte vom Backend
+ * @param {string} filter - Zeitfilter
+ * @param {string} startDate - Start-Datum (nur bei custom)
+ * @param {string} endDate - End-Datum (nur bei custom)
+ * @returns {Promise<Array>} Top Städte
+ *
+ * TODO: Backend-Endpoint erstellen
+ * GET /api/statistik/top-staedte?filter={filter}&start={startDate}&end={endDate}
+ * Response: [{ rank: number, city: string, bookings: number }]
+ */
+async function fetchTopCities(filter, startDate = null, endDate = null) {
+    if (USE_MOCK_DATA) {
+        return topCitiesAll;
+    }
+
+    try {
+        let url = `${API_BASE}/top-staedte?filter=${filter}`;
+        if (startDate && endDate) {
+            url += `&start=${startDate}&end=${endDate}`;
+        }
+
+        const res = await fetch(url, {
+            headers: { "Accept": "application/json" }
+        });
+
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+        }
+
+        return await res.json();
+    } catch (err) {
+        console.error("Fehler beim Laden der Top Städte:", err);
+        alert("Top Städte konnten nicht geladen werden!");
+        return topCitiesAll; // Fallback
+    }
+}
+
+// ============================================
+// EVENT LISTENER SETUP
+// ============================================
 document.addEventListener('DOMContentLoaded', () => {
     // Click Handler für Zeit-Buttons
     document.querySelectorAll('.time-btn').forEach(btn => {
@@ -73,27 +225,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Auto-Update bei Datum-Änderung
+    // Auto-Update bei Datum-Änderung (Custom Range)
     document.getElementById('startDate').addEventListener('change', handleCustomDateChange);
     document.getElementById('endDate').addEventListener('change', handleCustomDateChange);
 
-    // Initial laden
+    // Initial Dashboard laden
     updateDashboard();
 });
 
-// Custom Date Change Handler
-function handleCustomDateChange() {
-    const startDate = document.getElementById('startDate').value;
-    const endDate = document.getElementById('endDate').value;
+// ============================================
+// ZEITFILTER FUNKTIONEN
+// ============================================
 
-    if (startDate && endDate) {
-        customStartDate = startDate;
-        customEndDate = endDate;
-        updateDashboard();
-    }
-}
-
-// Zeitraum Filter setzen
+/**
+ * Setzt den aktiven Zeitfilter und aktualisiert das Dashboard
+ * @param {string} filter - Zeitfilter-Wert
+ * @param {HTMLElement} buttonElement - Geklickter Button
+ */
 function setTimeFilter(filter, buttonElement) {
     currentFilter = filter;
 
@@ -123,24 +271,24 @@ function setTimeFilter(filter, buttonElement) {
     updateDashboard();
 }
 
-// Dashboard aktualisieren
-function updateDashboard() {
-    updatePeriodDisplay();
-    updateKPIs();
+/**
+ * Handler für Custom Date Änderungen
+ * Aktualisiert Dashboard automatisch wenn beide Daten gesetzt sind
+ */
+function handleCustomDateChange() {
+    const startDate = document.getElementById('startDate').value;
+    const endDate = document.getElementById('endDate').value;
 
-    // Diagramm bei 24h verstecken
-    const chartSection = document.getElementById('bookingsChartSection');
-    if (currentFilter === 'day') {
-        chartSection.style.display = 'none';
-    } else {
-        chartSection.style.display = 'block';
-        renderBookingsChart();
+    if (startDate && endDate) {
+        customStartDate = startDate;
+        customEndDate = endDate;
+        updateDashboard();
     }
-
-    renderTopCities();
 }
 
-// Zeitraum-Anzeige aktualisieren
+/**
+ * Aktualisiert Zeitraum-Anzeige
+ */
 function updatePeriodDisplay() {
     const periodEl = document.getElementById('currentPeriod');
     let text = 'Aktueller Zeitraum: ';
@@ -166,28 +314,76 @@ function updatePeriodDisplay() {
     periodEl.textContent = text;
 }
 
-// KPIs aktualisieren
-function updateKPIs() {
-    const kpiData = kpiDataByFilter[currentFilter] || kpiDataByFilter.month;
+// ============================================
+// DASHBOARD UPDATE FUNKTIONEN
+// ============================================
 
+/**
+ * Hauptfunktion zum Aktualisieren des gesamten Dashboards
+ * Lädt alle Daten neu basierend auf aktuellem Filter
+ *
+ * TODO: Wenn Backend fertig, hier async/await nutzen
+ */
+async function updateDashboard() {
+    updatePeriodDisplay();
+
+    // TODO: Alle Funktionen async machen wenn Backend angebunden
+    await updateKPIs();
+
+    // Diagramm bei 24h verstecken
+    const chartSection = document.getElementById('bookingsChartSection');
+    const statsGrid = document.getElementById('statsGrid');
+
+    if (currentFilter === 'day') {
+        chartSection.style.display = 'none';
+        statsGrid.style.display = 'grid';
+    } else {
+        chartSection.style.display = 'block';
+        statsGrid.style.display = 'grid';
+        await renderBookingsChart();
+    }
+
+    await renderTopCities();
+}
+
+/**
+ * Aktualisiert KPI Cards (Buchungen, Fuhrpark, Auslastung)
+ *
+ * TODO: Backend-Call aktivieren wenn API fertig
+ */
+async function updateKPIs() {
+    // Backend-Call (vorbereitet)
+    const kpiData = await fetchKPIData(currentFilter, customStartDate, customEndDate);
+
+    // UI aktualisieren
     document.getElementById('totalBookings').textContent = kpiData.totalBookings.toLocaleString();
     document.getElementById('fleetSize').textContent = kpiData.fleetSize;
     document.getElementById('busUtilization').textContent = kpiData.utilization + '%';
     document.getElementById('utilizationBar').style.width = kpiData.utilization + '%';
 }
 
-// Buchungs-Diagramm rendern
-function renderBookingsChart() {
+// ============================================
+// CHART RENDERING FUNKTIONEN
+// ============================================
+
+/**
+ * Rendert Buchungs-Balkendiagramm
+ *
+ * TODO: Backend-Call aktivieren wenn API fertig
+ */
+async function renderBookingsChart() {
     const chartContainer = document.getElementById('bookingsChart');
     const titleElement = document.getElementById('chartTitle');
     chartContainer.innerHTML = '';
 
-    const chartData = bookingDataByFilter[currentFilter] || bookingDataByFilter.month;
+    // Backend-Call (vorbereitet)
+    const chartData = await fetchBookingData(currentFilter, customStartDate, customEndDate);
     const data = chartData.data;
 
     // Titel aktualisieren
     titleElement.textContent = chartData.title;
 
+    // Diagramm zeichnen
     const maxValue = Math.max(...data.map(d => d.bookings));
 
     data.forEach(item => {
@@ -214,12 +410,20 @@ function renderBookingsChart() {
     });
 }
 
-// Top Städte rendern
-function renderTopCities() {
+/**
+ * Rendert Top 5 Städte Tabelle
+ *
+ * TODO: Backend-Call aktivieren wenn API fertig
+ */
+async function renderTopCities() {
     const citiesBody = document.getElementById('topCitiesBody');
     citiesBody.innerHTML = '';
 
-    topCitiesAll.forEach(city => {
+    // Backend-Call (vorbereitet)
+    const cities = await fetchTopCities(currentFilter, customStartDate, customEndDate);
+
+    // Tabelle füllen
+    cities.forEach(city => {
         const row = `
             <tr>
                 <td><span class="top-badge">#${city.rank}</span></td>
@@ -231,20 +435,33 @@ function renderTopCities() {
     });
 }
 
-// PDF Export
+// ============================================
+// EXPORT FUNKTIONEN
+// ============================================
+
+/**
+ * Exportiert aktuelle Seite als PDF via Browser-Druckfunktion
+ */
 function exportToPDF() {
     window.print();
 }
 
-// CSV Export Funktionen
-function exportTopCities() {
-    const csv = convertToCSV(topCitiesAll, ['Rang', 'Stadt', 'Buchungen']);
+/**
+ * Exportiert Top Städte als CSV
+ */
+async function exportTopCities() {
+    const cities = await fetchTopCities(currentFilter, customStartDate, customEndDate);
+    const csv = convertToCSV(cities, ['Rang', 'Stadt', 'Buchungen']);
     downloadCSV(csv, `top_staedte_${currentFilter}.csv`);
 }
 
-function exportChart(type) {
+/**
+ * Exportiert Chart-Daten als CSV
+ * @param {string} type - Chart-Typ ('bookings')
+ */
+async function exportChart(type) {
     if (type === 'bookings') {
-        const chartData = bookingDataByFilter[currentFilter] || bookingDataByFilter.month;
+        const chartData = await fetchBookingData(currentFilter, customStartDate, customEndDate);
         const csvData = chartData.data.map(item => ({
             Zeitraum: item.label,
             Buchungen: item.bookings
@@ -254,6 +471,12 @@ function exportChart(type) {
     }
 }
 
+/**
+ * Konvertiert Daten-Array zu CSV-String
+ * @param {Array} data - Daten
+ * @param {Array} headers - Spalten-Header
+ * @returns {string} CSV-String
+ */
 function convertToCSV(data, headers) {
     let csv = headers.join(',') + '\n';
     data.forEach(row => {
@@ -266,6 +489,11 @@ function convertToCSV(data, headers) {
     return csv;
 }
 
+/**
+ * Triggert CSV-Download im Browser
+ * @param {string} csv - CSV-Inhalt
+ * @param {string} filename - Dateiname
+ */
 function downloadCSV(csv, filename) {
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = window.URL.createObjectURL(blob);
@@ -275,3 +503,23 @@ function downloadCSV(csv, filename) {
     a.click();
     window.URL.revokeObjectURL(url);
 }
+
+// ============================================
+// BACKEND INTEGRATION CHECKLIST
+// ============================================
+/*
+TODO für Backend-Entwickler:
+
+1. StatistikController erstellen in kunden-management Service
+
+2. Endpoints implementieren:
+
+3. CORS-Konfiguration anpassen
+4. In dieser Datei ändern:
+   - USE_MOCK_DATA = false setzen (Zeile 19)
+   - API_BASE Port anpassen falls nötig (Zeile 16)
+
+5. Testen mit verschiedenen Zeitfiltern
+
+6. Mock-Daten entfernen (Zeilen 27-94) wenn alles funktioniert
+*/
