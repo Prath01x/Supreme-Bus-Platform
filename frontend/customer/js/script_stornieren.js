@@ -130,7 +130,7 @@ async function cancelBooking(id) {
 // (Schritt 1A: Haltestelle erstellen)
 async function createHaltestelle(name) {
     log(`Erstelle Haltestelle: ${name}...`);
-    const res = await fetch(`${API_BUSFLOTTE}/haltestellen/create`, {
+    const res = await fetch(`${API_BUSFLOTTE}/haltestellen`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -148,7 +148,7 @@ async function createHaltestelle(name) {
 // (Schritt 1C: Fahrzeug erstellen)
 async function createFahrzeug() {
     log("Erstelle Fahrzeug...");
-    const res = await fetch(`${API_BUSFLOTTE}/fahrzeuge/create`, {
+    const res = await fetch(`${API_BUSFLOTTE}/fahrzeuge`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -170,7 +170,7 @@ async function createFahrt(fahrzeugId, startId, zielId, abfahrtsZeit) {
     // Ankunftszeit (z.B. 2h später)
     const ankunft = new Date(abfahrtsZeit.getTime() + 2 * 60 * 60 * 1000);
 
-    const res = await fetch(`${API_BUSFLOTTE}/fahrten/create`, {
+    const res = await fetch(`${API_BUSFLOTTE}/fahrten`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
