@@ -20,7 +20,7 @@ public class FahrzeugController {
         this.fahrzeugDBAccess = fahrzeugDBAccess;
     }
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<FahrzeugDtoOut> create(@RequestBody FahrzeugDtoIn fahrzeugDtoIn) {
         Fahrzeug fahrzeug = new Fahrzeug();
         fahrzeug.setKennzeichen(fahrzeugDtoIn.kennzeichen());
@@ -43,14 +43,19 @@ public class FahrzeugController {
         return ResponseEntity.ok(fahrzeugDBAccess.getAll().stream().map(FahrzeugDtoOut::new).toList());
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable("id") int id) {
-        return fahrzeugDBAccess.delete(id) ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
+    @GetMapping("/search")
+    public ResponseEntity<List<FahrzeugDtoOut>> search(
+            @RequestParam(name = "modell", required = false) String modell,
+            @RequestParam(name = "kennzeichen", required = false) String kennzeichen,
+            @RequestParam(name = "min", required = false) Integer min,
+            @RequestParam(name = "max", required = false) Integer max
+    ) {
+        List<Fahrzeug> result = fahrzeugDBAccess.search(modell, kennzeichen, min, max);
+        return ResponseEntity.ok(result.stream().map(FahrzeugDtoOut::new).toList());
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<FahrzeugDtoOut> update(@PathVariable("id") int id,
-                                                 @RequestBody FahrzeugDtoIn fahrzeugDtoIn) {
+    public ResponseEntity<FahrzeugDtoOut> update(@PathVariable("id") int id, @RequestBody FahrzeugDtoIn fahrzeugDtoIn) {
         Fahrzeug existing = fahrzeugDBAccess.getById(id);
         if (existing == null) {
             return ResponseEntity.notFound().build();
@@ -65,15 +70,8 @@ public class FahrzeugController {
         return ResponseEntity.ok(new FahrzeugDtoOut(updated));
     }
 
-    @GetMapping("/search")
-    public ResponseEntity<List<FahrzeugDtoOut>> search(
-            @RequestParam(name = "modell", required = false) String modell,
-            @RequestParam(name = "kennzeichen", required = false) String kennzeichen,
-            @RequestParam(name = "min", required = false) Integer min,
-            @RequestParam(name = "max", required = false) Integer max
-    ) {
-        List<Fahrzeug> result = fahrzeugDBAccess.search(modell, kennzeichen, min, max);
-        return ResponseEntity.ok(result.stream().map(FahrzeugDtoOut::new).toList());
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable("id") int id) {
+        return fahrzeugDBAccess.delete(id) ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
     }
-
 }

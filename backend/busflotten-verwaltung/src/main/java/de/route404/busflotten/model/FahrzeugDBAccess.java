@@ -2,7 +2,6 @@ package de.route404.busflotten.model;
 
 import java.util.List;
 
-import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;

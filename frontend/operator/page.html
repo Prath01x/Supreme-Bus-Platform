@@ -12,7 +12,7 @@
     <nav>
         <ul class="tabs">
             <li class="active" data-tab="addVehicle">Fahrzeuge anlegen</li>
-            <li data-tab="createSchedule">Fahrplan anlegen</li>
+            <li data-tab="addSchedule">Fahrplan anlegen</li>
             <li data-tab="moreFunctions">Weitere Funktionen</li>
         </ul>
     </nav>
@@ -73,19 +73,70 @@
 
     </section>
 
+    <!-- Tab 2: Fahrplan anlegen -->
+    <section id="addSchedule" class="tab-content">
 
-
-    <!-- Tab 3: Fahrplan anlegen -->
-    <section id="createSchedule" class="tab-content">
         <h2>Fahrplan anlegen</h2>
-        <p>Hier können neue Fahrpläne erstellt und bearbeitet werden.</p>
-        <div class="placeholder">
-            🕒 Noch kein Fahrplan vorhanden. <br>
-            <em>Später können hier Zeiten, Routen und Fahrer zugeordnet werden.</em>
+        <h2 class="rightTitle">Aktuelle Fahrpläne</h2>
+
+        <!-- linke Spalte -->
+        <div class="col-left">
+            <form id="schedule-form">
+                <div class="form-group">
+                    <label for="vehicle">Fahrzeug</label>
+                    <select id="vehicle" name="vehicle" required>
+                        <option value="" disabled selected>Bitte wählen...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="start-stop">Start-Haltestelle</label>
+                    <select id="start-stop" name="start-stop" required>
+                        <option value="" disabled selected>Bitte wählen...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination-stop">Ziel-Haltestelle</label>
+                    <select id="destination-stop" name="destination-stop" required>
+                        <option value="" disabled selected>Bitte wählen...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="start-time">Abfahrtszeitpunkt</label>
+                    <input type="datetime-local" id="start-time" name="start-time" required></input>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination-time">Ankunftszeitpunkt</label>
+                    <input type="datetime-local" id="destination-time" name="destination-time" required></input>
+                </div>
+
+                <div class="form-group">
+                    <label for="base-price">Preis in Euro</label>
+                    <input type="number" id="base-price" name="base-price" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="is-active">
+                        <input type="checkbox" id="is-active" name="is-active"> Jetzt zum Verkauf anbieten
+                    </label>
+                </div>
+
+                <button type="submit">Fahrplan speichern</button>
+            </form>
+        </div>
+
+        <!-- rechte Spalte -->
+        <div class="col-right">
+            <div class="placeholder">
+
+            </div>
         </div>
     </section>
 
-    <!-- Tab 4: Weitere Funktionen -->
+    <!-- Tab 3: Weitere Funktionen -->
     <section id="moreFunctions" class="tab-content">
         <h2>Weitere Funktionen</h2>
         <p>Hier können zukünftig weitere Operator-Tools integriert werden.</p>
@@ -96,11 +147,11 @@
 </main>
 
 <!-- Modal zum Bearbeiten eines Fahrzeugs -->
-<div id="editModal" class="modal">
+<div id="edit-vehicle-modal" class="modal">
     <div class="modal-content">
         <h3>Fahrzeug bearbeiten</h3>
-        <form id="edit-form">
-            <input type="hidden" id="edit-id">
+        <form id="edit-vehicle-form">
+            <input type="hidden" id="edit-vehicle-id">
 
             <div class="form-group">
                 <label for="edit-licensePlate">Kennzeichen</label>
@@ -124,7 +175,61 @@
 
             <div class="modal-buttons">
                 <button type="submit">💾 Speichern</button>
-                <button type="button" id="edit-cancel">Abbrechen</button>
+                <button type="button" id="edit-vehicle-cancel">Abbrechen</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal zum Bearbeiten einer Fahrt -->
+<div id="edit-schedule-modal" class="modal">
+    <div class="modal-content">
+        <h3>Fahrplan bearbeiten</h3>
+        <form id="edit-schedule-form">
+            <input type="hidden" id="edit-schedule-id">
+
+            <div class="form-group">
+                    <label for="edit-vehicle">Fahrzeug</label>
+                    <select id="edit-vehicle" required>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-start-stop">Start-Haltestelle</label>
+                    <select id="edit-start-stop" required>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-destination-stop">Ziel-Haltestelle</label>
+                    <select id="edit-destination-stop" required>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-start-time">Abfahrtszeitpunkt</label>
+                    <input type="datetime-local" id="edit-start-time" required></input>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-destination-time">Ankunftszeitpunkt</label>
+                    <input type="datetime-local" id="edit-destination-time" required></input>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-base-price">Preis in Euro</label>
+                    <input type="number" id="edit-base-price"step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-is-active">
+                        <input type="checkbox" id="edit-is-active"> Jetzt zum Verkauf anbieten
+                    </label>
+                </div>
+
+            <div class="modal-buttons">
+                <button type="submit">💾 Speichern</button>
+                <button type="button" id="edit-schedule-cancel">Abbrechen</button>
             </div>
         </form>
     </div>

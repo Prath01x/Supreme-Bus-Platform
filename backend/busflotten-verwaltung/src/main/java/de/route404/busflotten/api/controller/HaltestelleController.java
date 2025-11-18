@@ -27,7 +27,7 @@ public class HaltestelleController {
         this.haltestelleDBAccess = haltestelleDBAccess;
     }
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<HaltestelleDtoOut> create(@RequestBody HaltestelleDtoIn haltestelleDtoIn) {
         if (haltestelleDtoIn.positionDto() == null) {
             return ResponseEntity.badRequest().build();

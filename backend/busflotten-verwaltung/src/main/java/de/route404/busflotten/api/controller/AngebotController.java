@@ -26,7 +26,7 @@ public class AngebotController {
         this.angebotDBAccess = angebotDBAccess;
     }
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<AngebotDtoOut> create(@RequestBody AngebotDtoIn angebotDtoIn) {
         Angebot angebot = new Angebot();
         angebot.setName(angebotDtoIn.name());

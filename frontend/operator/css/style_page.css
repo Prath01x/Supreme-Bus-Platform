@@ -87,7 +87,7 @@ label {
     margin-bottom: 0.4rem;
 }
 
-input, textarea {
+input, textarea, select {
     padding: 0.6rem;
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -95,7 +95,7 @@ input, textarea {
     transition: border-color 0.2s;
 }
 
-input:focus, textarea:focus {
+input:focus, textarea:focus, select:focus {
     border-color: #c40000;
     outline: none;
 }
@@ -124,7 +124,6 @@ button:hover {
     text-align: center;
     color: #660000;
 }
-#addVehicle {}
 
 main.addVehicleWide #addVehicle {
     display: grid !important;
@@ -142,9 +141,7 @@ main.addVehicleWide #addVehicle {
 #addVehicle .col-left { grid-area: form; }
 #addVehicle .col-right { grid-area: side; }
 
-#addVehicle {}
-
-main.addVehicleWide #addVehicle {
+main.addScheduleWide #addSchedule {
     display: grid !important;
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
@@ -152,6 +149,86 @@ main.addVehicleWide #addVehicle {
     "form  side";
     gap: 3rem;
     align-items: start;
+}
+
+#addSchedule h2 { grid-area: title; margin:0 0 1rem 0; }
+#addSchedule h2.rightTitle { grid-area: sideTitle; margin:0 0 1rem 0; }
+
+#addSchedule .col-left { grid-area: form; }
+#addSchedule .col-right { grid-area: side; }
+
+/* ------------------------------
+   Fahrtenliste (rechte Spalte)
+------------------------------ */
+
+.schedule-entry {
+    background-color: #fff6f6;
+    border: 1px solid #ffcccc;
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+    color: #660000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.schedule-entry:hover {
+    background-color: #ffe3e3;
+    transform: translateY(-2px);
+}
+
+/* Infozeilen in Spaltenlayout */
+.schedule-entry .info-line {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    font-size: 0.9rem;
+    margin: 0.25rem 0;
+    line-height: 1.4;
+}
+
+.schedule-entry .info-line span.label {
+    font-weight: 600;
+    color: #a00000;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.schedule-entry .info-line span.value {
+    text-align: right;
+}
+
+.schedule-entry .info-line span.label {
+    font-weight: 600;
+    color: #a00000;
+}
+
+/* Button-Bereich unten */
+.schedule-entry .button-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.8rem;
+    gap: 0.5rem;
+}
+
+/* Buttons gleichmäßig gestalten */
+.schedule-entry button {
+    background-color: #c40000;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.schedule-entry button:hover {
+    background-color: #800000;
+    transform: scale(1.05);
+}
+
+.schedule-entry button:active {
+    transform: scale(0.95);
 }
 
 /* ------------------------------
