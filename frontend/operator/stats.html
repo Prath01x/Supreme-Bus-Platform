@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistiken - Supreme Bus Travelling</title>
+  <link rel="stylesheet" href="css/stats.css">
+</head>
+<body>
+<div class="dashboard-container" id="dashboardContent">
+  <div class="dashboard-header">
+    <h1>Buchungsstatistiken</h1>
+    <p class="lead">Übersicht über alle wichtigen Kennzahlen</p>
+  </div>
+
+  <!-- Zeitraum Filter & PDF Export -->
+  <div class="control-bar">
+    <div class="time-filter">
+      <button class="time-btn" data-filter="all">Gesamt</button>
+      <button class="time-btn active" data-filter="month">Letzter Monat</button>
+      <button class="time-btn" data-filter="week">Letzte 7 Tage</button>
+      <button class="time-btn" data-filter="day">Letzte 24h</button>
+      <button class="time-btn" data-filter="custom">Benutzerdefiniert</button>
+    </div>
+    <button class="pdf-export-btn" onclick="exportToPDF()">📄 PDF Export</button>
+  </div>
+
+  <!-- Benutzerdefinierter Zeitraum -->
+  <div class="custom-range" id="customRange" style="display: none;">
+    <div class="custom-range-inputs">
+      <div>
+        <label for="startDate">Von:</label>
+        <input type="date" id="startDate" class="date-input">
+      </div>
+      <div>
+        <label for="endDate">Bis:</label>
+        <input type="date" id="endDate" class="date-input">
+      </div>
+    </div>
+  </div>
+
+  <!-- Aktueller Zeitraum Anzeige -->
+  <div class="current-period" id="currentPeriod">
+    Aktueller Zeitraum: Letzter Monat
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card">
+      <div class="stat-label">Gesamtbuchungen</div>
+      <div class="stat-value" id="totalBookings">210</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Fuhrpark Größe</div>
+      <div class="stat-value" id="fleetSize">18</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Durchschnittliche Auslastung</div>
+      <div class="stat-value" id="busUtilization">65%</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="utilizationBar" style="width: 65%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buchungen nach Zeitraum - Balkendiagramm (versteckt bei 24h) -->
+  <div class="chart-section" id="bookingsChartSection">
+    <div class="chart-header">
+      <h2 id="chartTitle">Buchungen nach Woche</h2>
+      <button class="export-btn" onclick="exportChart('bookings')">CSV Export</button>
+    </div>
+    <div class="bar-chart" id="bookingsChart"></div>
+  </div>
+
+  <!-- Top 5 Städte -->
+  <div class="chart-section">
+    <div class="chart-header">
+      <h2>Top 5 Städte</h2>
+      <button class="export-btn" onclick="exportTopCities()">CSV Export</button>
+    </div>
+    <table id="topCitiesTable">
+      <thead>
+      <tr>
+        <th>Rang</th>
+        <th>Stadt</th>
+        <th>Buchungen</th>
+      </tr>
+      </thead>
+      <tbody id="topCitiesBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/stats.js"></script>
+</body>
+</html>
