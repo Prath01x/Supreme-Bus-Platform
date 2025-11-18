@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Storno-Dashboard & Test-Generator</title>
+    <link rel="stylesheet" href="css/style_stornieren.css">
+</head>
+<body>
+<header>
+    <h1>Admin-Test-Dashboard</h1>
+    <nav>
+        <ul class="tabs">
+            <li class="active" data-tab="futureBookings">Buchungen (Stornieren)</li>
+            <li data-tab="testGenerator">Test-Daten Generator</li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div id="message-container"></div>
+
+    <section id="futureBookings" class="tab-content active">
+        <h2>Alle Buchungen</h2>
+        <p>Hier siehst du die Buchungen. Klicke "Stornieren", um die 24h-Regel zu testen.</p>
+        <button id="refresh-bookings">Buchungen neu laden</button>
+
+        <div id="booking-list-container">
+            <div class="placeholder">Lade Buchungen...</div>
+        </div>
+    </section>
+
+    <section id="testGenerator" class="tab-content">
+        <h2>Test-Daten Generator</h2>
+        <p>Erzeugt eine komplette Test-Kette (Haltestellen, Fahrzeug, Fahrt, Buchung) mit einem Klick.</p>
+
+        <button id="run-test-ok" class="success">Test-Fall "Storno ERLAUBT" erstellen</button>
+        <p style="color: #555; font-size: 14px; margin-left: 10px;">
+            (Erstellt eine Fahrt in 3 Tagen und bucht sie)
+        </p>
+
+        <button id="run-test-fail" class="danger" style="margin-top: 1rem;">Test-Fall "Storno VERBOTEN" erstellen</button>
+        <p style="color: #555; font-size: 14px; margin-left: 10px;">
+            (Erstellt eine Fahrt in 1 Stunde und bucht sie)
+        </p>
+
+        <div class="placeholder" style="margin-top: 2rem; text-align: left; background: #333; color: white; font-family: monospace;">
+            <pre id="log-output">Test-Generator Log: Bereit...</pre>
+        </div>
+    </section>
+
+</main>
+
+<script src="js/script_stornieren.js"></script>
+</body>
+</html>

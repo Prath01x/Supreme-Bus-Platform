@@ -2,6 +2,8 @@ package de.route404.ticketshop;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.web.client.RestTemplate;
 
 /**
  * Main Spring Boot Application for Ticket-Shop Service.
@@ -17,5 +19,9 @@ public class TicketShopApplication {
     public static void main(String[] args) {
         SpringApplication.run(TicketShopApplication.class, args);
     }
-
+    @Bean
+    public RestTemplate restTemplate() {
+        return new RestTemplate();
+    }
 }
+

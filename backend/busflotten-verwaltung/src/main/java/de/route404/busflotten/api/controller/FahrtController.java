@@ -3,6 +3,7 @@ package de.route404.busflotten.api.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,6 +20,7 @@ import de.route404.busflotten.model.HaltestelleDBAccess;
 import de.route404.busflotten.model.entities.Fahrt;
 import de.route404.busflotten.model.entities.Fahrzeug;
 import de.route404.busflotten.model.entities.Haltestelle;
+import de.route404.busflotten.service.FahrtService;
 
 @RestController
 @RequestMapping("/api/fahrten")
@@ -27,13 +29,17 @@ public class FahrtController {
     private final FahrtDBAccess fahrtDBAccess;
     private final FahrzeugDBAccess fahrzeugDBAccess;
     private final HaltestelleDBAccess haltestelleDBAccess;
+    private final FahrtService fahrtService;
 
-    public FahrtController(FahrtDBAccess fahrtDBAccess, FahrzeugDBAccess fahrzeugDBAccess, HaltestelleDBAccess haltestelleDBAccess) {
+    public FahrtController(FahrtDBAccess fahrtDBAccess, FahrzeugDBAccess fahrzeugDBAccess,
+                           HaltestelleDBAccess haltestelleDBAccess, FahrtService fahrtService) {
         this.fahrtDBAccess = fahrtDBAccess;
         this.fahrzeugDBAccess = fahrzeugDBAccess;
         this.haltestelleDBAccess = haltestelleDBAccess;
+        this.fahrtService = fahrtService;
     }
 
+    @Transactional
     @PostMapping("/create")
     public ResponseEntity<FahrtDtoOut> create(@RequestBody FahrtDtoIn fahrtDtoIn) {
         Fahrzeug fahrzeug = fahrzeugDBAccess.getById(fahrtDtoIn.fahrzeugId());
@@ -56,20 +62,20 @@ public class FahrtController {
         Fahrt saved = fahrtDBAccess.create(fahrt);
         return ResponseEntity.ok(new FahrtDtoOut(saved));
     }
-    
+
     @GetMapping("/{id}")
     public ResponseEntity<FahrtDtoOut> getById(@PathVariable("id") int id) {
-        Fahrt fahrt = fahrtDBAccess.getById(id);
-        return fahrt == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(new FahrtDtoOut(fahrt));
+        FahrtDtoOut fahrtDto = fahrtService.getFahrtDtoById(id);
+        return fahrtDto == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(fahrtDto);
     }
 
     @GetMapping("/all")
     public ResponseEntity<List<FahrtDtoOut>> getAll() {
-        return ResponseEntity.ok(fahrtDBAccess.getAll().stream().map(FahrtDtoOut::new).toList());
+        return ResponseEntity.ok(fahrtService.getAllFahrten());
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable("id") int id) {
+    public ResponseEntity<Void> delete(@PathVariable int id) {
         return fahrtDBAccess.delete(id) ? ResponseEntity.ok().build() : ResponseEntity.notFound().build();
     }
 }
