@@ -7,8 +7,10 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import de.route404.busflotten.api.dto.HaltestelleDtoIn;
@@ -52,6 +54,41 @@ public class HaltestelleController {
     @GetMapping("/all")
     public ResponseEntity<List<HaltestelleDtoOut>> getAll() {
         return ResponseEntity.ok(haltestelleDBAccess.getAll().stream().map(HaltestelleDtoOut::new).toList());
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<HaltestelleDtoOut>> search(
+            @RequestParam(name = "name", required = false) String name,
+            @RequestParam(name = "stadt", required = false) String stadt,
+            @RequestParam(name = "longitude", required = false) Double longitude,
+            @RequestParam(name = "latitude", required = false) Double latitude
+    ) {
+        Position position = null;
+        if (longitude != null && latitude != null) {
+            position = new Position(longitude, latitude);
+        }
+        List<Haltestelle> result = haltestelleDBAccess.search(name, stadt, position);
+        return ResponseEntity.ok(result.stream().map(HaltestelleDtoOut::new).toList());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<HaltestelleDtoOut> update(@PathVariable("id") int id, @RequestBody HaltestelleDtoIn haltestelleDtoIn) {
+        Haltestelle existing = haltestelleDBAccess.getById(id);
+        if (existing == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        existing.setName(haltestelleDtoIn.name());
+        existing.setStadt(haltestelleDtoIn.stadt());
+        if (haltestelleDtoIn.positionDto() != null) {
+            existing.setPosition(new Position(
+                haltestelleDtoIn.positionDto().longitude(),
+                haltestelleDtoIn.positionDto().latitude()
+            ));
+        }
+
+        Haltestelle updated = haltestelleDBAccess.update(existing);
+        return ResponseEntity.ok(new HaltestelleDtoOut(updated));
     }
 
     @DeleteMapping("/{id}")

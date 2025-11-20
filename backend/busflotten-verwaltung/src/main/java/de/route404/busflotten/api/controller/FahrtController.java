@@ -1,5 +1,7 @@
 package de.route404.busflotten.api.controller;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -10,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import de.route404.busflotten.api.dto.FahrtDtoIn;
@@ -71,6 +74,27 @@ public class FahrtController {
     @GetMapping("/all")
     public ResponseEntity<List<FahrtDtoOut>> getAll() {
         return ResponseEntity.ok(fahrtService.getAllFahrten());
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<FahrtDtoOut>> search(
+            @RequestParam(name = "fahrzeugId", required = false) Integer fahrzeugId,
+            @RequestParam(name = "startHaltestelleId", required = false) Integer startHaltestelleId,
+            @RequestParam(name = "zielHaltestelleId", required = false) Integer zielHaltestelleId,
+            @RequestParam(name = "abfahrtsZeitVon", required = false) LocalDateTime abfahrtsZeitVon,
+            @RequestParam(name = "abfahrtsZeitBis", required = false) LocalDateTime abfahrtsZeitBis,
+            @RequestParam(name = "ankunftsZeitVon", required = false) LocalDateTime ankunftsZeitVon,
+            @RequestParam(name = "ankunftsZeitBis", required = false) LocalDateTime ankunftsZeitBis,
+            @RequestParam(name = "grundpreisVon", required = false) BigDecimal grundpreisVon,
+            @RequestParam(name = "grundpreisBis", required = false) BigDecimal grundpreisBis,
+            @RequestParam(name = "istAktiv", required = false) Boolean istAktiv
+    ) {
+        List<Fahrt> result = fahrtDBAccess.search(fahrzeugId,
+            startHaltestelleId, zielHaltestelleId,
+            abfahrtsZeitVon, abfahrtsZeitBis,
+            ankunftsZeitVon, ankunftsZeitBis,
+            grundpreisVon, grundpreisBis, istAktiv);
+        return ResponseEntity.ok(result.stream().map(FahrtDtoOut::new).toList());
     }
 
     @PutMapping("/{id}")
