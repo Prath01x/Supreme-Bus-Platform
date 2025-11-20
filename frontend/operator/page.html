@@ -117,8 +117,8 @@
         <!-- rechte Spalte -->
         <div class="col-right">
             <div id="search-stop-area" class="search-area">
-                <input type="text" id="search-name" placeholder="Name suchen..." />
-                <input type="text" id="search-city" placeholder="Stadt suchen..." />
+                <input type="text" id="search-stop-name" placeholder="Name suchen..." />
+                <input type="text" id="search-stop-city" placeholder="Stadt suchen..." />
 
                 <input type="number" id="search-longitude" placeholder="Longitude" />
                 <input type="number" id="search-latitude" placeholder="Latitude" />
@@ -197,15 +197,15 @@
         <div class="col-right">
             <div id="search-schedule-area" class="search-area">
                 <select id="search-vehicle" name="search-vehicle" required>
-                    <option value="" disabled selected>Fahrzeug suchen...</option>
+                    <option value="">Fahrzeug suchen...</option>
                 </select>
 
                 <select id="search-start-stop" name="search-start-stop" required>
-                    <option value="" disabled selected>Start-Haltestelle suchen...</option>
+                    <option value="">Start-Haltestelle suchen...</option>
                 </select>
 
                 <select id="search-destination-stop" name="search-destination-stop" required>
-                    <option value="" disabled selected>Ziel-Haltestelle suchen...</option>
+                    <option value="">Ziel-Haltestelle suchen...</option>
                 </select>
                 
                 <label for="search-start-time-from">Abfahrtszeitraum (Von)</label>
@@ -220,13 +220,15 @@
                 <label for="search-destination-time-to">Ankunftszeitpunkt (Bis)</label>
                 <input type="datetime-local" id="search-destination-time-to" name="search-destination-time-to" required></input>
 
+                <label for="base-price">Preisspanne (in Euro)</label>
                 <input type="number" id="search-base-price-from" name="search-base-price-from" step="0.01" min="0" placeholder="Preisspanne (Von)..." required>
                 <input type="number" id="search-base-price-to" name="search-base-price-to" step="0.01" min="0" placeholder="Preisspanne (Bis)..." required>
 
+                <label for="base-price">Bereits zum Verkauf angeboten</label>
                 <select id="search-is-active" name="search-is-active" required>
                     <option value="">Beliebig</option>
-                    <option value="true">Zum Verkauf angeboten</option>
-                    <option value="false">Nicht angeboten</option>
+                    <option value="true">Ja</option>
+                    <option value="false">Nein</option>
                 </select>
                 
                 <button id="search-schedule-btn" class="search-btn">Suchen</button>

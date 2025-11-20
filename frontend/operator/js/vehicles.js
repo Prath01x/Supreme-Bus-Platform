@@ -122,7 +122,8 @@ function changeVehiclePage(page) {
 function populateVehicleSelects(vehicles) {
     const vehicleSelect = document.getElementById("vehicle");
     const editVehicleSelect = document.getElementById("edit-vehicle");
-    [vehicleSelect, editVehicleSelect].forEach(sel => sel.querySelectorAll('option:not([value=""])').forEach(o => o.remove()));
+    const searchVehicleSelect = document.getElementById("search-vehicle");
+    [vehicleSelect, editVehicleSelect, searchVehicleSelect].forEach(sel => sel.querySelectorAll('option:not([value=""])').forEach(o => o.remove()));
 
     vehicles.forEach(v => {
         const option = document.createElement("option");
@@ -130,6 +131,7 @@ function populateVehicleSelects(vehicles) {
         option.textContent = v.kennzeichen + " | " + v.modell;
         vehicleSelect.appendChild(option);
         editVehicleSelect.appendChild(option.cloneNode(true));
+        searchVehicleSelect.appendChild(option.cloneNode(true));
     });
 }
 

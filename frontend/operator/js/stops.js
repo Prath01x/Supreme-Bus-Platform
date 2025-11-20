@@ -125,7 +125,10 @@ function populateStopSelects(stops) {
     const destinationSelect = document.getElementById("destination-stop");
     const editStopSelect = document.getElementById("edit-start-stop");
     const editDestinationSelect = document.getElementById("edit-destination-stop");
-    [stopSelect, destinationSelect, editStopSelect, editDestinationSelect].forEach(sel => sel.querySelectorAll('option:not([value=""])').forEach(o => o.remove()));
+    const searchStartStop = document.getElementById("search-start-stop");
+    const searchDestinationStop = document.getElementById("search-destination-stop");
+    [stopSelect, destinationSelect, editStopSelect, editDestinationSelect, searchStartStop, searchDestinationStop].forEach(sel =>
+        sel.querySelectorAll('option:not([value=""])').forEach(o => o.remove()));
 
     stops.forEach(s => {
         const option = document.createElement("option");
@@ -135,6 +138,8 @@ function populateStopSelects(stops) {
         destinationSelect.appendChild(option.cloneNode(true));
         editStopSelect.appendChild(option.cloneNode(true));
         editDestinationSelect.appendChild(option.cloneNode(true));
+        searchStartStop.appendChild(option.cloneNode(true));
+        searchDestinationStop.appendChild(option.cloneNode(true));
     });
 }
 

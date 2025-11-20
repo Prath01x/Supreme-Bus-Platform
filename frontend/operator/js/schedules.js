@@ -107,7 +107,7 @@ function renderScheduleList() {
             <div class="info-line"><span class="label">Abfahrtszeitpunkt:</span> <span class="value">${abfahrtsZeitOut}</span></div>
             <div class="info-line"><span class="label">Ankunftszeitpunkt:</span> <span class="value">${ankunftsZeitOut}</span></div>
             <div class="info-line"><span class="label">Preis:</span> <span class="value">${grundpreisOut} €</span></div>
-            <div class="info-line"><span class="label">Aktiv:</span> <span class="value">${istAktivOut}</span></div>
+            <div class="info-line"><span class="label">Angeboten:</span> <span class="value">${istAktivOut}</span></div>
             <div class="button-row">
                 <button class="edit-schedule-btn" data-id="${s.id}">✏️ Bearbeiten</button>
                 <button class="delete-schedule-btn" data-id="${s.id}">🗑️ Löschen</button>
