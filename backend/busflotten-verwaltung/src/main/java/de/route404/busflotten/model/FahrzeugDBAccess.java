@@ -30,19 +30,6 @@ public class FahrzeugDBAccess {
         return entityManager.createQuery("SELECT f FROM Fahrzeug f", Fahrzeug.class).getResultList();
     }
 
-    public Fahrzeug update(Fahrzeug fahrzeug) {
-        return entityManager.merge(fahrzeug);
-    }
-
-    public boolean delete(int id) {
-        Fahrzeug fahrzeug = entityManager.find(Fahrzeug.class, id);
-        if (fahrzeug != null) {
-            entityManager.remove(fahrzeug);
-            entityManager.flush();
-            return true;
-        }
-        return false;
-    }
     public List<Fahrzeug> search(String modell, String kennzeichen, Integer min, Integer max) {
 
         StringBuilder sb = new StringBuilder("SELECT f FROM Fahrzeug f WHERE 1=1");
@@ -60,8 +47,7 @@ public class FahrzeugDBAccess {
             sb.append(" AND f.sitze <= :max");
         }
 
-        TypedQuery<Fahrzeug> query = entityManager
-                .createQuery(sb.toString(), Fahrzeug.class);
+        TypedQuery<Fahrzeug> query = entityManager.createQuery(sb.toString(), Fahrzeug.class);
 
         if (modell != null && !modell.isBlank()) {
             query.setParameter("modell", "%" + modell + "%");
@@ -79,4 +65,17 @@ public class FahrzeugDBAccess {
         return query.getResultList();
     }
 
+    public Fahrzeug update(Fahrzeug fahrzeug) {
+        return entityManager.merge(fahrzeug);
+    }
+
+    public boolean delete(int id) {
+        Fahrzeug fahrzeug = entityManager.find(Fahrzeug.class, id);
+        if (fahrzeug != null) {
+            entityManager.remove(fahrzeug);
+            entityManager.flush();
+            return true;
+        }
+        return false;
+    }
 }

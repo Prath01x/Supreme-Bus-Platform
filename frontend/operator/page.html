@@ -11,26 +11,29 @@
     <h1>Willkommen, Operator!</h1>
     <nav>
         <ul class="tabs">
-            <li class="active" data-tab="addVehicle">Fahrzeuge anlegen</li>
-            <li data-tab="addSchedule">Fahrplan anlegen</li>
-            <li data-tab="moreFunctions">Weitere Funktionen</li>
+            <li class="active" data-tab="add-vehicle">Fahrzeuge anlegen</li>
+            <li data-tab="add-stop">Haltestelle anlegen</li>
+            <li data-tab="add-schedule">Fahrplan anlegen</li>
         </ul>
     </nav>
 </header>
 
 <main>
+
+
+    
     <!-- Tab 1: Fahrzeuge anlegen -->
-    <section id="addVehicle" class="tab-content active">
+    <section id="add-vehicle" class="tab-content active">
 
         <h2>Fahrzeug anlegen</h2>
-        <h2 class="rightTitle">Aktuelle Fahrzeuge</h2>
+        <h2 class="right-title">Aktuelle Fahrzeuge</h2>
 
         <!-- linke Spalte -->
         <div class="col-left">
             <form id="vehicle-form">
                 <div class="form-group">
-                    <label for="licensePlate">Kennzeichen</label>
-                    <input type="text" id="licensePlate" name="licensePlate" placeholder="z. B. B-AB 1234" required />
+                    <label for="license-plate">Kennzeichen</label>
+                    <input type="text" id="license-plate" name="license-plate" placeholder="z. B. B-AB 1234" required />
                 </div>
 
                 <div class="form-group">
@@ -51,33 +54,94 @@
                 <button type="submit">Fahrzeug speichern</button>
             </form>
         </div>
+        <!-- linke Spalte -->
 
         <!-- rechte Spalte -->
         <div class="col-right">
-            <div id="searchArea" class="search-area">
-                <input type="text" id="searchModel" placeholder="Modell suchen..." />
-                <input type="text" id="searchPlate" placeholder="Kennzeichen..." />
+            <div id="search-vehicle-area" class="search-area">
+                <input type="text" id="search-plate" placeholder="Kennzeichen..." />
+                <input type="text" id="search-model" placeholder="Modell suchen..." />
 
-                <input type="number" id="minSeats" placeholder="Min Sitze" min="0" />
-                <input type="number" id="maxSeats" placeholder="Max Sitze" min="0" />
+                <input type="number" id="min-seats" placeholder="Min Sitze" min="0" />
+                <input type="number" id="max-seats" placeholder="Max Sitze" min="0" />
 
-                <button id="searchBtn" class="search-btn">Suchen</button>
-                <button id="resetBtn" class="reset-btn">Reset</button>
+                <button id="search-vehicle-btn" class="search-btn">Suchen</button>
+                <button id="reset-vehicle-btn" class="reset-btn">Reset</button>
             </div>
 
+            <div class="placeholder"></div>
+            <div id="vehicle-pagination" class="pagination"></div>
+        </div>
+        <!-- rechte Spalte -->
+    </section>
+    <!-- Tab 1: Fahrzeuge anlegen -->
 
+
+
+
+    <!-- Tab 2: Haltestelle anlegen -->
+    <section id="add-stop" class="tab-content">
+
+        <h2>Haltestelle anlegen</h2>
+        <h2 class="right-title">Aktuelle Haltestellen</h2>
+
+        <!-- linke Spalte -->
+        <div class="col-left">
+            <form id="stop-form">
+                <div class="form-group">
+                    <label for="stop-name">Name</label>
+                    <input type="text" id="stop-name" name="stop-name" placeholder="z. B. Kaiserslautern HS" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="stop-city">Stadt</label>
+                    <input type="text" id="stop-city" name="stop-city" placeholder="z. B. Kaiserslautern" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="longitude">Longitude</label>
+                    <input type="number" id="longitude" name="longitude" step="0.0000001" placeholder="z. B. 5" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="latitude">Latitude</label>
+                    <input type="number" id="latitude" name="latitude" step="0.0000001" placeholder="z. B. 5" required />
+                </div>
+                
+
+                <button type="submit">Haltestelle speichern</button>
+            </form>
+        </div>
+        <!-- linke Spalte -->
+
+        <!-- rechte Spalte -->
+        <div class="col-right">
+            <div id="search-stop-area" class="search-area">
+                <input type="text" id="search-name" placeholder="Name suchen..." />
+                <input type="text" id="search-city" placeholder="Stadt suchen..." />
+
+                <input type="number" id="search-longitude" placeholder="Longitude" />
+                <input type="number" id="search-latitude" placeholder="Latitude" />
+
+                <button id="search-stop-btn" class="search-btn">Suchen</button>
+                <button id="reset-stop-btn" class="reset-btn">Reset</button>
+            </div>
 
             <div class="placeholder"></div>
-            <div id="pagination" class="pagination"></div>
+            <div id="stop-pagination" class="pagination"></div>
         </div>
-
+        <!-- rechte Spalte -->
     </section>
+    <!-- Tab 2: Haltestelle anlegen -->
 
-    <!-- Tab 2: Fahrplan anlegen -->
-    <section id="addSchedule" class="tab-content">
+
+
+
+    <!-- Tab 3: Fahrplan anlegen -->
+    <section id="add-schedule" class="tab-content">
 
         <h2>Fahrplan anlegen</h2>
-        <h2 class="rightTitle">Aktuelle Fahrpläne</h2>
+        <h2 class="right-title">Aktuelle Fahrpläne</h2>
 
         <!-- linke Spalte -->
         <div class="col-left">
@@ -114,7 +178,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="base-price">Preis in Euro</label>
+                    <label for="base-price">Preis (in Euro)</label>
                     <input type="number" id="base-price" name="base-price" step="0.01" min="0" required>
                 </div>
 
@@ -127,24 +191,59 @@
                 <button type="submit">Fahrplan speichern</button>
             </form>
         </div>
+        <!-- linke Spalte -->
 
         <!-- rechte Spalte -->
         <div class="col-right">
-            <div class="placeholder">
+            <div id="search-schedule-area" class="search-area">
+                <select id="search-vehicle" name="search-vehicle" required>
+                    <option value="" disabled selected>Fahrzeug suchen...</option>
+                </select>
 
+                <select id="search-start-stop" name="search-start-stop" required>
+                    <option value="" disabled selected>Start-Haltestelle suchen...</option>
+                </select>
+
+                <select id="search-destination-stop" name="search-destination-stop" required>
+                    <option value="" disabled selected>Ziel-Haltestelle suchen...</option>
+                </select>
+                
+                <label for="search-start-time-from">Abfahrtszeitraum (Von)</label>
+                <input type="datetime-local" id="search-start-time-from" name="search-start-time-from" required></input>
+
+                <label for="search-start-time-to">Abfahrtszeitraum (Bis)</label>
+                <input type="datetime-local" id="search-start-time-to" name="search-start-time-to" required></input>
+
+                <label for="search-destination-time-from">Ankunftszeitpunkt (Von)</label>
+                <input type="datetime-local" id="search-destination-time-from" name="search-destination-time-from" required></input>
+
+                <label for="search-destination-time-to">Ankunftszeitpunkt (Bis)</label>
+                <input type="datetime-local" id="search-destination-time-to" name="search-destination-time-to" required></input>
+
+                <input type="number" id="search-base-price-from" name="search-base-price-from" step="0.01" min="0" placeholder="Preisspanne (Von)..." required>
+                <input type="number" id="search-base-price-to" name="search-base-price-to" step="0.01" min="0" placeholder="Preisspanne (Bis)..." required>
+
+                <select id="search-is-active" name="search-is-active" required>
+                    <option value="">Beliebig</option>
+                    <option value="true">Zum Verkauf angeboten</option>
+                    <option value="false">Nicht angeboten</option>
+                </select>
+                
+                <button id="search-schedule-btn" class="search-btn">Suchen</button>
+                <button id="reset-schedule-btn" class="reset-btn">Reset</button>
             </div>
-        </div>
-    </section>
 
-    <!-- Tab 3: Weitere Funktionen -->
-    <section id="moreFunctions" class="tab-content">
-        <h2>Weitere Funktionen</h2>
-        <p>Hier können zukünftig weitere Operator-Tools integriert werden.</p>
-        <div class="placeholder">
-            ⚙️ Platzhalter für zukünftige Features.
+            <div class="placeholder"></div>
+            <div id="schedule-pagination" class="pagination"></div>
         </div>
+        <!-- rechte Spalte -->
     </section>
+    <!-- Tab 3: Fahrplan anlegen -->
 </main>
+
+
+
+
 
 <!-- Modal zum Bearbeiten eines Fahrzeugs -->
 <div id="edit-vehicle-modal" class="modal">
@@ -154,8 +253,8 @@
             <input type="hidden" id="edit-vehicle-id">
 
             <div class="form-group">
-                <label for="edit-licensePlate">Kennzeichen</label>
-                <input type="text" id="edit-licensePlate" required />
+                <label for="edit-license-plate">Kennzeichen</label>
+                <input type="text" id="edit-license-plate" required />
             </div>
 
             <div class="form-group">
@@ -180,6 +279,49 @@
         </form>
     </div>
 </div>
+<!-- Modal zum Bearbeiten eines Fahrzeugs -->
+
+
+
+
+<!-- Modal zum Bearbeiten einer Haltestelle -->
+<div id="edit-stop-modal" class="modal">
+    <div class="modal-content">
+        <h3>Haltestelle bearbeiten</h3>
+        <form id="edit-stop-form">
+            <input type="hidden" id="edit-stop-id">
+
+            <div class="form-group">
+                <label for="edit-stop-name">Name</label>
+                <input type="text" id="edit-stop-name" required />
+            </div>
+
+            <div class="form-group">
+                <label for="edit-stop-city">Stadt</label>
+                <input type="text" id="edit-stop-city" required />
+            </div>
+
+            <div class="form-group">
+                <label for="edit-longitude">Longitude</label>
+                <input type="number" id="edit-longitude" step="0.0000001" required />
+            </div>
+
+            <div class="form-group">
+                <label for="edit-latitude">Latitude</label>
+                <input type="number" id="edit-latitude" step="0.0000001" required />
+            </div>
+
+            <div class="modal-buttons">
+                <button type="submit">💾 Speichern</button>
+                <button type="button" id="edit-stop-cancel">Abbrechen</button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- Modal zum Bearbeiten einer Haltestelle -->
+
+
+
 
 <!-- Modal zum Bearbeiten einer Fahrt -->
 <div id="edit-schedule-modal" class="modal">
@@ -218,7 +360,7 @@
 
                 <div class="form-group">
                     <label for="edit-base-price">Preis in Euro</label>
-                    <input type="number" id="edit-base-price"step="0.01" min="0" required>
+                    <input type="number" id="edit-base-price" step="0.01" min="0" required>
                 </div>
 
                 <div class="form-group">
@@ -234,8 +376,13 @@
         </form>
     </div>
 </div>
+<!-- Modal zum Bearbeiten einer Fahrt -->
 
 
-<script src="js/script_page.js"></script>
+
+<script src="js/main.js"></script>
+<script src="js/vehicles.js"></script>
+<script src="js/stops.js"></script>
+<script src="js/schedules.js"></script>
 </body>
 </html>
