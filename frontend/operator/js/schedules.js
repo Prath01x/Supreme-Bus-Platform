@@ -130,14 +130,14 @@ function renderSchedulePagination(totalPages) {
 
     let html = "";
     if (currentSchedulePage > 1) html += `<button onclick="changeSchedulePage(${currentSchedulePage-1})">◀</button>`;
-    html += pageButton(1);
+    html += schedulePageButton(1);
     if (currentSchedulePage > 3) html += `<span class="dots">...</span>`;
 
     const start = Math.max(2, currentSchedulePage - 1);
     const end = Math.min(totalPages-1, currentSchedulePage + 1);
-    for (let i=start;i<=end;i++) html += pageButton(i);
+    for (let i=start;i<=end;i++) html += schedulePageButton(i);
     if (currentSchedulePage < totalPages-2) html += `<span class="dots">...</span>`;
-    if (totalPages > 1) html += pageButton(totalPages);
+    if (totalPages > 1) html += schedulePageButton(totalPages);
     if (currentSchedulePage < totalPages) html += `<button onclick="changeSchedulePage(${currentSchedulePage+1})">▶</button>`;
     pagination.innerHTML = html;
 }
