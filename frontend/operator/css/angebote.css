@@ -1,0 +1,92 @@
+/* Angebote-spezifische Styles */
+.placeholder {
+    background-color: #ffeaea;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    text-align: center;
+    color: #660000;
+}
+
+.vehicle-entry {
+    background-color: #fff6f6;
+    border: 1px solid #ffcccc;
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+    color: #660000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.vehicle-entry .button-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.8rem;
+}
+
+.vehicle-entry button {
+    background-color: #c40000;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.vehicle-entry button:hover {
+    background-color: #800000;
+    transform: scale(1.05);
+}
+
+.vehicle-entry button:active {
+    transform: scale(0.95);
+}
+
+/* Tabs */
+.tabs {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    padding: 0;
+}
+
+.tabs li {
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    background-color: #ffeaea;
+    color: #660000;
+}
+
+.tabs li.active {
+    background-color: #c40000;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    margin-top: 1rem;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Form */
+form .form-group {
+    margin-bottom: 1rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}

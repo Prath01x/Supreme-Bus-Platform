@@ -5,6 +5,7 @@ import java.time.LocalDate;
 
 public record AngebotDtoIn(
     String name,
+    Integer fahrt,
     String beschreibung,
     BigDecimal rabattProzent,
     LocalDate gueltigBis,

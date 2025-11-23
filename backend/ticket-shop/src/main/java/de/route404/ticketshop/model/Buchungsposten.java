@@ -18,6 +18,7 @@ public class Buchungsposten {
     private Buchung buchung;
 
     private Integer fahrtId;
+    private Integer angebotId; // neu: Referenz auf das Angebot
     private BigDecimal einzelpreis;
     private BigDecimal rabattAngewandt;
 
@@ -33,6 +34,9 @@ public class Buchungsposten {
     public Integer getFahrtId() { return fahrtId; }
     public void setFahrtId(Integer fahrtId) { this.fahrtId = fahrtId; }
 
+    public Integer getAngebotId() { return angebotId; }
+    public void setAngebotId(Integer angebotId) { this.angebotId = angebotId; }
+
     public BigDecimal getEinzelpreis() { return einzelpreis; }
     public void setEinzelpreis(BigDecimal einzelpreis) { this.einzelpreis = einzelpreis; }
 
@@ -44,4 +48,3 @@ public class Buchungsposten {
         this.sitzplatzreservierungen = sitzplatzreservierungen;
     }
 }
-

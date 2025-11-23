@@ -35,10 +35,43 @@ public class AngebotDBAccess {
 
     public boolean delete(int id) {
         Angebot angebot = entityManager.find(Angebot.class, id);
-        if(angebot != null) {
+        if (angebot != null) {
             entityManager.remove(angebot);
             return true;
         }
         return false;
+    }
+
+    //  Alle Last-Minute-Angebote
+    public List<Angebot> getAllLastMinute() {
+        return entityManager.createQuery(
+                "SELECT a FROM Angebot a WHERE a.istLastMinute = true",
+                Angebot.class
+        ).getResultList();
+    }
+
+    // Angebote einer bestimmten Fahrt
+    public List<Angebot> getByFahrtId(int fahrtId) {
+        return entityManager.createQuery(
+                        "SELECT a FROM Angebot a WHERE a.fahrt.id = :fahrtId",
+                        Angebot.class
+                )
+                .setParameter("fahrtId", fahrtId)
+                .getResultList();
+    }
+
+    // Angebote nach Stadt (für Kundenregion)
+    public List<Angebot> getLastMinuteForCity(String city) {
+        return entityManager.createQuery(
+                        "SELECT a FROM Angebot a " +
+                                "JOIN a.fahrt f " +
+                                "JOIN f.startHaltestelle sh " +
+                                "JOIN f.zielHaltestelle zh " +
+                                "WHERE a.istLastMinute = true " +
+                                "AND (sh.stadt = :city OR zh.stadt = :city)",
+                        Angebot.class
+                )
+                .setParameter("city", city)
+                .getResultList();
     }
 }

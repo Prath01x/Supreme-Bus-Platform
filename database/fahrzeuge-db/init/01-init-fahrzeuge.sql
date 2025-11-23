@@ -31,8 +31,10 @@ CREATE TABLE fahrt (
 CREATE TABLE angebot (
                          angebot_id INT AUTO_INCREMENT PRIMARY KEY,
                          name VARCHAR(100) NOT NULL,
+                         fahrt_id INT NOT NULL,
                          beschreibung TEXT,
                          rabatt_prozent DECIMAL(5, 2) NOT NULL,
                          gueltig_bis DATE,
-                         ist_last_minute BOOLEAN DEFAULT FALSE
+                         ist_last_minute BOOLEAN DEFAULT FALSE,
+                         FOREIGN KEY (fahrt_id) REFERENCES fahrt(fahrt_id)
 );

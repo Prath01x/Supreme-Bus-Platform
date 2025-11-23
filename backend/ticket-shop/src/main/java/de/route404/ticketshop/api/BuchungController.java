@@ -4,12 +4,10 @@ import de.route404.ticketshop.api.dto.BuchungDtoIn;
 import de.route404.ticketshop.api.dto.BuchungDtoOut;
 import de.route404.ticketshop.model.Buchung;
 import de.route404.ticketshop.model.dbaccess.BuchungDBAccess;
-import de.route404.ticketshop.model.enums.Buchungsstatus;
 import de.route404.ticketshop.service.BuchungService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.Instant;
 import java.util.List;
 
 @RestController
@@ -26,28 +24,19 @@ public class BuchungController {
 
     @PostMapping("/create")
     public ResponseEntity<BuchungDtoOut> create(@RequestBody BuchungDtoIn in) {
-        Buchung b = new Buchung();
-        b.setKundenId(in.customerId());
-        b.setGesamtpreis(in.totalPrice());
-        b.setBuchungsdatum(Instant.now());
-        b.setBuchungsstatus(Buchungsstatus.valueOf(in.status()));
-        Buchung saved = dbAccess.persist(b);
+        Buchung saved = buchungService.createBooking(in.customerId(), in.angebotIds());
         return ResponseEntity.ok(new BuchungDtoOut(saved));
     }
 
     @PutMapping("/stornieren/{id}")
     public ResponseEntity<BuchungDtoOut> storniereBuchung(@PathVariable Integer id) {
         try {
-            // Ruft die Logik aus dem Service auf
             Buchung stornierteBuchung = buchungService.storniereBuchung(id);
             return ResponseEntity.ok(new BuchungDtoOut(stornierteBuchung));
         } catch (RuntimeException e) {
-            // Fängt "Nicht gefunden" oder "Bereits storniert" ab
-            // Sendet einen 400 Bad Request zurück
             return ResponseEntity.badRequest().body(null);
         }
     }
-
 
     @GetMapping("/{id}")
     public ResponseEntity<BuchungDtoOut> getById(@PathVariable int id) {
