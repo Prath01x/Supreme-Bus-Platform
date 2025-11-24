@@ -13,12 +13,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.MethodOrderer;
-import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.TestMethodOrder;
+import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -29,11 +24,12 @@ import de.route404.busflotten.model.entities.Fahrt;
 import de.route404.busflotten.model.entities.Fahrzeug;
 import de.route404.busflotten.model.entities.Haltestelle;
 import de.route404.busflotten.model.util.Position;
+import org.springframework.test.context.ActiveProfiles;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @SpringBootTest
-public class TestFahrtDBAccess {
+public class TestFahrtDBAccess extends IntegrationTestBase {
 
     @Autowired
     private FahrtDBAccess fahrtDbAccess;
@@ -44,23 +40,9 @@ public class TestFahrtDBAccess {
 
     private Fahrzeug fahrzeug1, fahrzeug2;
     private Haltestelle haltestelle1, haltestelle2;
-
     @BeforeAll
     public void setup() {
-        try (Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3309/fahrzeuge_db", "root", "")) {
-            Statement stmt = con.createStatement();
-            stmt.executeUpdate("DELETE FROM fahrt");
-            stmt.executeUpdate("ALTER TABLE fahrt AUTO_INCREMENT = 1");
-        
-            stmt.executeUpdate("DELETE FROM fahrzeug");
-            stmt.executeUpdate("ALTER TABLE fahrzeug AUTO_INCREMENT = 1");
-        
-            stmt.executeUpdate("DELETE FROM haltestelle");
-            stmt.executeUpdate("ALTER TABLE haltestelle AUTO_INCREMENT = 1");
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    
+
         fahrzeug1 = new Fahrzeug();
         fahrzeug1.setKennzeichen("ZW-HS-2025");
         fahrzeug1.setModell("Modell 1");

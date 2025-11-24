@@ -1,48 +1,26 @@
 package de.route404.ticketshop.api;
 
+import de.route404.ticketshop.ApiIntegrationTestBase;
 import de.route404.ticketshop.api.dto.BuchungDtoIn;
 import de.route404.ticketshop.api.dto.BuchungDtoOut;
 import de.route404.ticketshop.model.Buchung;
 import de.route404.ticketshop.model.dbaccess.BuchungDBAccess;
 import de.route404.ticketshop.model.enums.Buchungsstatus;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Integration tests for BuchungController
- * Tests all CRUD operations for bookings
- */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ActiveProfiles("test")
-class BuchungControllerTest {
 
-    @LocalServerPort
-    private int port;
-
-    @Autowired
-    private TestRestTemplate restTemplate;
+class BuchungControllerTest extends ApiIntegrationTestBase {
 
     @Autowired
     private BuchungDBAccess buchungDBAccess;
-
-    private String baseUrl;
-
-    @BeforeEach
-    void setUp() {
-        baseUrl = "http://localhost:" + port + "/api/buchungen";
-    }
 
     @Test
     void testGetAllBuchungen_EmptyList() {

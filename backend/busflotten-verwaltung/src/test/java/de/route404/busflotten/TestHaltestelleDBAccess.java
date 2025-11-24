@@ -8,6 +8,7 @@ import de.route404.busflotten.model.util.Position;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -21,21 +22,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @SpringBootTest
-public class TestHaltestelleDBAccess {
+public class TestHaltestelleDBAccess extends IntegrationTestBase {
 
     @Autowired
     private HaltestelleDBAccess haltstelleDBAccess;
-
-    @BeforeAll
-    public static void setup() {
-        try( Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3309/fahrzeuge_db", "root", "")) {
-            Statement stmt = con.createStatement();
-            stmt.executeUpdate("DELETE FROM haltestelle");
-            stmt.executeUpdate("ALTER TABLE haltestelle AUTO_INCREMENT = 1");
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @Order(1)
     @Test

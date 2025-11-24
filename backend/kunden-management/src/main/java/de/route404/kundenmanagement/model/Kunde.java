@@ -2,6 +2,7 @@ package de.route404.kundenmanagement.model;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
 
@@ -39,7 +40,7 @@ public class Kunde {
     @Column(name = "ort", length = 100)
     private String ort;
 
-    @ColumnDefault("CURRENT_TIMESTAMP")
+    @CreationTimestamp
     @Column(name = "registrierungsdatum")
     private Instant registrierungsdatum;
 
