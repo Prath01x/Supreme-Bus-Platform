@@ -41,6 +41,24 @@ cache:
     - develop
     - feature/ci-cd-pipeline-v2
 
+.test_with_docker_template: &test_with_docker_template
+  <<: *test_template
+  # Docker-in-Docker-Service für Testcontainers
+  services:
+    - name: docker:27-dind       # passende Docker-Version, ggf. anpassen
+      alias: docker
+      command: ["--tls=false"]
+
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+    TESTCONTAINERS_RYUK_DISABLED: "true"
+
+  before_script:
+    # Docker-CLI in den Maven-Container installieren,
+    # damit Testcontainers mit Docker reden kann
+    - apk add --no-cache docker-cli
+
 # ===== KUNDEN-MANAGEMENT =====
 
 build-kunden-management:
@@ -54,7 +72,7 @@ build-kunden-management:
       - backend/kunden-management/target/
 
 test-kunden-management:
-  <<: *test_template
+  <<: *test_with_docker_template
   script:
     - echo "Testing Kunden-Management..."
     - cd backend/kunden-management
@@ -80,7 +98,7 @@ build-ticket-shop:
       - backend/ticket-shop/target/
 
 test-ticket-shop:
-  <<: *test_template
+  <<: *test_with_docker_template
   script:
     - echo "Testing Ticket-Shop..."
     - cd backend/ticket-shop
@@ -106,7 +124,7 @@ build-ticketversand:
       - backend/ticketversand/target/
 
 test-ticketversand:
-  <<: *test_template
+  <<: *test_with_docker_template
   script:
     - echo "Testing Ticketversand..."
     - cd backend/ticketversand
@@ -132,7 +150,7 @@ build-busflotten:
       - backend/busflotten-verwaltung/target/
 
 test-busflotten:
-  <<: *test_template
+  <<: *test_with_docker_template
   script:
     - echo "Testing Busflotten-Verwaltung..."
     - cd backend/busflotten-verwaltung
