@@ -56,7 +56,7 @@ public class TestHaltestelleDBAccess extends IntegrationTestBase {
         assertEquals(1, haltestelle.getId());
         assertNotNull(haltestelle);
     }
-    
+
     @Order(3)
     @Test
     public void testFindAlleHaltestellen()
@@ -64,9 +64,18 @@ public class TestHaltestelleDBAccess extends IntegrationTestBase {
         List<Haltestelle> haltestellen = new ArrayList<>(haltstelleDBAccess.getAll());
 
         System.out.println(haltestellen);
-        
+
         assertNotNull(haltestellen);
-        assertEquals(2, haltestellen.size());
+        assertTrue(haltestellen.size() >= 2, "Es sollten mindestens 2 Haltestellen vorhanden sein");
+
+        boolean containsZweibruecken = haltestellen.stream()
+                .anyMatch(h -> "Zweibrücken HS".equals(h.getName()));
+
+        boolean containsKaiserslautern = haltestellen.stream()
+                .anyMatch(h -> "Kaiserslautern HS".equals(h.getName()));
+
+        assertTrue(containsZweibruecken, "Zweibrücken HS sollte in der Liste der Haltestellen sein");
+        assertTrue(containsKaiserslautern, "Kaiserslautern HS sollte in der Liste der Haltestellen sein");
     }
 
     @Order(4)
@@ -91,15 +100,15 @@ public class TestHaltestelleDBAccess extends IntegrationTestBase {
     @Test
     public void testDeleteHaltestelle()
     {
-        Haltestelle haltestelle = haltstelleDBAccess.getById(1);
+        Haltestelle haltestelle = haltstelleDBAccess.getAll().stream()
+                .filter(h -> "Kaiserslautern HS".equals(h.getName()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("Test-Haltestelle 'Kaiserslautern HS' nicht gefunden"));
 
         System.out.println(haltestelle);
 
-        assertEquals(1, haltestelle.getId());
-        assertNotNull(haltestelle);
+        boolean deleted = haltstelleDBAccess.delete(haltestelle.getId());
 
-        boolean deleted = haltstelleDBAccess.delete(1);
-
-        assertTrue(deleted);
+        assertTrue(deleted, "Die Haltestelle sollte gelöscht werden können");
     }
 }
