@@ -20,7 +20,6 @@ import de.route404.busflotten.model.entities.Fahrt;
 import de.route404.busflotten.model.entities.Fahrzeug;
 import de.route404.busflotten.model.entities.Haltestelle;
 import de.route404.busflotten.model.util.Position;
-import org.springframework.test.context.ActiveProfiles;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
