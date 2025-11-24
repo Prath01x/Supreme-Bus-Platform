@@ -9,9 +9,6 @@ import de.route404.ticketshop.model.dbaccess.BuchungDBAccess;
 import de.route404.ticketshop.model.dbaccess.BuchungspostenDBAccess;
 import de.route404.ticketshop.model.enums.Buchungsstatus;
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.Statement;
 import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.*;

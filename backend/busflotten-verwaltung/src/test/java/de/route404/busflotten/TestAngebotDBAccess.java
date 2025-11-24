@@ -15,7 +15,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 import de.route404.busflotten.model.AngebotDBAccess;
 import de.route404.busflotten.model.entities.Angebot;
-import org.springframework.test.context.ActiveProfiles;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @SpringBootTest
