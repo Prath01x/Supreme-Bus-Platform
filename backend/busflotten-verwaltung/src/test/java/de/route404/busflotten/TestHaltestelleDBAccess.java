@@ -100,15 +100,21 @@ public class TestHaltestelleDBAccess extends IntegrationTestBase {
     @Test
     public void testDeleteHaltestelle()
     {
-        Haltestelle haltestelle = haltstelleDBAccess.getAll().stream()
-                .filter(h -> "Kaiserslautern HS".equals(h.getName()))
-                .findFirst()
-                .orElseThrow(() -> new AssertionError("Test-Haltestelle 'Kaiserslautern HS' nicht gefunden"));
+        // 1. Eigene Test-Haltestelle anlegen, die sonst niemand nutzt
+        Haltestelle temp = new Haltestelle();
+        temp.setName("Temp HS");
+        temp.setStadt("Teststadt");
+        temp.setPosition(new Position(99.9, 99.9));
 
-        System.out.println(haltestelle);
+        temp = haltstelleDBAccess.create(temp);
 
-        boolean deleted = haltstelleDBAccess.delete(haltestelle.getId());
+        assertNotNull(temp);
+        assertNotNull(temp.getId(), "ID der Test-Haltestelle sollte nach create() gesetzt sein");
 
-        assertTrue(deleted, "Die Haltestelle sollte gelöscht werden können");
+        // 2. Jetzt genau diese Test-Haltestelle löschen
+        boolean deleted = haltstelleDBAccess.delete(temp.getId());
+
+        // 3. Prüfen, dass das Löschen geklappt hat
+        assertTrue(deleted, "Die Test-Haltestelle sollte gelöscht werden können");
     }
 }
