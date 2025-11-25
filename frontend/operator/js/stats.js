@@ -14,12 +14,11 @@
 // ============================================
 // API KONFIGURATION
 // ============================================
-// TODO: Backend-Endpoint anpassen wenn StatistikController fertig ist
-// Erwarteter Service: kunden-management oder eigener statistik-service
-const API_BASE = "http://localhost:8081/api/statistik";
+// Backend-Endpoint für StatistikController (ticket-shop service läuft auf Port 8082)
+const API_BASE = "http://localhost:8082/api/statistik";
 
 // API aktivieren/deaktivieren für Entwicklung
-const USE_MOCK_DATA = true; // TODO: Auf false setzen wenn Backend fertig
+const USE_MOCK_DATA = false; // Backend ist fertig - API-Calls aktiviert
 
 // ============================================
 // GLOBALE VARIABLEN
@@ -129,7 +128,13 @@ async function fetchKPIData(filter, startDate = null, endDate = null) {
             throw new Error(`HTTP ${res.status}: ${res.statusText}`);
         }
 
-        return await res.json();
+        const data = await res.json();
+        // Map backend field names to frontend format
+        return {
+            totalBookings: data.gesamtBuchungen || 0,
+            fleetSize: data.fuhrparkGroesse || 0,
+            utilization: data.durchschnittlicheAuslastung ? Math.round(data.durchschnittlicheAuslastung) : 0
+        };
     } catch (err) {
         console.error("Fehler beim Laden der KPI-Daten:", err);
         alert("KPI-Daten konnten nicht geladen werden!");
@@ -167,11 +172,28 @@ async function fetchBookingData(filter, startDate = null, endDate = null) {
             throw new Error(`HTTP ${res.status}: ${res.statusText}`);
         }
 
-        return await res.json();
+        const data = await res.json();
+        // Map backend format to frontend format
+        return {
+            title: getTitleForFilter(filter),
+            data: data.labels.map((label, i) => ({
+                label: label,
+                bookings: data.data[i] || 0
+            }))
+        };
     } catch (err) {
         console.error("Fehler beim Laden der Buchungsdaten:", err);
         alert("Buchungsdaten konnten nicht geladen werden!");
         return bookingDataByFilter.month; // Fallback
+    }
+}
+
+function getTitleForFilter(filter) {
+    switch(filter) {
+        case 'all': return 'Buchungen nach Monat';
+        case 'month': return 'Buchungen nach Woche';
+        case 'week': return 'Buchungen nach Tag';
+        default: return 'Buchungen';
     }
 }
 
@@ -205,7 +227,13 @@ async function fetchTopCities(filter, startDate = null, endDate = null) {
             throw new Error(`HTTP ${res.status}: ${res.statusText}`);
         }
 
-        return await res.json();
+        const data = await res.json();
+        // Map backend format to frontend format
+        return data.map((item, index) => ({
+            rank: index + 1,
+            city: item.stadt || 'Unbekannt',
+            bookings: item.anzahlBuchungen || 0
+        }));
     } catch (err) {
         console.error("Fehler beim Laden der Top Städte:", err);
         alert("Top Städte konnten nicht geladen werden!");
