@@ -12,28 +12,41 @@ stopForm.addEventListener("submit", async (e) => {
 
     const name = document.getElementById("stop-name").value.trim();
     const stadt = document.getElementById("stop-city").value.trim();
+    const address = document.getElementById("stop-address").value.trim();
     const longitude = parseFloat(document.getElementById("longitude").value);
     const latitude = parseFloat(document.getElementById("latitude").value);
 
-    if (!name || !stadt || isNaN(longitude) || isNaN(latitude))
-        return alert("Bitte Name, Stadt und gültige Koordinaten eingeben!");
+    if (!name || !stadt) {
+        return alert("Bitte Name und Stadt eingeben!");
+    }
 
+    // Build DTO - either with address OR coordinates
     const stopDtoIn = {
         name,
-        stadt,
-        positionDto: {
+        stadt
+    };
+
+    if (address) {
+        // Use address for geocoding
+        stopDtoIn.adresse = address;
+    } else if (!isNaN(longitude) && !isNaN(latitude)) {
+        // Use direct coordinates
+        stopDtoIn.positionDto = {
             longitude,
             latitude
-        }
-    };
+        };
+    } else {
+        return alert("Bitte entweder eine Adresse ODER Koordinaten (Longitude & Latitude) eingeben!");
+    }
 
     try {
         await api("POST", "/haltestellen", stopDtoIn);
         stopForm.reset();
         await loadStops();
+        alert("Haltestelle erfolgreich erstellt!");
     } catch (err) {
         console.error("Fehler beim Anlegen:", err);
-        alert("Server nicht erreichbar.");
+        alert("Fehler beim Erstellen der Haltestelle. Server nicht erreichbar oder Geocoding fehlgeschlagen.");
     }
 });
 
