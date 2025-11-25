@@ -9,10 +9,6 @@ import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,21 +17,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @SpringBootTest
-public class TestHaltestelleDBAccess {
+public class TestHaltestelleDBAccess extends IntegrationTestBase {
 
     @Autowired
     private HaltestelleDBAccess haltstelleDBAccess;
-
-    @BeforeAll
-    public static void setup() {
-        try( Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3309/fahrzeuge_db", "root", "")) {
-            Statement stmt = con.createStatement();
-            stmt.executeUpdate("DELETE FROM haltestelle");
-            stmt.executeUpdate("ALTER TABLE haltestelle AUTO_INCREMENT = 1");
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @Order(1)
     @Test
@@ -71,7 +56,7 @@ public class TestHaltestelleDBAccess {
         assertEquals(1, haltestelle.getId());
         assertNotNull(haltestelle);
     }
-    
+
     @Order(3)
     @Test
     public void testFindAlleHaltestellen()
@@ -79,9 +64,18 @@ public class TestHaltestelleDBAccess {
         List<Haltestelle> haltestellen = new ArrayList<>(haltstelleDBAccess.getAll());
 
         System.out.println(haltestellen);
-        
+
         assertNotNull(haltestellen);
-        assertEquals(2, haltestellen.size());
+        assertTrue(haltestellen.size() >= 2, "Es sollten mindestens 2 Haltestellen vorhanden sein");
+
+        boolean containsZweibruecken = haltestellen.stream()
+                .anyMatch(h -> "Zweibrücken HS".equals(h.getName()));
+
+        boolean containsKaiserslautern = haltestellen.stream()
+                .anyMatch(h -> "Kaiserslautern HS".equals(h.getName()));
+
+        assertTrue(containsZweibruecken, "Zweibrücken HS sollte in der Liste der Haltestellen sein");
+        assertTrue(containsKaiserslautern, "Kaiserslautern HS sollte in der Liste der Haltestellen sein");
     }
 
     @Order(4)
@@ -106,15 +100,21 @@ public class TestHaltestelleDBAccess {
     @Test
     public void testDeleteHaltestelle()
     {
-        Haltestelle haltestelle = haltstelleDBAccess.getById(1);
+        // 1. Eigene Test-Haltestelle anlegen, die sonst niemand nutzt
+        Haltestelle temp = new Haltestelle();
+        temp.setName("Temp HS");
+        temp.setStadt("Teststadt");
+        temp.setPosition(new Position(99.9, 99.9));
 
-        System.out.println(haltestelle);
+        temp = haltstelleDBAccess.create(temp);
 
-        assertEquals(1, haltestelle.getId());
-        assertNotNull(haltestelle);
+        assertNotNull(temp);
+        assertNotNull(temp.getId(), "ID der Test-Haltestelle sollte nach create() gesetzt sein");
 
-        boolean deleted = haltstelleDBAccess.delete(1);
+        // 2. Jetzt genau diese Test-Haltestelle löschen
+        boolean deleted = haltstelleDBAccess.delete(temp.getId());
 
-        assertTrue(deleted);
+        // 3. Prüfen, dass das Löschen geklappt hat
+        assertTrue(deleted, "Die Test-Haltestelle sollte gelöscht werden können");
     }
 }

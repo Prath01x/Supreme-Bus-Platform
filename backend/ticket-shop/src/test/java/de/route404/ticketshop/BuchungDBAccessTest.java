@@ -7,28 +7,16 @@ import de.route404.ticketshop.model.Buchung;
 import de.route404.ticketshop.model.dbaccess.BuchungDBAccess;
 import de.route404.ticketshop.model.enums.Buchungsstatus;
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.Statement;
 import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @SpringBootTest
-public class BuchungDBAccessTest {
+public class BuchungDBAccessTest extends IntegrationTestBase{
 
     @Autowired
     private BuchungDBAccess dbAccess;
-
-    @BeforeAll
-    public static void setup() {
-        try( Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3308/bestellungen_db", "root", "")) {
-            Statement stmt = con.createStatement();
-            stmt.executeUpdate("DELETE FROM buchung");
-            stmt.executeUpdate("ALTER TABLE buchung AUTO_INCREMENT = 1");
-        } catch (Exception e) {throw new RuntimeException(e);}
-    }
 
     @Order(1)
     @Test

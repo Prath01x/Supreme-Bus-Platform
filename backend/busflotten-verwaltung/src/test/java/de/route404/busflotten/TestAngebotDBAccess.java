@@ -5,19 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.MethodOrderer;
-import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestMethodOrder;
+import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -26,21 +18,10 @@ import de.route404.busflotten.model.entities.Angebot;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @SpringBootTest
-public class TestAngebotDBAccess {
+public class TestAngebotDBAccess extends IntegrationTestBase {
 
     @Autowired
     private AngebotDBAccess angebotDBAccess;
-
-    @BeforeAll
-    public static void setup() {
-        try( Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3309/fahrzeuge_db", "root", "")) {
-            Statement stmt = con.createStatement();
-            stmt.executeUpdate("DELETE FROM angebot");
-            stmt.executeUpdate("ALTER TABLE angebot AUTO_INCREMENT = 1");
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @Order(1)
     @Test

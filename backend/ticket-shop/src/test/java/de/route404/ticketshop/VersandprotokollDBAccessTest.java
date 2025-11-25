@@ -10,38 +10,19 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.Statement;
 import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-public class VersandprotokollDBAccessTest {
+public class VersandprotokollDBAccessTest extends IntegrationTestBase{
 
     @Autowired
     private BuchungDBAccess buchungDB;
 
     @Autowired
     private VersandprotokollDBAccess versandDB;
-
-    @BeforeAll
-    public static void setup() {
-        try(Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3308/bestellungen_db", "root", "")) {
-            Statement stmt = con.createStatement();
-            stmt.executeUpdate("DELETE FROM versandprotokoll");
-            stmt.executeUpdate("ALTER TABLE versandprotokoll AUTO_INCREMENT = 1");
-            stmt.executeUpdate("DELETE FROM buchungsposten");
-            stmt.executeUpdate("ALTER TABLE buchungsposten AUTO_INCREMENT = 1");
-            stmt.executeUpdate("DELETE FROM buchung");
-            stmt.executeUpdate("ALTER TABLE buchung AUTO_INCREMENT = 1");
-
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-    }
 
 
     @Order(1)

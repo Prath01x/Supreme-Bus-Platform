@@ -6,10 +6,6 @@ import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,21 +13,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @SpringBootTest
-public class TestDBAccess {
+public class TestDBAccess extends IntegrationTestBase {
 
     @Autowired
     private KundeDBAccess dbAccess;
 
-    @BeforeAll
-    public static void setup() {
-        try( Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3307/kunden_db", "root", "")) {
-            Statement stmt = con.createStatement();
-            stmt.executeUpdate("DELETE FROM kunde");
-            stmt.executeUpdate("ALTER TABLE kunde AUTO_INCREMENT = 1");
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
     @Order(1)
     @Test
     public void createKunde() {

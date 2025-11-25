@@ -1,5 +1,6 @@
 package de.route404.ticketshop.api;
 
+import de.route404.ticketshop.ApiIntegrationTestBase;
 import de.route404.ticketshop.api.dto.BuchungspostenDtoIn;
 import de.route404.ticketshop.api.dto.BuchungspostenDtoOut;
 import de.route404.ticketshop.model.Buchung;
@@ -8,31 +9,15 @@ import de.route404.ticketshop.model.enums.Buchungsstatus;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Integration tests for BuchungspostenController
- * Tests booking items management
- */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ActiveProfiles("test")
-class BuchungspostenControllerTest {
-
-    @LocalServerPort
-    private int port;
-
-    @Autowired
-    private TestRestTemplate restTemplate;
+class BuchungspostenControllerTest extends ApiIntegrationTestBase {
 
     @Autowired
     private BuchungDBAccess buchungDBAccess;
@@ -42,14 +27,15 @@ class BuchungspostenControllerTest {
 
     @BeforeEach
     void setUp() {
+        // 'port' und 'restTemplate' kommen aus ApiIntegrationTestBase
         baseUrl = "http://localhost:" + port + "/api/buchungsposten";
-        
-        // Create a test booking for foreign key
+
+        // Test-Buchung für die FK-Beziehung anlegen
         testBuchung = new Buchung();
         testBuchung.setKundenId("CUST_TEST");
         testBuchung.setGesamtpreis(new BigDecimal("100.00"));
         testBuchung.setBuchungsdatum(Instant.now());
-        testBuchung.setBuchungsstatus(Buchungsstatus.Pending);
+        testBuchung.setBuchungsstatus(Buchungsstatus.Pending); // ggf. PENDING je nach Enum
         testBuchung = buchungDBAccess.persist(testBuchung);
     }
 
@@ -114,7 +100,7 @@ class BuchungspostenControllerTest {
 
     @Test
     void testGetBuchungspostenById_Found() {
-        // Given - Create a buchungsposten first
+        // Given - erst einen Buchungsposten anlegen
         BuchungspostenDtoIn request = new BuchungspostenDtoIn(
                 testBuchung.getBuchungId(),
                 200,
@@ -141,7 +127,7 @@ class BuchungspostenControllerTest {
 
     @Test
     void testDeleteBuchungsposten_Success() {
-        // Given - Create a buchungsposten first
+        // Given - Buchungsposten anlegen
         BuchungspostenDtoIn request = new BuchungspostenDtoIn(
                 testBuchung.getBuchungId(),
                 300,
@@ -157,7 +143,7 @@ class BuchungspostenControllerTest {
         // When
         restTemplate.delete(baseUrl + "/" + created.getBody().postenId());
 
-        // Then - Verify it's deleted
+        // Then - prüfen, dass er weg ist
         ResponseEntity<BuchungspostenDtoOut> response = restTemplate.getForEntity(
                 baseUrl + "/" + created.getBody().postenId(),
                 BuchungspostenDtoOut.class
