@@ -18,23 +18,36 @@ import de.route404.busflotten.api.dto.HaltestelleDtoOut;
 import de.route404.busflotten.model.HaltestelleDBAccess;
 import de.route404.busflotten.model.entities.Haltestelle;
 import de.route404.busflotten.model.util.Position;
+import de.route404.busflotten.service.GeocodingService;
 
 @RestController
 @RequestMapping("/api/haltestellen")
 public class HaltestelleController {
     
     private final HaltestelleDBAccess haltestelleDBAccess;
+    private final GeocodingService geocodingService;
 
-    public HaltestelleController(HaltestelleDBAccess haltestelleDBAccess) {
+    public HaltestelleController(HaltestelleDBAccess haltestelleDBAccess, GeocodingService geocodingService) {
         this.haltestelleDBAccess = haltestelleDBAccess;
+        this.geocodingService = geocodingService;
     }
 
     @PostMapping
     public ResponseEntity<HaltestelleDtoOut> create(@RequestBody HaltestelleDtoIn haltestelleDtoIn) {
-        if (haltestelleDtoIn.positionDto() == null) {
+        Position position;
+        
+        // Option 1: Address provided - geocode it
+        if (haltestelleDtoIn.adresse() != null && !haltestelleDtoIn.adresse().trim().isEmpty()) {
+            position = geocodingService.geocodeAddress(haltestelleDtoIn.adresse());
+        }
+        // Option 2: Direct coordinates provided
+        else if (haltestelleDtoIn.positionDto() != null) {
+            position = new Position(haltestelleDtoIn.positionDto().longitude(), haltestelleDtoIn.positionDto().latitude());
+        }
+        // Neither provided - bad request
+        else {
             return ResponseEntity.badRequest().build();
         }
-        Position position = new Position(haltestelleDtoIn.positionDto().longitude(), haltestelleDtoIn.positionDto().latitude());
 
         Haltestelle haltestelle = new Haltestelle();
         haltestelle.setName(haltestelleDtoIn.name());
@@ -80,7 +93,14 @@ public class HaltestelleController {
 
         existing.setName(haltestelleDtoIn.name());
         existing.setStadt(haltestelleDtoIn.stadt());
-        if (haltestelleDtoIn.positionDto() != null) {
+        
+        // Update position if provided
+        if (haltestelleDtoIn.adresse() != null && !haltestelleDtoIn.adresse().trim().isEmpty()) {
+            // Geocode address to coordinates
+            Position position = geocodingService.geocodeAddress(haltestelleDtoIn.adresse());
+            existing.setPosition(position);
+        } else if (haltestelleDtoIn.positionDto() != null) {
+            // Use direct coordinates
             existing.setPosition(new Position(
                 haltestelleDtoIn.positionDto().longitude(),
                 haltestelleDtoIn.positionDto().latitude()
