@@ -92,7 +92,7 @@ public class TestAngebotDBAccess extends IntegrationTestBase {
         assertEquals("Beschreibung2", angebot.getBeschreibung());
         assertEquals(new BigDecimal("18.42"), angebot.getRabattProzent());
         assertEquals(LocalDate.of(2026, 12, 2), angebot.getGueltigBis());
-        assertEquals(false, angebot.isIstLastMinute());
+        assertEquals(false, angebot.getIstLastMinute());
     }
 
     @Order(5)

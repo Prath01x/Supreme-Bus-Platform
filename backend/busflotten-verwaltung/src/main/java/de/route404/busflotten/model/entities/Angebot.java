@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "angebot")
 public class Angebot {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "angebot_id", nullable = false)
@@ -27,6 +28,13 @@ public class Angebot {
 
     @Column(name = "ist_last_minute", nullable = false)
     private Boolean istLastMinute = false;
+
+    @ManyToOne
+    @JoinColumn(name = "fahrt_id", nullable = false)
+    private Fahrt fahrt;
+
+
+    // ------------------- GETTER/SETTER -------------------
 
     public Integer getId() {
         return id;
@@ -64,7 +72,7 @@ public class Angebot {
         this.gueltigBis = gueltigBis;
     }
 
-    public Boolean isIstLastMinute() {
+    public Boolean getIstLastMinute() {
         return istLastMinute;
     }
 
@@ -72,10 +80,23 @@ public class Angebot {
         this.istLastMinute = istLastMinute;
     }
 
-    
+    public Fahrt getFahrt() {
+        return fahrt;
+    }
+
+    public void setFahrt(Fahrt fahrt) {
+        this.fahrt = fahrt;
+    }
+
     @Override
     public String toString() {
-        return "Angebot [id=" + id + ", name=" + name + ", beschreibung=" + beschreibung + ", rabattProzent="
-                + rabattProzent + ", gueltigBis=" + gueltigBis + ", istLastMinute=" + istLastMinute + "]";
+        return "Angebot [id=" + id
+                + ", name=" + name
+                + ", beschreibung=" + beschreibung
+                + ", rabattProzent=" + rabattProzent
+                + ", gueltigBis=" + gueltigBis
+                + ", istLastMinute=" + istLastMinute
+                + ", fahrtId=" + (fahrt != null ? fahrt.getId() : "null")
+                + "]";
     }
 }

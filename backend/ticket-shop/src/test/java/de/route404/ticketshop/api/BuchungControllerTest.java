@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,9 +38,14 @@ class BuchungControllerTest extends ApiIntegrationTestBase {
 
     @Test
     void testCreateBuchung_Success() {
+        List<BuchungDtoIn.AngebotItem> angebote = List.of(
+                new BuchungDtoIn.AngebotItem(1),   // Angebot-ID 1
+                new BuchungDtoIn.AngebotItem(2)    // Angebot-ID 2
+        );
         // Given
         BuchungDtoIn request = new BuchungDtoIn(
                 "CUST001",
+                angebote,
                 new BigDecimal("99.99"),
                 "Pending"
         );
@@ -131,8 +137,12 @@ class BuchungControllerTest extends ApiIntegrationTestBase {
 
     @Test
     void testCreateBuchung_WithDifferentStatuses() {
+        List<BuchungDtoIn.AngebotItem> angebote = List.of(
+                new BuchungDtoIn.AngebotItem(1),   // Angebot-ID 1
+                new BuchungDtoIn.AngebotItem(2)    // Angebot-ID 2
+        );
         // Test Pending status
-        BuchungDtoIn pendingRequest = new BuchungDtoIn("CUST004", new BigDecimal("50.00"), "Pending");
+        BuchungDtoIn pendingRequest = new BuchungDtoIn("CUST004", angebote, new BigDecimal("50.00"), "Pending");
         ResponseEntity<BuchungDtoOut> pendingResponse = restTemplate.postForEntity(
                 baseUrl + "/create", pendingRequest, BuchungDtoOut.class
         );
@@ -140,7 +150,7 @@ class BuchungControllerTest extends ApiIntegrationTestBase {
         assertEquals("Pending", pendingResponse.getBody().status());
 
         // Test Confirmed status
-        BuchungDtoIn confirmedRequest = new BuchungDtoIn("CUST005", new BigDecimal("75.00"), "Confirmed");
+        BuchungDtoIn confirmedRequest = new BuchungDtoIn("CUST005", angebote, new BigDecimal("75.00"), "Confirmed");
         ResponseEntity<BuchungDtoOut> confirmedResponse = restTemplate.postForEntity(
                 baseUrl + "/create", confirmedRequest, BuchungDtoOut.class
         );

@@ -27,7 +27,6 @@ public class Buchung {
     @OneToMany(mappedBy = "buchung", cascade = CascadeType.ALL)
     private List<Buchungsposten> posten = new ArrayList<>();
 
-    // getters + setters
     public Integer getBuchungId() { return buchungId; }
     public void setBuchungId(Integer buchungId) { this.buchungId = buchungId; }
 
@@ -46,4 +45,3 @@ public class Buchung {
     public List<Buchungsposten> getPosten() { return posten; }
     public void setPosten(List<Buchungsposten> posten) { this.posten = posten; }
 }
-
