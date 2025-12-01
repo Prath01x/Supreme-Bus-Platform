@@ -10,6 +10,7 @@ CREATE TABLE buchungsposten (
                                 posten_id INT AUTO_INCREMENT PRIMARY KEY,
                                 buchung_id INT NOT NULL,
                                 fahrt_id INT NOT NULL,
+                                angebot_id INT NOT NULL,
                                 einzelpreis DECIMAL(8, 2) NOT NULL,
                                 rabatt_angewandt DECIMAL(5, 2) DEFAULT 0.00,
                                 FOREIGN KEY (buchung_id) REFERENCES Buchung(buchung_id)

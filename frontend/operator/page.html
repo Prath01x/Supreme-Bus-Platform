@@ -9,14 +9,26 @@
 <body>
 <header>
     <h1>Willkommen, Operator!</h1>
+
     <nav>
         <ul class="tabs">
             <li class="active" data-tab="add-vehicle">Fahrzeuge anlegen</li>
             <li data-tab="add-stop">Haltestelle anlegen</li>
             <li data-tab="add-schedule">Fahrplan anlegen</li>
+            <li data-tab="add-offer">Angebote verwalten</li>
         </ul>
     </nav>
+
+    <div class="demo-actions">
+        <button type="button" id="seed-demo-btn" class="demo-btn">
+            Demo-Daten anlegen
+        </button>
+        <button type="button" id="clear-demo-btn" class="demo-btn demo-danger">
+            Demo-Daten löschen
+        </button>
+    </div>
 </header>
+
 
 <main>
 
@@ -247,11 +259,83 @@
         <!-- rechte Spalte -->
     </section>
     <!-- Tab 3: Fahrplan anlegen -->
+
+    <!-- Tab 4: Angebote verwalten -->
+    <section id="add-offer" class="tab-content">
+
+        <h2>Angebot anlegen</h2>
+        <h2 class="right-title">Aktuelle Angebote</h2>
+
+        <!-- linke Spalte -->
+        <div class="col-left">
+            <form id="offer-form">
+                <div class="form-group">
+                    <label for="offer-name">Name</label>
+                    <input type="text" id="offer-name" name="offer-name" placeholder="z. B. Sommer-Special" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="offer-fahrt-id">Fahrt</label>
+                    <select id="offer-fahrt-id" name="offer-fahrt-id">
+                        <option value="">Keine Fahrt ausgewählt</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="offer-description">Beschreibung</label>
+                    <textarea id="offer-description" name="offer-description" placeholder="z. B. 20% Rabatt auf alle Fahrten nach Berlin"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="offer-discount">Rabatt in %</label>
+                    <input type="number" id="offer-discount" name="offer-discount" step="0.01" min="0" max="100" placeholder="z. B. 20" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="offer-valid-until">Gültig bis</label>
+                    <input type="date" id="offer-valid-until" name="offer-valid-until" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="offer-last-minute" name="offer-last-minute" />
+                        Last-Minute-Angebot
+                    </label>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit" id="offer-save-btn">Angebot speichern</button>
+                </div>
+            </form>
+        </div>
+        <!-- /linke Spalte -->
+
+        <!-- rechte Spalte -->
+        <div class="col-right">
+            <div id="search-offer-area" class="search-area">
+                <input type="text" id="search-offer-name" placeholder="Name suchen..." />
+                <input type="number" id="search-offer-fahrt-id" placeholder="Fahrt-ID suchen..." />
+
+                <select id="search-offer-last-minute">
+                    <option value="">Alle</option>
+                    <option value="true">Last-Minute</option>
+                    <option value="false">Ohne Last-Minute</option>
+                </select>
+
+
+                <button id="search-offer-btn" class="search-btn">Suchen</button>
+                <button id="reset-offer-btn" class="reset-btn">Reset</button>
+            </div>
+
+            <div class="placeholder"></div>
+            <div id="offer-pagination" class="pagination"></div>
+        </div>
+        <!-- /rechte Spalte -->
+
+    </section>
+    <!-- /Tab 4: Angebote verwalten -->
 </main>
-
-
-
-
 
 <!-- Modal zum Bearbeiten eines Fahrzeugs -->
 <div id="edit-vehicle-modal" class="modal">
@@ -392,5 +476,7 @@
 <script src="js/vehicles.js"></script>
 <script src="js/stops.js"></script>
 <script src="js/schedules.js"></script>
+<script src="js/offers.js"></script>
+<script src="js/gpt_test_daten.js"></script>
 </body>
 </html>
