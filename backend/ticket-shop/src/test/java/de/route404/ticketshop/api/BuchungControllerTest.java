@@ -6,22 +6,31 @@ import de.route404.ticketshop.api.dto.BuchungDtoOut;
 import de.route404.ticketshop.model.Buchung;
 import de.route404.ticketshop.model.dbaccess.BuchungDBAccess;
 import de.route404.ticketshop.model.enums.Buchungsstatus;
+import de.route404.ticketshop.service.BuchungService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.when;
 
 class BuchungControllerTest extends ApiIntegrationTestBase {
 
     @Autowired
     private BuchungDBAccess buchungDBAccess;
+
+    // ➜ wird anstelle des echten Services in den Controller injiziert
+    @MockitoBean
+    private BuchungService buchungService;
 
     @Test
     void testGetAllBuchungen_EmptyList() {
@@ -42,13 +51,27 @@ class BuchungControllerTest extends ApiIntegrationTestBase {
                 new BuchungDtoIn.AngebotItem(1),   // Angebot-ID 1
                 new BuchungDtoIn.AngebotItem(2)    // Angebot-ID 2
         );
-        // Given
+
+        // Given – Request DTO
         BuchungDtoIn request = new BuchungDtoIn(
                 "CUST001",
                 angebote,
                 new BigDecimal("99.99"),
                 "Pending"
         );
+
+        // Fake-Buchung, die der Service zurückgeben soll
+        Buchung fake = new Buchung();
+        fake.setBuchungId(123);
+        fake.setKundenId("CUST001");
+        fake.setGesamtpreis(new BigDecimal("99.99"));
+        fake.setBuchungsstatus(Buchungsstatus.Pending);
+        fake.setBuchungsdatum(Instant.now());
+        fake.setPosten(Collections.emptyList());
+
+        // ➜ Kein externer Call mehr: createBooking wird gemockt
+        when(buchungService.createBooking(eq("CUST001"), anyList()))
+                .thenReturn(fake);
 
         // When
         ResponseEntity<BuchungDtoOut> response = restTemplate.postForEntity(
@@ -68,7 +91,7 @@ class BuchungControllerTest extends ApiIntegrationTestBase {
 
     @Test
     void testGetBuchungById_Found() {
-        // Given - Create a booking first
+        // Given - Create a booking first (direkt über DB, ohne externen Service)
         Buchung buchung = new Buchung();
         buchung.setKundenId("CUST002");
         buchung.setGesamtpreis(new BigDecimal("150.00"));
@@ -103,7 +126,7 @@ class BuchungControllerTest extends ApiIntegrationTestBase {
 
     @Test
     void testDeleteBuchung_Success() {
-        // Given - Create a booking first
+        // Given - Create a booking first (ohne externen Service)
         Buchung buchung = new Buchung();
         buchung.setKundenId("CUST003");
         buchung.setGesamtpreis(new BigDecimal("200.00"));
@@ -141,6 +164,31 @@ class BuchungControllerTest extends ApiIntegrationTestBase {
                 new BuchungDtoIn.AngebotItem(1),   // Angebot-ID 1
                 new BuchungDtoIn.AngebotItem(2)    // Angebot-ID 2
         );
+
+        // Pending-Buchung vorbereiten
+        Buchung pending = new Buchung();
+        pending.setBuchungId(201);
+        pending.setKundenId("CUST004");
+        pending.setGesamtpreis(new BigDecimal("50.00"));
+        pending.setBuchungsstatus(Buchungsstatus.Pending);
+        pending.setBuchungsdatum(Instant.now());
+        pending.setPosten(Collections.emptyList());
+
+        when(buchungService.createBooking(eq("CUST004"), anyList()))
+                .thenReturn(pending);
+
+        // Confirmed-Buchung vorbereiten
+        Buchung confirmed = new Buchung();
+        confirmed.setBuchungId(202);
+        confirmed.setKundenId("CUST005");
+        confirmed.setGesamtpreis(new BigDecimal("75.00"));
+        confirmed.setBuchungsstatus(Buchungsstatus.Confirmed);
+        confirmed.setBuchungsdatum(Instant.now());
+        confirmed.setPosten(Collections.emptyList());
+
+        when(buchungService.createBooking(eq("CUST005"), anyList()))
+                .thenReturn(confirmed);
+
         // Test Pending status
         BuchungDtoIn pendingRequest = new BuchungDtoIn("CUST004", angebote, new BigDecimal("50.00"), "Pending");
         ResponseEntity<BuchungDtoOut> pendingResponse = restTemplate.postForEntity(
