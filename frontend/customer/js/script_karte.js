@@ -3,6 +3,12 @@ function debounce(fn, wait) {
     let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
 }
 
+// Haltestellen hinzufügen
+document.getElementById('addStopBtn').onclick = () => {
+    addStopField();
+};
+
+
 // Init map
 const map = L.map('map', { zoomControl: true }).setView([52.52, 13.405], 13);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -13,6 +19,8 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 let routingControl = null;
 let startCoord = null;
 let endCoord = null;
+let waypoints = [];
+
 
 // Update route
 function updateRoute() {
@@ -30,7 +38,12 @@ function updateRoute() {
         ],
         router: L.Routing.osrmv1({ serviceUrl: 'https://router.project-osrm.org/route/v1' }),
         show: false,
-        addWaypoints: false,
+        waypoints: [
+            L.latLng(startCoord.lat, startCoord.lon),
+            ...waypoints.filter(w => w.coord).map(w => L.latLng(w.coord.lat, w.coord.lon)),
+            L.latLng(endCoord.lat, endCoord.lon)
+        ],
+
         fitSelectedRoute: true,
         lineOptions: { styles: [{ color: '#7c3aed', opacity: 0.9, weight: 6 }] }
     }).addTo(map);
@@ -174,5 +187,76 @@ map.on('contextmenu', e => {
     }
     updateRoute();
 });
+
+
+function addStopField() {
+    const stopsList = document.getElementById('stopsList');
+
+    const div = document.createElement('div');
+    div.className = 'stop-item';
+
+    const input = document.createElement('input');
+    input.className = 'input';
+    input.placeholder = 'Haltestelle suchen...';
+
+    const rm = document.createElement('button');
+    rm.className = 'remove-stop';
+    rm.innerHTML = '×';
+
+    const sug = document.createElement('div');
+    sug.className = 'suggestions';
+    sug.style.display = 'none';
+
+    div.appendChild(input);
+    div.appendChild(rm);
+    div.appendChild(sug);
+    stopsList.appendChild(div);
+
+    // Suche
+    input.addEventListener('input', debounce(async e => {
+        const q = e.target.value.trim();
+        if (!q) { sug.style.display = 'none'; return; }
+
+        const res = await nominatimSearch(q);
+        sug.innerHTML = '';
+
+        res.forEach(r => {
+            const btn = document.createElement('button');
+            btn.textContent = r.display_name;
+            btn.onclick = () => {
+                input.value = r.display_name;
+                const coord = { lat: +r.lat, lon: +r.lon };
+
+                // Speichern im Waypoints-Array
+                updateStopCoordinate(div, coord);
+
+                sug.style.display = 'none';
+                updateRoute();
+            };
+            sug.appendChild(btn);
+        });
+
+        sug.style.display = 'block';
+    }, 350));
+
+    // Entfernen
+    rm.onclick = () => {
+        stopsList.removeChild(div);
+        waypoints = waypoints.filter(w => w.element !== div);
+        updateRoute();
+    };
+}
+
+function updateStopCoordinate(el, coord) {
+    // Prüfen ob schon vorhanden
+    const existing = waypoints.find(w => w.element === el);
+
+    if (existing) {
+        existing.coord = coord;
+    } else {
+        waypoints.push({ element: el, coord });
+    }
+}
+
 
 document.getElementById('routeInfo').textContent = 'Gib Start und Ziel ein oder nutze Rechtsklick auf die Karte.';
