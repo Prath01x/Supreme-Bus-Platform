@@ -115,7 +115,21 @@ public class TestFahrtDBAccess extends IntegrationTestBase {
         System.out.println(fahrten);
 
         assertNotNull(fahrten);
-        assertEquals(2, fahrten.size());
+        // Es können mehr als 2 sein (z.B. durch andere Tests),
+        // aber mindestens die 2 aus testCreateFahrt müssen dabei sein.
+
+        long countFahrzeug1 = fahrten.stream()
+                .filter(f -> f.getFahrzeug() != null)
+                .filter(f -> "ZW-HS-2025".equals(f.getFahrzeug().getKennzeichen()))
+                .count();
+
+        long countFahrzeug2 = fahrten.stream()
+                .filter(f -> f.getFahrzeug() != null)
+                .filter(f -> "KL-HS-2025".equals(f.getFahrzeug().getKennzeichen()))
+                .count();
+
+        assertTrue(countFahrzeug1 >= 1, "Fahrt mit Fahrzeug ZW-HS-2025 sollte existieren");
+        assertTrue(countFahrzeug2 >= 1, "Fahrt mit Fahrzeug KL-HS-2025 sollte existieren");
     }
 
     @Order(4)
@@ -165,14 +179,46 @@ public class TestFahrtDBAccess extends IntegrationTestBase {
     @Order(5)
     @Test
     public void testDeleteFahrt() {
-        Fahrt fahrt = fahrtDbAccess.getById(1);
+        // eigene, frische Fahrt anlegen, die sicher von keinem Angebot referenziert wird
+        Fahrzeug fahrzeug = new Fahrzeug();
+        fahrzeug.setKennzeichen("DEL-HS-2027");
+        fahrzeug.setModell("Delete-Modell");
+        fahrzeug.setSitze(10);
+        fahrzeug.setAusstattung("Test-Ausstattung");
+        fahrzeug = fahrzeugDBAccess.create(fahrzeug);
 
-        System.out.println(fahrt);
+        Haltestelle start = new Haltestelle();
+        start.setName("Delete-Start");
+        start.setStadt("Delete-Stadt");
+        start.setPosition(new Position(1.1, 2.2));
+        start = haltstelleDBAccess.create(start);
 
-        assertNotNull(fahrt);
-        assertEquals(1, fahrt.getId());
+        Haltestelle ziel = new Haltestelle();
+        ziel.setName("Delete-Ziel");
+        ziel.setStadt("Delete-Stadt");
+        ziel.setPosition(new Position(3.3, 4.4));
+        ziel = haltstelleDBAccess.create(ziel);
 
-        boolean deleted = fahrtDbAccess.delete(1);
+        Fahrt fahrt = new Fahrt();
+        fahrt.setFahrzeug(fahrzeug);
+        fahrt.setStartHaltestelle(start);
+        fahrt.setZielHaltestelle(ziel);
+        fahrt.setAbfahrtsZeit(LocalDateTime.of(2030, 1, 1, 10, 0));
+        fahrt.setAnkunftsZeit(LocalDateTime.of(2030, 1, 1, 12, 0));
+        fahrt.setGrundpreis(new BigDecimal("5.55"));
+        fahrt.setIstAktiv(false);
+        fahrt = fahrtDbAccess.create(fahrt);
+
+        Integer id = fahrt.getId();
+        assertNotNull(id);
+
+        System.out.println("Fahrt zum Löschen: " + fahrt);
+
+        boolean deleted = fahrtDbAccess.delete(id);
         assertTrue(deleted);
+
+        // sicherstellen, dass sie wirklich weg ist
+        Fahrt afterDelete = fahrtDbAccess.getById(id);
+        assertEquals(null, afterDelete);
     }
 }
