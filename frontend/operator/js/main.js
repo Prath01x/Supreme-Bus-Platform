@@ -18,6 +18,7 @@ function activateTab(target) {
     main.classList.toggle("add-vehicle-wide", target === "add-vehicle");
     main.classList.toggle("add-stop-wide", target === "add-stop");
     main.classList.toggle("add-schedule-wide", target === "add-schedule");
+    main.classList.toggle("add-offer-wide", target === "add-offer");
 }
 
 tabs.forEach(tab => {
@@ -28,10 +29,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const initial = document.querySelector(".tabs li.active")?.dataset.tab || contents[0]?.id;
     activateTab(initial);
 
-    // Fahrzeuge und Fahrten laden nur, wenn Tab sichtbar
     if (document.getElementById("add-vehicle")) loadVehicles?.();
     if (document.getElementById("add-stop")) loadStops?.();
     if (document.getElementById("add-schedule")) loadSchedules?.();
+    if (document.getElementById("add-offer")) {
+        loadOffers?.();
+        loadOfferFahrten?.();
+    }
 });
 
 // ------------------------------

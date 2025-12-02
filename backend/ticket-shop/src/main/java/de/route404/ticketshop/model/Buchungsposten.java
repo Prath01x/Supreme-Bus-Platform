@@ -18,7 +18,7 @@ public class Buchungsposten {
     private Buchung buchung;
 
     private Integer fahrtId;
-    private Integer angebotId; // neu: Referenz auf das Angebot
+    private Integer angebotId;
     private BigDecimal einzelpreis;
     private BigDecimal rabattAngewandt;
 
