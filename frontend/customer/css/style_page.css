@@ -11,7 +11,7 @@ body {
 
 /* Header */
 header {
-    background-color: #c40000;
+    background-color: #0052c4;
     color: white;
     padding: 1.5rem;
     text-align: center;
@@ -35,7 +35,7 @@ header h1 {
 .tabs li {
     margin: 0.3rem;
     padding: 0.6rem 1rem;
-    background-color: #ff3b3b;
+    background-color: #007bff;
     color: white;
     border-radius: 8px;
     cursor: pointer;
@@ -43,12 +43,12 @@ header h1 {
 }
 
 .tabs li:hover {
-    background-color: #b80000;
+    background-color: #0056b3;
     transform: scale(1.05);
 }
 
 .tabs li.active {
-    background-color: #800000;
+    background-color: #003d7e;
     font-weight: bold;
 }
 
@@ -72,6 +72,59 @@ main {
     display: block;
 }
 
+.book-drive-btn, .delete-drive-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.book-drive-btn:hover, .delete-drive-btn:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.book-drive-btn:active, .delete-drive-btn:active {
+    transform: scale(0.95);
+}
+
+.booking-entry {
+    background-color: #f6f6ff;
+    border: 1px solid #ccccff;
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+    color: #000066;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.booking-entry:hover {
+    background-color: #e3e3ff;
+    transform: translateY(-2px);
+}
+
+.booking-entry .info-line {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+    line-height: 1.4;
+}
+
+.booking-entry .info-line span.label {
+    font-weight: 600;
+    text-align: left;
+}
+
+.booking-entry .info-line span.value {
+
+}
+
+
 label {
     font-weight: 600;
     margin-bottom: 0.4rem;
@@ -82,10 +135,10 @@ button:hover {
 }
 
 .placeholder {
-    background-color: #ffeaea;
+    background-color: #eaeaff;
     padding: 1rem;
     border-radius: 8px;
     margin-top: 1rem;
     text-align: center;
-    color: #660000;
+    color: #000066;
 }

@@ -10,15 +10,23 @@
     <h1>Willkommen, Customer!</h1>
     <nav>
         <ul class="tabs">
-            <li class="active" data-tab="previousBookings">Bisherige Buchungen</li>
+            <li class="active" data-tab="bookDrive">Fahrt buchen</li>
+            <li data-tab="previousBookings">Bisherige Buchungen</li>
             <li data-tab="futureBookings">Zukünftige Buchungen</li>
+            <li data-tab="generator">Generator</li>
         </ul>
     </nav>
 </header>
 
 <main>
-    <!-- Tab 1: Bisherige Buchungen -->
-    <section id="previousBookings" class="tab-content active">
+    <!-- Tab 1: Fahrt buchen -->
+    <section id="bookDrive" class="tab-content active">
+        <h2>Fahrt buchen</h2>
+        <div class="placeholder"></div>
+    </section>
+
+    <!-- Tab 2: Bisherige Buchungen -->
+    <section id="previousBookings" class="tab-content">
         <h2>Bisherige Buchungen</h2>
         <p>Hier werden alle bisherigen Buchungen angezeigt.</p>
         <div class="placeholder">
@@ -28,7 +36,7 @@
         </div>
     </section>
 
-    <!-- Tab 2: Zukünftige Buchungen -->
+    <!-- Tab 3: Zukünftige Buchungen -->
     <section id="futureBookings" class="tab-content">
         <h2>Zukünftige Buchungen</h2>
         <p>Hier werden alle zukünftigen Buchungen angezeigt.</p>
@@ -36,6 +44,15 @@
             1. Datum - Preis - Buchungsstatus<br>
             2. Datum - Preis - Buchungsstatus<br>
             3. Datum - Preis - Buchungsstatus
+        </div>
+    </section>
+
+    <!-- Tab 4: Generator für Buchungen -->
+    <section id="generator" class="tab-content">
+        <h2>Generator</h2>
+        <p>Hier können Testdaten generiert werden.</p>
+        <div class="placeholder">
+            <button id="generatorBtn" class="generator-btn">Generieren</button>
         </div>
     </section>
 </main>
