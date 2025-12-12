@@ -1,6 +1,5 @@
 package de.route404.ticketshop.service;
 
-import de.route404.ticketshop.api.dto.BuchungDtoIn;
 import de.route404.ticketshop.model.Buchung;
 import de.route404.ticketshop.model.Buchungsposten;
 import de.route404.ticketshop.model.dbaccess.BuchungDBAccess;
@@ -16,7 +15,6 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -35,60 +33,54 @@ public class BuchungService {
     }
 
     // ------------------------------------------------------
-    // BUCHUNG ANLEGEN
+    // BUCHUNG ANLEGEN (1 Angebot!)
     // ------------------------------------------------------
     @Transactional
-    public Buchung createBooking(String kundenId, List<BuchungDtoIn.AngebotItem> angebote) {
+    public Buchung createBooking(String kundenId, Integer angebotId) {
 
+        // --- 1) Angebot laden ---
+        String angebotUrl = busflotteBaseUrl + "/api/angebote/" + angebotId;
+        AngebotDto angebotDto = restTemplate.getForObject(angebotUrl, AngebotDto.class);
+
+        if (angebotDto == null)
+            throw new RuntimeException("Angebot nicht gefunden: " + angebotId);
+
+        if (angebotDto.fahrtId == null)
+            throw new RuntimeException("Angebot hat keine Fahrt: " + angebotId);
+
+        // --- 2) Fahrt laden ---
+        String fahrtUrl = busflotteBaseUrl + "/api/fahrten/" + angebotDto.fahrtId;
+        FahrtDto fahrtDto = restTemplate.getForObject(fahrtUrl, FahrtDto.class);
+
+        if (fahrtDto == null || fahrtDto.grundpreis == null)
+            throw new RuntimeException("Fahrt nicht gefunden oder ungültig: " + angebotDto.fahrtId);
+
+        // --- 3) Preis berechnen ---
+        BigDecimal rabatt = angebotDto.rabattProzent != null
+                ? angebotDto.rabattProzent
+                : BigDecimal.ZERO;
+
+        BigDecimal preisMitRabatt =
+                fahrtDto.grundpreis.multiply(
+                        BigDecimal.ONE.subtract(rabatt.divide(BigDecimal.valueOf(100)))
+                );
+
+        // --- 4) Buchung erzeugen ---
         Buchung buchung = new Buchung();
         buchung.setKundenId(kundenId);
         buchung.setBuchungsdatum(Instant.now());
         buchung.setBuchungsstatus(Buchungsstatus.Confirmed);
+        buchung.setGesamtpreis(preisMitRabatt);
 
-        BigDecimal total = BigDecimal.ZERO;
-        List<Buchungsposten> postenList = new ArrayList<>();
+        // --- 5) Buchungsposten ---
+        Buchungsposten posten = new Buchungsposten();
+        posten.setAngebotId(angebotId);
+        posten.setFahrtId(angebotDto.fahrtId);
+        posten.setEinzelpreis(preisMitRabatt);
+        posten.setRabattAngewandt(rabatt);
+        posten.setBuchung(buchung);
 
-        for (BuchungDtoIn.AngebotItem item : angebote) {
-
-            // --- 1) Angebot laden ---
-            String angebotUrl = busflotteBaseUrl + "/api/angebote/" + item.angebotId();
-            AngebotDto angebotDto = restTemplate.getForObject(angebotUrl, AngebotDto.class);
-
-            if (angebotDto == null)
-                throw new RuntimeException("Angebot nicht gefunden: " + item.angebotId());
-
-            if (angebotDto.fahrtId == null)
-                throw new RuntimeException("Angebot hat keine Fahrt: " + item.angebotId());
-
-            // --- 2) Fahrt laden (für den Grundpreis!) ---
-            String fahrtUrl = busflotteBaseUrl + "/api/fahrten/" + angebotDto.fahrtId;
-            FahrtDto fahrtDto = restTemplate.getForObject(fahrtUrl, FahrtDto.class);
-
-            if (fahrtDto == null || fahrtDto.grundpreis == null)
-                throw new RuntimeException("Fahrt nicht gefunden oder ungültig: " + angebotDto.fahrtId);
-
-            BigDecimal grundpreis = fahrtDto.grundpreis;
-
-            // --- 3) Rabatt berechnen ---
-            BigDecimal rabatt = angebotDto.rabattProzent != null ? angebotDto.rabattProzent : BigDecimal.ZERO;
-
-            BigDecimal preisMitRabatt =
-                    grundpreis.multiply(BigDecimal.ONE.subtract(rabatt.divide(BigDecimal.valueOf(100))));
-
-            // --- 4) Buchungsposten erzeugen ---
-            Buchungsposten posten = new Buchungsposten();
-            posten.setFahrtId(angebotDto.fahrtId);
-            posten.setAngebotId(item.angebotId());
-            posten.setEinzelpreis(preisMitRabatt);
-            posten.setRabattAngewandt(rabatt);
-            posten.setBuchung(buchung);
-
-            postenList.add(posten);
-            total = total.add(preisMitRabatt);
-        }
-
-        buchung.setPosten(postenList);
-        buchung.setGesamtpreis(total);
+        buchung.setPosten(List.of(posten));
 
         return buchungDBAccess.persist(buchung);
     }
@@ -98,6 +90,7 @@ public class BuchungService {
     // ------------------------------------------------------
     @Transactional
     public Buchung storniereBuchung(Integer buchungsId) {
+
         Buchung buchung = buchungDBAccess.getById(buchungsId);
 
         if (buchung == null)
@@ -112,14 +105,16 @@ public class BuchungService {
                 .findFirst()
                 .orElseThrow(() -> new IllegalStateException("Buchung hat keine fahrt_id."));
 
-        // --- Fahrt abrufen ---
         String url = busflotteBaseUrl + "/api/fahrten/" + fahrtId;
         FahrtDto fahrt = restTemplate.getForObject(url, FahrtDto.class);
 
         if (fahrt == null || fahrt.abfahrtsZeit == null)
             throw new RuntimeException("Fahrt-Details konnten nicht geladen werden.");
 
-        Instant abfahrt = fahrt.abfahrtsZeit.atZone(ZoneId.systemDefault()).toInstant();
+        Instant abfahrt = fahrt.abfahrtsZeit
+                .atZone(ZoneId.systemDefault())
+                .toInstant();
+
         Instant frist = abfahrt.minus(24, ChronoUnit.HOURS);
 
         if (Instant.now().isAfter(frist))
@@ -142,3 +137,4 @@ public class BuchungService {
         public BigDecimal rabattProzent;
     }
 }
+

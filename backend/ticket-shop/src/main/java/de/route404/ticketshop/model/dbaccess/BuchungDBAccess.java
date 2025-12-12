@@ -36,4 +36,14 @@ public class BuchungDBAccess {
         }
         return false;
     }
+
+    public void deleteAll() {
+        entityManager
+                .createQuery("DELETE FROM Buchungsposten")
+                .executeUpdate();
+
+        entityManager
+                .createQuery("DELETE FROM Buchung")
+                .executeUpdate();
+    }
 }
