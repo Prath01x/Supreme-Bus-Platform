@@ -55,6 +55,10 @@ public class BuchungService {
         if (fahrtDto == null || fahrtDto.grundpreis == null)
             throw new RuntimeException("Fahrt nicht gefunden oder ungültig: " + angebotDto.fahrtId);
 
+        if (buchungDBAccess.existsNonCancelledBooking(kundenId, angebotDto.fahrtId)) {
+            throw new IllegalStateException("Diese Fahrt wurde bereits gebucht.");
+        }
+
         // --- 3) Preis berechnen ---
         BigDecimal rabatt = angebotDto.rabattProzent != null
                 ? angebotDto.rabattProzent
@@ -96,6 +100,9 @@ public class BuchungService {
         if (buchung == null)
             throw new RuntimeException("Buchung mit ID " + buchungsId + " nicht gefunden");
 
+        if (buchung.getBuchungsstatus() == Buchungsstatus.Completed)
+            throw new IllegalStateException("Buchung ist bereits abgeschlossen und kann nicht storniert werden.");
+
         if (buchung.getBuchungsstatus() == Buchungsstatus.Cancelled)
             throw new IllegalStateException("Buchung ist bereits storniert.");
 
@@ -124,11 +131,62 @@ public class BuchungService {
         return buchungDBAccess.persist(buchung);
     }
 
+    public int completeFinishedBookings() {
+        List<Buchung> candidates = buchungDBAccess.getOpenForCompletion();
+
+        int updated = 0;
+        Instant now = Instant.now();
+
+        for (Buchung b : candidates) {
+
+            // schon storniert/fertig? -> skip (nur zur Sicherheit)
+            if (b.getBuchungsstatus() == Buchungsstatus.Cancelled ||
+                    b.getBuchungsstatus() == Buchungsstatus.Completed) {
+                continue;
+            }
+
+            Integer fahrtId = b.getPosten()
+                    .stream()
+                    .map(Buchungsposten::getFahrtId)
+                    .findFirst()
+                    .orElse(null);
+
+            if (fahrtId == null) continue;
+
+            FahrtDto fahrt;
+            try {
+                fahrt = restTemplate.getForObject(
+                        busflotteBaseUrl + "/api/fahrten/" + fahrtId,
+                        FahrtDto.class
+                );
+            } catch (Exception ex) {
+                // Busflotte down o.ä. -> skip, beim nächsten Lauf wieder
+                continue;
+            }
+
+            if (fahrt == null) continue;
+
+            LocalDateTime ref = (fahrt.ankunftsZeit != null) ? fahrt.ankunftsZeit : fahrt.abfahrtsZeit;
+            if (ref == null) continue;
+
+            Instant tripEnd = ref.atZone(ZoneId.systemDefault()).toInstant();
+
+            if (now.isAfter(tripEnd)) {
+                b.setBuchungsstatus(Buchungsstatus.Completed);
+                buchungDBAccess.save(b);   // ✅ merge/update
+                updated++;
+            }
+        }
+
+        return updated;
+    }
+
     // ------------------------------------------------------
     // DTOs für REST Calls
     // ------------------------------------------------------
     private static class FahrtDto {
         public LocalDateTime abfahrtsZeit;
+        public LocalDateTime ankunftsZeit;
         public BigDecimal grundpreis;
     }
 
@@ -136,5 +194,7 @@ public class BuchungService {
         public Integer fahrtId;
         public BigDecimal rabattProzent;
     }
+
+
 }
 

@@ -93,22 +93,35 @@ async function seedSchedules(vehicles, stops) {
 
     const now = new Date();
 
-    const dep1 = new Date(now.getTime());
-    dep1.setDate(dep1.getDate() + 1);
-    dep1.setHours(8, 0, 0, 0);
-    const arr1 = new Date(dep1.getTime());
-    arr1.setHours(10, 0, 0, 0);
+    // Helfer: nächstes Datum mit bestimmter Uhrzeit, aber garantiert in der Zukunft (>= now + minMinutes)
+    function nextAt(hour, minute, addDaysMin = 0, minMinutesFromNow = 60) {
+        const d = new Date(now);
+        d.setDate(d.getDate() + addDaysMin);
+        d.setHours(hour, minute, 0, 0);
 
-    const dep2 = new Date(now.getTime());
-    dep2.setDate(dep2.getDate() + 2);
-    dep2.setHours(12, 0, 0, 0);
-    const arr2 = new Date(dep2.getTime());
-    arr2.setHours(14, 0, 0, 0);
+        const minFuture = new Date(now.getTime() + minMinutesFromNow * 60 * 1000);
+        if (d < minFuture) {
+            d.setDate(d.getDate() + 1); // auf nächsten Tag schieben
+        }
+        return d;
+    }
 
-    const dep3 = new Date(now.getTime());
-    dep3.setHours(18, 0, 0, 0);
-    const arr3 = new Date(dep3.getTime());
-    arr3.setHours(21, 0, 0, 0);
+    // Helfer: Ankunft = Abfahrt + minutes
+    function plusMinutes(date, minutes) {
+        return new Date(date.getTime() + minutes * 60 * 1000);
+    }
+
+    // Fahrt 1: morgen (oder spätestens übermorgen), 08:00, 120 min
+    const dep1 = nextAt(8, 0, 1, 60);
+    const arr1 = plusMinutes(dep1, 120);
+
+    // Fahrt 2: übermorgen, 12:00, 120 min (falls zu nah, automatisch weiter in Zukunft)
+    const dep2 = nextAt(12, 0, 2, 60);
+    const arr2 = plusMinutes(dep2, 120);
+
+    // Fahrt 3: "später am selben Tag" (oder nächsten), 18:00, 180 min, deaktiviert
+    const dep3 = nextAt(18, 0, 0, 60);
+    const arr3 = plusMinutes(dep3, 180);
 
     const demoSchedules = [
         {
