@@ -3,7 +3,7 @@ version: '3.8'
 name: supreme
 services:
 
-# --- Datenbanken ---
+  # --- Datenbanken ---
   kunden-db:
     image: mysql:8
     container_name: kunden-db
@@ -66,11 +66,11 @@ services:
     networks:
       - supreme-network
 
-# --- Backend-Services ---
+  # --- Backend-Services ---
   kunden-management:
     build:
-      context: ../backend
-      dockerfile: kunden-management/Dockerfile
+      context: ..                            # <--- WICHTIG: Kontext ist jetzt das Hauptverzeichnis
+      dockerfile: backend/kunden-management/Dockerfile # <--- Pfad angepasst
     container_name: kunden-management
     restart: unless-stopped
     ports:
@@ -87,8 +87,8 @@ services:
 
   ticket-shop:
     build:
-      context: ../backend
-      dockerfile: ticket-shop/Dockerfile
+      context: ..                            # <--- Kontext auf Root gesetzt
+      dockerfile: backend/ticket-shop/Dockerfile       # <--- Pfad angepasst
     container_name: ticket-shop
     restart: unless-stopped
     ports:
@@ -129,8 +129,8 @@ services:
 
   busflotten-verwaltung:
     build:
-      context: ../backend
-      dockerfile: busflotten-verwaltung/Dockerfile
+      context: ..                            # <--- Kontext auf Root gesetzt
+      dockerfile: backend/busflotten-verwaltung/Dockerfile # <--- Pfad angepasst
     container_name: busflotten-verwaltung
     restart: unless-stopped
     ports:
