@@ -27,6 +27,12 @@ public class SecurityManager {
    // private static final long TOKEN_VALIDITY_HOURS = 1;
     // Token ist 2 Minute gültig - NUR FÜR TESTING!
     private static final long TOKEN_VALIDITY_MINUTES = 2;
+    // Speichert Login-Versuche: Username -> LoginAttempt
+    private final Map<String, LoginAttempt> loginAttempts = new ConcurrentHashMap<>();
+
+    // Rate Limiting Konstanten
+    private static final int MAX_LOGIN_ATTEMPTS = 5;
+    private static final long LOCKOUT_DURATION_MINUTES = 15;
 
     /**
      * Erstellt eine neue Session für einen User nach erfolgreichem Login.
@@ -60,6 +66,7 @@ public class SecurityManager {
     /**
      * Validiert einen Token und gibt die SessionInfo zurück wenn gültig.
      * Prüft auch ob Token abgelaufen ist.
+     * Verlängert den Token automatisch bei Aktivität.
      *
      * @param token - Der Token aus dem Authorization Header
      * @return SessionInfo wenn gültig, sonst null
@@ -67,29 +74,37 @@ public class SecurityManager {
     public SessionInfo validateToken(String token) {
         // Null-Check
         if (token == null || token.trim().isEmpty()) {
-            System.out.println("Token ist null oder leer");
+            System.out.println("❌ Token ist null oder leer");
             return null;
         }
 
         // "Bearer " Prefix entfernen falls vorhanden
         String cleanToken = token.startsWith("Bearer ") ? token.substring(7) : token;
 
-        // Sesion aus Map holen
+        // Session aus Map holen
         SessionInfo session = activeSessions.get(cleanToken);
 
         if (session == null) {
-            System.out.println("Token nicht gefunden: " + cleanToken);
+            System.out.println("❌ Token nicht gefunden: " + cleanToken);
             return null;
         }
 
         // Prüfen ob Token abgelaufen ist
-        if (session.getExpiresAt().isBefore(Instant.now())) {
-            System.out.println("Token abgelaufen für User: " + session.getBenutzername());
-            activeSessions.remove(cleanToken);  // Abgelaufene Session löschen
+        Instant now = Instant.now();
+        if (session.getExpiresAt().isBefore(now)) {
+            System.out.println("⏰ Token abgelaufen für User: " + session.getBenutzername()
+                    + " (Inaktiv seit: " + session.getLastActivity() + ")");
+            activeSessions.remove(cleanToken);
             return null;
         }
 
-        // Alles gut Token ist gültig
+        // TOKEN REFRESH: Verlängere Token bei Aktivität
+        Instant newExpiry = now.plus(/*TOKEN_VALIDITY_HOURS*/TOKEN_VALIDITY_MINUTES, /*ChronoUnit.HOURS*/ChronoUnit.MINUTES); // ZUM TESTEN MINUTES
+        session.refreshToken(newExpiry);
+
+        System.out.println("🔄 Token verlängert für User: " + session.getBenutzername()
+                + " bis " + newExpiry);
+
         return session;
     }
 
@@ -213,5 +228,67 @@ public class SecurityManager {
     public String getBenutzername(String token) {
         SessionInfo session = validateToken(token);
         return session != null ? session.getBenutzername() : null;
+    }
+
+
+    /**
+     * Prüft ob Login erlaubt ist (Rate Limiting).
+     *
+     * @param username - Username der sich einloggen will
+     * @return true wenn Login erlaubt, false wenn gesperrt
+     */
+    public boolean isLoginAllowed(String username) {
+        LoginAttempt attempt = loginAttempts.get(username);
+
+        if (attempt == null) {
+            return true;  // Noch kein Versuch - erlaubt
+        }
+
+        if (attempt.isLocked()) {
+            long remainingSeconds = java.time.Duration.between(
+                    Instant.now(),
+                    attempt.getLockedUntil()
+            ).getSeconds();
+
+            System.out.println("🔒 Login gesperrt für User: " + username
+                    + " noch " + (remainingSeconds / 60) + " Minuten");
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Registriert einen fehlgeschlagenen Login-Versuch.
+     *
+     * @param username - Username mit falschem Passwort
+     */
+    public void registerFailedLogin(String username) {
+        LoginAttempt attempt = loginAttempts.computeIfAbsent(
+                username,
+                k -> new LoginAttempt(username)
+        );
+
+        attempt.registerFailedAttempt();
+
+        System.out.println("❌ Fehlversuch " + attempt.getFailedAttempts()
+                + "/" + MAX_LOGIN_ATTEMPTS + " für User: " + username);
+
+        if (attempt.isLocked()) {
+            System.out.println("🔒 Account gesperrt für " + LOCKOUT_DURATION_MINUTES + " Minuten!");
+        }
+    }
+
+    /**
+     * Registriert erfolgreichen Login (setzt Fehlversuche zurück).
+     *
+     * @param username - Username der erfolgreich eingeloggt ist
+     */
+    public void registerSuccessfulLogin(String username) {
+        LoginAttempt attempt = loginAttempts.get(username);
+        if (attempt != null) {
+            attempt.reset();
+            System.out.println("✅ Login-Zähler zurückgesetzt für User: " + username);
+        }
     }
 }

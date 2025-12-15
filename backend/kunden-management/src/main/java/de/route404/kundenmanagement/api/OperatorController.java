@@ -29,6 +29,7 @@ public class OperatorController {
     /**
      * Operator Login - nur für User mit isBetreiber = true.
      * Normale Kunden können sich hier NICHT einloggen.
+     * Rate Limiting: Max 5 Versuche in 15 Minuten.
      *
      * @param loginUser - Username + Passwort
      * @return KundeDtoOut + Token im Authorization Header
@@ -36,23 +37,31 @@ public class OperatorController {
     @PostMapping("/login")
     public ResponseEntity<KundeDtoOut> operatorLogin(@RequestBody LoginDtoIn loginUser) {
 
-        // Spezielle Methode die auch isBetreiber prüft
+        // RATE LIMITING
+        if (!securityManager.isLoginAllowed(loginUser.benutzername())) {
+            System.out.println("🔒 Operator-Login blockiert (zu viele Versuche): " + loginUser.benutzername());
+            return ResponseEntity.status(429).build();
+        }
+
+        // Passwort + Operator-Check
         Kunde kunde = kundenDBAccess.findKundeByNameAndPasswordAndOperator(
                 loginUser.benutzername(),
                 loginUser.passwort()
         );
 
         if (kunde == null) {
-            // Login fehlgeschlagen - entweder falsches Passwort oder kein Operator
+            securityManager.registerFailedLogin(loginUser.benutzername());
             System.out.println("❌ Operator-Login fehlgeschlagen für: " + loginUser.benutzername());
-            return ResponseEntity.status(401).build(); // 401 Unauthorized
+            return ResponseEntity.status(401).build();
         }
 
-        // Token erstellen mit isOperator = true
+        // Erfolgreicher Login
+        securityManager.registerSuccessfulLogin(loginUser.benutzername());
+
         String token = securityManager.createSession(
                 kunde.getId(),
                 kunde.getBenutzername(),
-                true  // isOperator wird explizit auf true gesetzt
+                true
         );
 
         System.out.println("✅ Operator-Login erfolgreich: " + kunde.getBenutzername());

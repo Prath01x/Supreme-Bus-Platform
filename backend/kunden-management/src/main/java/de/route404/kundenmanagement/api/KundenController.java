@@ -70,6 +70,7 @@ public class KundenController {
     /**
      * Login - Token bekommen.
      * Prüft Username + Passwort und gibt bei Erfolg einen Token zurück.
+     * Rate Limiting: Max 5 Versuche in 15 Minuten.
      *
      * @param loginUser - Username + Passwort
      * @return KundeDtoOut + Token im Authorization Header
@@ -77,16 +78,26 @@ public class KundenController {
     @PostMapping("/login")
     public ResponseEntity<KundeDtoOut> login(@RequestBody LoginDtoIn loginUser) {
 
-        // Passwort prüfen - findKundeByNameAndPassword macht den Hash-Vergleich
+        // RATE LIMITING: Prüfen ob Login erlaubt ist
+        if (!securityManager.isLoginAllowed(loginUser.benutzername())) {
+            return ResponseEntity.status(429)  // 429 Too Many Requests
+                    .build();
+        }
+
+        // Passwort prüfen
         Kunde kunde = kundenDBAccess.findKundeByNameAndPassword(
                 loginUser.benutzername(),
                 loginUser.passwort()
         );
 
         if (kunde == null) {
-            // Login fehlgeschlagen - falsches Passwort oder User existiert nicht
+            // Login fehlgeschlagen - zähle Fehlversuch
+            securityManager.registerFailedLogin(loginUser.benutzername());
             return ResponseEntity.status(401).build(); // 401 Unauthorized
         }
+
+        // Erfolgreicher Login - setze Zähler zurück
+        securityManager.registerSuccessfulLogin(loginUser.benutzername());
 
         // Token erstellen
         boolean isOperator = kunde.getIsBetreiber() != null && kunde.getIsBetreiber();
