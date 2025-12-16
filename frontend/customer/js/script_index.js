@@ -149,7 +149,7 @@ async function login() {
 
         showMsg(loginMsg, `Login erfolgreich! Willkommen zurück, ${benutzername}!`, true);
 
-        setTimeout(() => (window.location.href = "dashboard.html"), 1500);
+        setTimeout(() => (window.location.href = "page.html"), 1500);
 
     } catch (err) {
         console.error("Netzwerkfehler:", err);

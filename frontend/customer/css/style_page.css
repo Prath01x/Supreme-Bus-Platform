@@ -371,3 +371,20 @@ button:hover {
     font-size: 12px;
     opacity: 0.8;
 }
+
+.logout-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}

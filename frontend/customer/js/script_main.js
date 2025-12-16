@@ -2,8 +2,13 @@
 import { initTabs } from "./script_tabs.js";
 import { initOffersTab, loadOffersForBooking } from "./script_offers.js";
 import { initBookingsTab, loadBookings } from "./script_booking.js";
+import { requireAuth, initAuthUI } from "./script_auth.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
+
+    requireAuth();     // Guard
+    initAuthUI();      // Willkommen + Logout
+
     // UI/Handler initialisieren (nur 1x!)
     initOffersTab();
     initBookingsTab(); // Container kannst du auch hier übergeben, wenn dein Modul das braucht

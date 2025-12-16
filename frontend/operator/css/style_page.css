@@ -686,3 +686,22 @@ main.add-offer-wide #add-offer {
 .demo-actions .demo-btn.demo-danger:hover {
     background-color: #b00000;
 }
+
+.logout-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: auto;
+    padding: 0.4rem 1rem;
+    background-color: #ffffff;
+    color: #c40000;
+    border: 1px solid #ffffff;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background-color: #ffeaea;
+}
+
