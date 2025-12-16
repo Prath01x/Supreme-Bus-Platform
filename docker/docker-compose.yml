@@ -111,8 +111,8 @@ services:
 
   ticketversand:
     build:
-      context: ../backend
-      dockerfile: ticketversand/Dockerfile
+      context: ..
+      dockerfile: backend/ticketversand/Dockerfile
     container_name: ticketversand
     restart: unless-stopped
     ports:
