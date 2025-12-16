@@ -8,7 +8,12 @@
 </head>
 <body>
 <header>
-    <h1>Willkommen, Operator!</h1>
+
+    <h1 id="operator-welcome">Willkommen, Operator!</h1>
+
+    <button id="logout-btn" class="logout-btn">
+        Logout
+    </button>
 
     <nav>
         <ul class="tabs">
@@ -478,5 +483,14 @@
 <script src="js/schedules.js"></script>
 <script src="js/offers.js"></script>
 <script src="js/gpt_test_daten.js"></script>
+<script type="module">
+    import { requireOperatorAuth, initOperatorAuthUI } from "./js/script_operator_auth.js";
+
+    document.addEventListener("DOMContentLoaded", () => {
+        requireOperatorAuth();
+        initOperatorAuthUI();
+    });
+</script>
+
 </body>
 </html>
