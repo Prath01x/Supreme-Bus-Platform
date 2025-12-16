@@ -2,11 +2,15 @@
 import { initTabs } from "./script_tabs.js";
 import { initOffersTab, loadOffersForBooking } from "./script_offers.js";
 import { initBookingsTab, loadBookings } from "./script_booking.js";
+import { initBanner } from "./script_banner.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     // UI/Handler initialisieren (nur 1x!)
     initOffersTab();
     initBookingsTab(); // Container kannst du auch hier übergeben, wenn dein Modul das braucht
+
+    // Banner laden
+    await initBanner();
 
     // Tabs verdrahten
     initTabs(async (tabId) => {
