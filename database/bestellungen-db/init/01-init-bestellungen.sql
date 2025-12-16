@@ -3,7 +3,7 @@ CREATE TABLE buchung (
                          kunden_id VARCHAR(50) NOT NULL,
                          buchungsdatum DATETIME DEFAULT CURRENT_TIMESTAMP,
                          gesamtpreis DECIMAL(8, 2) NOT NULL,
-                         buchungsstatus ENUM('Confirmed', 'Cancelled', 'Pending') NOT NULL
+                         buchungsstatus ENUM('Confirmed', 'Cancelled', 'Pending', 'Completed') NOT NULL
 );
 
 CREATE TABLE buchungsposten (

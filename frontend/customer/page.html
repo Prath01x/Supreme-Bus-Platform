@@ -4,43 +4,81 @@
     <meta charset="UTF-8">
     <title>Customer Booking Overview</title>
     <link rel="stylesheet" href="css/style_page.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Leaflet Routing Machine (wenn du es noch nutzt) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css">
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.min.js"></script>
 </head>
+
 <body>
 <header>
     <h1>Willkommen, Customer!</h1>
     <nav>
         <ul class="tabs">
-            <li class="active" data-tab="previousBookings">Bisherige Buchungen</li>
-            <li data-tab="futureBookings">Zukünftige Buchungen</li>
+            <li class="active" data-tab="bookDrive">Angebote</li>
+            <li data-tab="previousBookings">Buchungen</li>
+            <li data-tab="completedBookings">Fertige Buchungen</li>
         </ul>
     </nav>
 </header>
 
 <main>
-    <!-- Tab 1: Bisherige Buchungen -->
-    <section id="previousBookings" class="tab-content active">
-        <h2>Bisherige Buchungen</h2>
-        <p>Hier werden alle bisherigen Buchungen angezeigt.</p>
-        <div class="placeholder">
-            1. Datum - Preis - Buchungsstatus<br>
-            2. Datum - Preis - Buchungsstatus<br>
-            3. Datum - Preis - Buchungsstatus
+    <section id="bookDrive" class="tab-content active book-drive-layout">
+        <h2>Fahrt buchen</h2>
+
+        <div class="book-left">
+            <div class="search-area">
+                <input type="text" id="search-offer-name" placeholder="Name suchen…" />
+
+                <select id="search-offer-last-minute">
+                    <option value="">Alle</option>
+                    <option value="true">Last-Minute</option>
+                    <option value="false">Standard</option>
+                </select>
+
+                <button id="search-offer-btn">Suchen</button>
+                <button id="reset-offer-btn">Reset</button>
+            </div>
+
+            <div class="offer-list"></div>
+            <div id="offer-pagination" class="pagination"></div>
+        </div>
+
+        <div class="book-right">
+            <div class="offer-details">
+                <em>Bitte links ein Angebot auswählen</em>
+            </div>
         </div>
     </section>
 
-    <!-- Tab 2: Zukünftige Buchungen -->
-    <section id="futureBookings" class="tab-content">
-        <h2>Zukünftige Buchungen</h2>
-        <p>Hier werden alle zukünftigen Buchungen angezeigt.</p>
-        <div class="placeholder">
-            1. Datum - Preis - Buchungsstatus<br>
-            2. Datum - Preis - Buchungsstatus<br>
-            3. Datum - Preis - Buchungsstatus
+    <section id="previousBookings" class="tab-content">
+        <h2>Buchungen</h2>
+        <div class="search-area">
+            <input id="search-booking-text" type="text" placeholder="Suche (von, nach, angebot, status)..." />
+            <select id="search-booking-status">
+                <option value="">Alle Status</option>
+                <option value="CONFIRMED">Confirmed</option>
+                <option value="CANCELLED">Cancelled</option>
+                <option value="PENDING">Pending</option>
+            </select>
+            <button id="search-booking-btn">Suchen</button>
+            <button id="reset-booking-btn">Reset</button>
         </div>
+
+        <div class="placeholder"></div>
+        <div id="booking-pagination" class="pagination"></div>
+    </section>
+
+    <section id="completedBookings" class="tab-content">
+        <h2>Fertige Buchungen</h2>
+        <div class="placeholder"></div>
     </section>
 </main>
 
-<script src="js/script_page.js"></script>
-
+<!-- NUR NOCH EIN ENTRYPOINT -->
+<script type="module" src="js/script_main.js"></script>
 </body>
 </html>

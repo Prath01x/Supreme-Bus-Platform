@@ -23,17 +23,26 @@ public record BuchungDtoOut(
                 b.getBuchungsdatum(),
                 b.getGesamtpreis(),
                 b.getBuchungsstatus().name(),
-                b.getPosten().stream().map(BuchungspostenDtoOut::new).collect(Collectors.toList())
+                b.getPosten()
+                        .stream()
+                        .map(BuchungspostenDtoOut::new)
+                        .collect(Collectors.toList())
         );
     }
 
-    public record BuchungspostenDto(
+    public record BuchungspostenDtoOut(
+            Integer angebotId,          // ← FEHLTE
             Integer fahrtId,
             BigDecimal einzelpreis,
             BigDecimal rabatt
     ) {
-        public BuchungspostenDto(de.route404.ticketshop.model.Buchungsposten posten) {
-            this(posten.getFahrtId(), posten.getEinzelpreis(), posten.getRabattAngewandt());
+        public BuchungspostenDtoOut(Buchungsposten posten) {
+            this(
+                    posten.getAngebotId(),
+                    posten.getFahrtId(),
+                    posten.getEinzelpreis(),
+                    posten.getRabattAngewandt()
+            );
         }
     }
 }

@@ -11,7 +11,7 @@ body {
 
 /* Header */
 header {
-    background-color: #c40000;
+    background-color: #0052c4;
     color: white;
     padding: 1.5rem;
     text-align: center;
@@ -35,7 +35,7 @@ header h1 {
 .tabs li {
     margin: 0.3rem;
     padding: 0.6rem 1rem;
-    background-color: #ff3b3b;
+    background-color: #007bff;
     color: white;
     border-radius: 8px;
     cursor: pointer;
@@ -43,34 +43,75 @@ header h1 {
 }
 
 .tabs li:hover {
-    background-color: #b80000;
+    background-color: #0056b3;
     transform: scale(1.05);
 }
 
 .tabs li.active {
-    background-color: #800000;
+    background-color: #003d7e;
     font-weight: bold;
 }
 
 /* Main content */
 
-main {
+main{
+    max-width: none;
+    margin: 0 auto;
     padding: 2rem;
-    max-width: 800px;
-    margin: auto;
 }
 
-.tab-content {
-    display: none;
-    background: white;
+.book-drive-btn, .delete-drive-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.book-drive-btn:hover, .delete-drive-btn:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+.book-drive-btn:active, .delete-drive-btn:active {
+    transform: scale(0.95);
+}
+
+.booking-entry {
+    background-color: #f6f6ff;
+    border: 1px solid #ccccff;
     border-radius: 10px;
-    padding: 1.5rem 2rem;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+    color: #000066;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.2s, transform 0.1s;
 }
 
-.tab-content.active {
-    display: block;
+.booking-entry:hover {
+    background-color: #e3e3ff;
+    transform: translateY(-2px);
 }
+
+.booking-entry .info-line {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+    line-height: 1.4;
+}
+
+.booking-entry .info-line span.label {
+    font-weight: 600;
+    text-align: left;
+}
+
+.booking-entry .info-line span.value {
+
+}
+
 
 label {
     font-weight: 600;
@@ -82,10 +123,251 @@ button:hover {
 }
 
 .placeholder {
-    background-color: #ffeaea;
+    background-color: #eaeaff;
     padding: 1rem;
     border-radius: 8px;
     margin-top: 1rem;
     text-align: center;
-    color: #660000;
+    color: #000066;
+}
+/* ----------------------------------
+   Fahrt buchen – Zwei-Spalten-Layout
+---------------------------------- */
+
+/* Linke Spalte */
+.book-left .offer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.offer-card {
+    background-color: #f6f6ff;
+    border: 1px solid #ccccff;
+    border-radius: 10px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.offer-card:hover {
+    background-color: #e3e3ff;
+    transform: translateY(-2px);
+}
+
+.offer-card.active {
+    border: 2px solid #007bff;
+    background-color: #dde5ff;
+}
+
+/* Info-Zeilen */
+.offer-card .info-line {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    font-size: 0.9rem;
+    margin: 0.25rem 0;
+}
+
+.offer-card .label {
+    font-weight: 600;
+}
+
+/* Rechte Spalte */
+.book-right .offer-details {
+    background-color: #eaeaff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    color: #000066;
+    min-height: 200px;
+}
+
+/* Einheitliches Layout für Info-Zeilen */
+.info-line {
+    display: grid;
+    grid-template-columns: 140px 1fr; /* Abstand nach rechts */
+    gap: 12px;
+    margin: 4px 0;
+    align-items: start;
+}
+
+.info-line .label {
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.info-line .value {
+    text-align: left;
+}
+
+.search-area {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.search-area input,
+.search-area select {
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #ccccff;
+    font-size: 0.85rem;
+}
+
+.search-area button {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: none;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+.pagination {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.3rem;
+    justify-content: center;
+}
+
+.pagination button {
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #ccccff;
+    background: white;
+    cursor: pointer;
+}
+
+.pagination button.active {
+    background: #007bff;
+    color: white;
+}
+
+/* Wichtig: damit bookDrive wirklich grid ist (überschreibt display:block !important) */
+.tab-content.book-drive-layout.active {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Überschrift über beide Spalten ziehen */
+#bookDrive > h2 {
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+
+/* Optional: verhindert Overflow-Probleme in Grid-Spalten */
+.book-left, .book-right {
+    min-width: 0;
+}
+
+.tab-content{
+    display: none;
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    max-width: 800px;         /* Standardbreite für alle Tabs */
+    margin: 0 auto;           /* zentrieren */
+}
+
+.tab-content.active{
+    display: block;
+}
+
+
+#bookDrive.book-drive-layout.active{
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); /* links breiter */
+}
+
+.book-left, .book-right {
+    min-width: 0;
+}
+
+.search-area{
+    display: flex;
+    flex-wrap: wrap;          /* <<< wichtig */
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+.search-area input{
+    flex: 1 1 220px;          /* wächst, bricht aber um */
+    min-width: 180px;
+}
+
+.search-area select{
+    flex: 0 0 120px;
+}
+
+.search-area button{
+    flex: 0 0 auto;
+    white-space: nowrap;      /* Text bleibt in einer Zeile */
+}
+
+#bookDrive.tab-content{
+    max-width: 1100px;        /* nur dieses Tab breiter */
+}
+
+#bookDrive.book-drive-layout.active{
+    display: grid;            /* überschreibt block */
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+#bookDrive > h2{
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+
+.book-left, .book-right{ min-width: 0; }
+
+/* Karte in den Angebotsdetails */
+.offer-map{
+    height: 320px;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #ccccff;
+    margin-top: 10px;
+}
+
+.offer-routeinfo{
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+#bookDrive .offer-details .book-drive-btn{
+    margin-top: 14px;   /* Abstand zur Karte */
+}
+
+.cancel-booking-btn{
+    margin-top: 12px;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    border: none;
+    background: #007bff;
+    color: #fff;
+    cursor: pointer;
+}
+.cancel-booking-btn:hover{ background:#0056b3; }
+
+.book-drive-btn.disabled,
+.book-drive-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.offer-card.is-booked {
+    opacity: 0.8;
+}
+
+.badge-booked{
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 0.8;
 }

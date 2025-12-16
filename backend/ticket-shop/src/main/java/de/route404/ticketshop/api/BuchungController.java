@@ -24,7 +24,10 @@ public class BuchungController {
 
     @PostMapping("/create")
     public ResponseEntity<BuchungDtoOut> create(@RequestBody BuchungDtoIn in) {
-        Buchung saved = buchungService.createBooking(in.customerId(), in.angebotIds());
+        Buchung saved = buchungService.createBooking(
+                in.customerId(),
+                in.angebotId()
+        );
         return ResponseEntity.ok(new BuchungDtoOut(saved));
     }
 
