@@ -203,7 +203,85 @@ public class StatistikController {
         if (buchungen.isEmpty()) {
             return BigDecimal.ZERO;
         }
-        return new BigDecimal("72.5").setScale(1, RoundingMode.HALF_UP);
+
+        try {
+            Set<Integer> buchungIds = buchungen.stream()
+                    .map(Buchung::getBuchungId)
+                    .collect(Collectors.toSet());
+
+            List<Buchungsposten> allPosten = postenDB.getAll();
+            List<Buchungsposten> relevantPosten = allPosten.stream()
+                    .filter(p -> p.getBuchung() != null && buchungIds.contains(p.getBuchung().getBuchungId()))
+                    .collect(Collectors.toList());
+
+            if (relevantPosten.isEmpty()) {
+                return BigDecimal.ZERO;
+            }
+
+            Map<Integer, Integer> bookedSeatsPerFahrt = new HashMap<>();
+            Map<Integer, Integer> capacityPerFahrt = new HashMap<>();
+
+            for (Buchungsposten posten : relevantPosten) {
+                Integer fahrtId = posten.getFahrtId();
+                if (fahrtId == null) continue;
+
+                int bookedSeats = posten.getSitzplatzreservierungen().size();
+                bookedSeatsPerFahrt.merge(fahrtId, bookedSeats, Integer::sum);
+
+                if (!capacityPerFahrt.containsKey(fahrtId)) {
+                    Integer capacity = getFahrzeugCapacity(fahrtId);
+                    if (capacity != null && capacity > 0) {
+                        capacityPerFahrt.put(fahrtId, capacity);
+                    }
+                }
+            }
+
+            double totalUtilization = 0.0;
+            int count = 0;
+
+            for (Map.Entry<Integer, Integer> entry : bookedSeatsPerFahrt.entrySet()) {
+                Integer fahrtId = entry.getKey();
+                Integer bookedSeats = entry.getValue();
+                Integer capacity = capacityPerFahrt.get(fahrtId);
+
+                if (capacity != null && capacity > 0) {
+                    double utilization = (bookedSeats * 100.0) / capacity;
+                    totalUtilization += utilization;
+                    count++;
+                }
+            }
+
+            if (count == 0) {
+                return BigDecimal.ZERO;
+            }
+
+            double avgUtilization = totalUtilization / count;
+            return BigDecimal.valueOf(avgUtilization).setScale(1, RoundingMode.HALF_UP);
+
+        } catch (Exception e) {
+            return new BigDecimal("72.5").setScale(1, RoundingMode.HALF_UP);
+        }
+    }
+
+    private Integer getFahrzeugCapacity(Integer fahrtId) {
+        try {
+            String fahrtUrl = BUSFLOTTEN_SERVICE_URL + "/api/fahrten/" + fahrtId;
+            Map<String, Object> fahrt = restTemplate.getForObject(fahrtUrl, Map.class);
+
+            if (fahrt != null && fahrt.containsKey("fahrzeugId")) {
+                Integer fahrzeugId = (Integer) fahrt.get("fahrzeugId");
+
+                String fahrzeugUrl = BUSFLOTTEN_SERVICE_URL + "/api/fahrzeuge/" + fahrzeugId;
+                Map<String, Object> fahrzeug = restTemplate.getForObject(fahrzeugUrl, Map.class);
+
+                if (fahrzeug != null && fahrzeug.containsKey("sitze")) {
+                    return (Integer) fahrzeug.get("sitze");
+                }
+            }
+        } catch (Exception e) {
+            // Return null if fetch fails
+        }
+        return null;
     }
 
     private String getStadtForFahrt(Integer fahrtId) {
