@@ -9,7 +9,7 @@ COPY . .
 WORKDIR /build/backend
 
 # 3. Jetzt führen wir den Build im backend-Ordner aus
-RUN mvn -B -DskipTests -pl busflotten-verwaltung -am package spring-boot:repackage
+RUN mvn -B -DskipTests -pl busflotten-verwaltung -am clean package spring-boot:repackage
 
 # --- Runtime Stage ---
 FROM eclipse-temurin:21-jre-alpine
