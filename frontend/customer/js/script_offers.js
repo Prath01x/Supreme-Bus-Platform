@@ -1,4 +1,4 @@
-import { getAllOffers, getTripById, createBooking, getAllBookings, getCustomerId } from "./script_api.js";
+import { getAllOffers, getTripById, createBooking, getAllBookings, getCustomerId, getBookingsByCustomer } from "./script_api.js";
 import { initOfferMap, setOfferRoute, geocodeOne } from "./script_angebote_map.js";
 
 let allOffers = [];
@@ -20,11 +20,9 @@ function isBlockingStatus(status) {
 async function refreshBookedTrips() {
     const customerId = getCustomerId();
     bookedTripIds = new Set();
-
     if (!customerId) return;
 
-    const all = await getAllBookings();
-    const mine = all.filter(b => String(b.customerId) === String(customerId));
+    const mine = await getBookingsByCustomer(customerId);
 
     for (const b of mine) {
         if (!isBlockingStatus(b.status)) continue;

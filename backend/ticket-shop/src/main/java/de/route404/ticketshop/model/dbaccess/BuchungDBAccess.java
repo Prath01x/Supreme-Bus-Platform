@@ -85,4 +85,17 @@ public class BuchungDBAccess {
         return entityManager.merge(b);
     }
 
+    public List<Buchung> getAllByKundenId(String kundenId) {
+        return entityManager.createQuery(
+                        "SELECT DISTINCT b FROM Buchung b " +
+                                "LEFT JOIN FETCH b.posten p " +
+                                "WHERE b.kundenId = :kid " +
+                                "ORDER BY b.buchungsdatum DESC",
+                        Buchung.class
+                )
+                .setParameter("kid", kundenId)
+                .getResultList();
+    }
+
+
 }

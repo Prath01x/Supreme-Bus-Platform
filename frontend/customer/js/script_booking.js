@@ -1,4 +1,11 @@
-import { getAllBookings, cancelBooking, getTripById, getOfferById } from "./script_api.js";
+import {
+    getAllBookings,
+    cancelBooking,
+    getTripById,
+    getOfferById,
+    getBookingsByCustomer,
+    getCustomerId
+} from "./script_api.js";
 
 const offerCache = new Map(); // angebotId -> AngebotDTO|null
 const tripCache  = new Map(); // fahrtId  -> FahrtDTO|null
@@ -107,7 +114,7 @@ export function initBookingsTab(containerSelector = "#previousBookings .placehol
 export async function loadBookings(opts = {}) {
     const {
         containerSelector = "#previousBookings .placeholder",
-        mode = "active" // "active" | "completed"
+        mode = "active"
     } = opts;
 
     currentMode = mode;
@@ -118,7 +125,14 @@ export async function loadBookings(opts = {}) {
 
     container.innerHTML = "<em>Lade Buchungen…</em>";
 
-    allBookings = await getAllBookings();
+    const customerId = getCustomerId();
+    if (!customerId) {
+        container.innerHTML = "<em>Bitte einloggen, um Buchungen zu sehen.</em>";
+        return;
+    }
+
+    allBookings = await getBookingsByCustomer(customerId);
+
     allBookings.sort((a, b) => new Date(b.bookingDate) - new Date(a.bookingDate));
 
     baseBookings = allBookings.filter(b => {
