@@ -21,6 +21,8 @@
             <li data-tab="add-stop">Haltestelle anlegen</li>
             <li data-tab="add-schedule">Fahrplan anlegen</li>
             <li data-tab="add-offer">Angebote verwalten</li>
+            <!-- NEU: Statistiken Tab -->
+            <li data-tab="statistics">Statistiken</li>
         </ul>
     </nav>
 
@@ -37,15 +39,12 @@
 
 <main>
 
-
-    
     <!-- Tab 1: Fahrzeuge anlegen -->
     <section id="add-vehicle" class="tab-content active">
-
+        <!-- ... bestehender Inhalt bleibt gleich ... -->
         <h2>Fahrzeug anlegen</h2>
         <h2 class="right-title">Aktuelle Fahrzeuge</h2>
 
-        <!-- linke Spalte -->
         <div class="col-left">
             <form id="vehicle-form">
                 <div class="form-group">
@@ -71,9 +70,7 @@
                 <button type="submit">Fahrzeug speichern</button>
             </form>
         </div>
-        <!-- linke Spalte -->
 
-        <!-- rechte Spalte -->
         <div class="col-right">
             <div id="search-vehicle-area" class="search-area">
                 <input type="text" id="search-plate" placeholder="Kennzeichen..." />
@@ -89,20 +86,14 @@
             <div class="placeholder"></div>
             <div id="vehicle-pagination" class="pagination"></div>
         </div>
-        <!-- rechte Spalte -->
     </section>
-    <!-- Tab 1: Fahrzeuge anlegen -->
-
-
-
 
     <!-- Tab 2: Haltestelle anlegen -->
     <section id="add-stop" class="tab-content">
-
+        <!-- ... bestehender Inhalt bleibt gleich ... -->
         <h2>Haltestelle anlegen</h2>
         <h2 class="right-title">Aktuelle Haltestellen</h2>
 
-        <!-- linke Spalte -->
         <div class="col-left">
             <form id="stop-form">
                 <div class="form-group">
@@ -130,14 +121,11 @@
                     <label for="latitude">Latitude (optional, wenn Adresse angegeben)</label>
                     <input type="number" id="latitude" name="latitude" step="0.0000001" placeholder="z. B. 49.4478" />
                 </div>
-                
 
                 <button type="submit">Haltestelle speichern</button>
             </form>
         </div>
-        <!-- linke Spalte -->
 
-        <!-- rechte Spalte -->
         <div class="col-right">
             <div id="search-stop-area" class="search-area">
                 <input type="text" id="search-stop-name" placeholder="Name suchen..." />
@@ -153,20 +141,14 @@
             <div class="placeholder"></div>
             <div id="stop-pagination" class="pagination"></div>
         </div>
-        <!-- rechte Spalte -->
     </section>
-    <!-- Tab 2: Haltestelle anlegen -->
-
-
-
 
     <!-- Tab 3: Fahrplan anlegen -->
     <section id="add-schedule" class="tab-content">
-
+        <!-- ... bestehender Inhalt bleibt gleich ... -->
         <h2>Fahrplan anlegen</h2>
         <h2 class="right-title">Aktuelle Fahrpläne</h2>
 
-        <!-- linke Spalte -->
         <div class="col-left">
             <form id="schedule-form">
                 <div class="form-group">
@@ -214,9 +196,7 @@
                 <button type="submit">Fahrplan speichern</button>
             </form>
         </div>
-        <!-- linke Spalte -->
 
-        <!-- rechte Spalte -->
         <div class="col-right">
             <div id="search-schedule-area" class="search-area">
                 <select id="search-vehicle" name="search-vehicle" required>
@@ -230,7 +210,7 @@
                 <select id="search-destination-stop" name="search-destination-stop" required>
                     <option value="">Ziel-Haltestelle suchen...</option>
                 </select>
-                
+
                 <label for="search-start-time-from">Abfahrtszeitraum (Von)</label>
                 <input type="datetime-local" id="search-start-time-from" name="search-start-time-from" required></input>
 
@@ -253,7 +233,7 @@
                     <option value="true">Ja</option>
                     <option value="false">Nein</option>
                 </select>
-                
+
                 <button id="search-schedule-btn" class="search-btn">Suchen</button>
                 <button id="reset-schedule-btn" class="reset-btn">Reset</button>
             </div>
@@ -261,17 +241,14 @@
             <div class="placeholder"></div>
             <div id="schedule-pagination" class="pagination"></div>
         </div>
-        <!-- rechte Spalte -->
     </section>
-    <!-- Tab 3: Fahrplan anlegen -->
 
     <!-- Tab 4: Angebote verwalten -->
     <section id="add-offer" class="tab-content">
-
+        <!-- ... bestehender Inhalt bleibt gleich ... -->
         <h2>Angebot anlegen</h2>
         <h2 class="right-title">Aktuelle Angebote</h2>
 
-        <!-- linke Spalte -->
         <div class="col-left">
             <form id="offer-form">
                 <div class="form-group">
@@ -285,7 +262,6 @@
                         <option value="">Keine Fahrt ausgewählt</option>
                     </select>
                 </div>
-
 
                 <div class="form-group">
                     <label for="offer-description">Beschreibung</label>
@@ -314,9 +290,7 @@
                 </div>
             </form>
         </div>
-        <!-- /linke Spalte -->
 
-        <!-- rechte Spalte -->
         <div class="col-right">
             <div id="search-offer-area" class="search-area">
                 <input type="text" id="search-offer-name" placeholder="Name suchen..." />
@@ -328,7 +302,6 @@
                     <option value="false">Ohne Last-Minute</option>
                 </select>
 
-
                 <button id="search-offer-btn" class="search-btn">Suchen</button>
                 <button id="reset-offer-btn" class="reset-btn">Reset</button>
             </div>
@@ -336,13 +309,92 @@
             <div class="placeholder"></div>
             <div id="offer-pagination" class="pagination"></div>
         </div>
-        <!-- /rechte Spalte -->
-
     </section>
-    <!-- /Tab 4: Angebote verwalten -->
+
+    <!-- NEU: Tab 5: Statistiken -->
+    <!-- NEU: Tab 5: Statistiken -->
+    <section id="statistics" class="tab-content">
+        <div class="dashboard-container" id="dashboardContent">
+
+            <!-- Zeitraum Filter & PDF Export -->
+            <div class="control-bar">
+                <div class="time-filter">
+                    <button class="time-btn" data-filter="all">Gesamt</button>
+                    <button class="time-btn active" data-filter="month">Letzter Monat</button>
+                    <button class="time-btn" data-filter="week">Letzte 7 Tage</button>
+                    <button class="time-btn" data-filter="day">Letzte 24h</button>
+                    <button class="time-btn" data-filter="custom">Benutzerdefiniert</button>
+                </div>
+                <button class="pdf-export-btn" onclick="exportToPDF()">PDF Export</button>
+            </div>
+
+            <!-- Benutzerdefinierter Zeitraum -->
+            <div class="custom-range" id="customRange" style="display: none;">
+                <div class="custom-range-inputs">
+                    <div>
+                        <label for="startDate">Von:</label>
+                        <input type="date" id="startDate" class="date-input">
+                    </div>
+                    <div>
+                        <label for="endDate">Bis:</label>
+                        <input type="date" id="endDate" class="date-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aktueller Zeitraum Anzeige -->
+            <div class="current-period" id="currentPeriod">
+                Aktueller Zeitraum: Letzter Monat
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-label">Gesamtbuchungen</div>
+                    <div class="stat-value" id="totalBookings">210</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Fuhrpark Größe</div>
+                    <div class="stat-value" id="fleetSize">18</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Durchschnittliche Auslastung</div>
+                    <div class="stat-value" id="busUtilization">65%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="utilizationBar" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buchungen nach Zeitraum - Balkendiagramm (versteckt bei 24h) -->
+            <div class="chart-section" id="bookingsChartSection">
+                <div class="chart-header">
+                    <h2 id="chartTitle">Buchungen nach Woche</h2>
+                </div>
+                <div class="bar-chart" id="bookingsChart"></div>
+            </div>
+
+            <!-- Top 5 Städte -->
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h2>Top 5 Städte</h2>
+                </div>
+                <table id="topCitiesTable">
+                    <thead>
+                    <tr>
+                        <th>Rang</th>
+                        <th>Stadt</th>
+                        <th>Buchungen</th>
+                    </tr>
+                    </thead>
+                    <tbody id="topCitiesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
 </main>
 
-<!-- Modal zum Bearbeiten eines Fahrzeugs -->
+<!-- Modals bleiben gleich ... -->
 <div id="edit-vehicle-modal" class="modal">
     <div class="modal-content">
         <h3>Fahrzeug bearbeiten</h3>
@@ -376,12 +428,7 @@
         </form>
     </div>
 </div>
-<!-- Modal zum Bearbeiten eines Fahrzeugs -->
 
-
-
-
-<!-- Modal zum Bearbeiten einer Haltestelle -->
 <div id="edit-stop-modal" class="modal">
     <div class="modal-content">
         <h3>Haltestelle bearbeiten</h3>
@@ -415,12 +462,7 @@
         </form>
     </div>
 </div>
-<!-- Modal zum Bearbeiten einer Haltestelle -->
 
-
-
-
-<!-- Modal zum Bearbeiten einer Fahrt -->
 <div id="edit-schedule-modal" class="modal">
     <div class="modal-content">
         <h3>Fahrplan bearbeiten</h3>
@@ -428,43 +470,43 @@
             <input type="hidden" id="edit-schedule-id">
 
             <div class="form-group">
-                    <label for="edit-vehicle">Fahrzeug</label>
-                    <select id="edit-vehicle" required>
-                    </select>
-                </div>
+                <label for="edit-vehicle">Fahrzeug</label>
+                <select id="edit-vehicle" required>
+                </select>
+            </div>
 
-                <div class="form-group">
-                    <label for="edit-start-stop">Start-Haltestelle</label>
-                    <select id="edit-start-stop" required>
-                    </select>
-                </div>
+            <div class="form-group">
+                <label for="edit-start-stop">Start-Haltestelle</label>
+                <select id="edit-start-stop" required>
+                </select>
+            </div>
 
-                <div class="form-group">
-                    <label for="edit-destination-stop">Ziel-Haltestelle</label>
-                    <select id="edit-destination-stop" required>
-                    </select>
-                </div>
+            <div class="form-group">
+                <label for="edit-destination-stop">Ziel-Haltestelle</label>
+                <select id="edit-destination-stop" required>
+                </select>
+            </div>
 
-                <div class="form-group">
-                    <label for="edit-start-time">Abfahrtszeitpunkt</label>
-                    <input type="datetime-local" id="edit-start-time" required></input>
-                </div>
+            <div class="form-group">
+                <label for="edit-start-time">Abfahrtszeitpunkt</label>
+                <input type="datetime-local" id="edit-start-time" required></input>
+            </div>
 
-                <div class="form-group">
-                    <label for="edit-destination-time">Ankunftszeitpunkt</label>
-                    <input type="datetime-local" id="edit-destination-time" required></input>
-                </div>
+            <div class="form-group">
+                <label for="edit-destination-time">Ankunftszeitpunkt</label>
+                <input type="datetime-local" id="edit-destination-time" required></input>
+            </div>
 
-                <div class="form-group">
-                    <label for="edit-base-price">Preis in Euro</label>
-                    <input type="number" id="edit-base-price" step="0.01" min="0" required>
-                </div>
+            <div class="form-group">
+                <label for="edit-base-price">Preis in Euro</label>
+                <input type="number" id="edit-base-price" step="0.01" min="0" required>
+            </div>
 
-                <div class="form-group">
-                    <label for="edit-is-active">
-                        <input type="checkbox" id="edit-is-active"> Jetzt zum Verkauf anbieten
-                    </label>
-                </div>
+            <div class="form-group">
+                <label for="edit-is-active">
+                    <input type="checkbox" id="edit-is-active"> Jetzt zum Verkauf anbieten
+                </label>
+            </div>
 
             <div class="modal-buttons">
                 <button type="submit">💾 Speichern</button>
@@ -473,16 +515,16 @@
         </form>
     </div>
 </div>
-<!-- Modal zum Bearbeiten einer Fahrt -->
 
-
-
+<!-- Scripts -->
 <script src="js/main.js"></script>
 <script src="js/vehicles.js"></script>
 <script src="js/stops.js"></script>
 <script src="js/schedules.js"></script>
 <script src="js/offers.js"></script>
 <script src="js/gpt_test_daten.js"></script>
+<!-- NEU: Stats Script -->
+<script src="js/stats.js"></script>
 <script type="module">
     import { requireOperatorAuth, initOperatorAuthUI } from "./js/script_operator_auth.js";
 

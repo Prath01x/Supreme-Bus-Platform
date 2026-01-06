@@ -19,6 +19,7 @@ function activateTab(target) {
     main.classList.toggle("add-stop-wide", target === "add-stop");
     main.classList.toggle("add-schedule-wide", target === "add-schedule");
     main.classList.toggle("add-offer-wide", target === "add-offer");
+    main.classList.toggle("add-statistics-wide", target === "statistics");
 }
 
 tabs.forEach(tab => {
@@ -36,8 +37,9 @@ document.addEventListener("DOMContentLoaded", () => {
         loadOffers?.();
         loadOfferFahrten?.();
     }
-});
 
+
+});
 // ------------------------------
 // API-Basis
 // ------------------------------
