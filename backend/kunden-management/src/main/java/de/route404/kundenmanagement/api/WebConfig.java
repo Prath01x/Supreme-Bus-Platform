@@ -24,7 +24,11 @@ public class WebConfig {
                         .allowedOrigins(
                                 "http://localhost:63342",  // IntelliJ Live Server
                                 "http://localhost:3000",   // Falls ihr React o.ä. nutzt
-                                "http://127.0.0.1:5500"    // VS Code Live Server
+                                "http://127.0.0.1:5500",    // VS Code Live Server
+                                "http://localhost:8081",
+                                "http://localhost:8082",
+                                "http://localhost:8083",
+                                "http://localhost:8084"
                         )
                         // Erlaubte HTTP Methoden
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")

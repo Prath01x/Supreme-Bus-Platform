@@ -14,7 +14,13 @@ public class WebConfig {
             @Override
             public void addCorsMappings(@NonNull CorsRegistry registry) {
                 registry.addMapping("/api/**")
-                        .allowedOrigins("http://localhost:63342")
+                        .allowedOrigins(
+                                "http://localhost:63342",
+                                "http://localhost:8081",
+                                "http://localhost:8082",
+                                "http://localhost:8083",
+                                "http://localhost:8084"
+                        )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*");
             }
