@@ -53,6 +53,16 @@ public class BuchungController {
         return ResponseEntity.ok(dbAccess.getAll().stream().map(BuchungDtoOut::new).toList());
     }
 
+    @GetMapping("/customer/{kundenId}")
+    public ResponseEntity<List<BuchungDtoOut>> getAllByCustomer(@PathVariable String kundenId) {
+        var list = dbAccess.getAllByKundenId(kundenId)
+                .stream()
+                .map(BuchungDtoOut::new)
+                .toList();
+
+        return ResponseEntity.ok(list);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable int id) {
         if(dbAccess.delete(id)) return ResponseEntity.ok().build();

@@ -28,6 +28,11 @@ export async function getAllBookings() {
     return fetchJson(`${API_TICKETSHOP}/buchungen/all`);
 }
 
+export async function getBookingsByCustomer(customerId) {
+    return fetchJson(`${API_TICKETSHOP}/buchungen/customer/${encodeURIComponent(customerId)}`);
+}
+
+
 export async function createBooking(customerId, angebotId) {
     return fetchJson(`${API_TICKETSHOP}/buchungen/create`, {
         method: "POST",
